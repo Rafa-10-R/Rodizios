@@ -412,8 +412,13 @@ function iniciar() {
 
   fetch('data/restaurantes.json')
     .then(function (resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.json();
+      if (resp.ok) return resp.json();
+      // Fallback: o arquivo também pode estar na raiz do repositório
+      // como restaurantes.json (é onde ele acabou sendo enviado).
+      return fetch('restaurantes.json').then(function (resp2) {
+        if (!resp2.ok) throw new Error('HTTP ' + resp.status);
+        return resp2.json();
+      });
     })
     .then(function (dados) {
       if (!Array.isArray(dados) || !dados.length) throw new Error('lista vazia');
@@ -426,7 +431,7 @@ function iniciar() {
       renderizar();
     })
     .catch(function (err) {
-      var msg = 'Não foi possível carregar a lista de restaurantes (data/restaurantes.json). Verifique se o arquivo está na pasta data/ e recarregue a página. Detalhe: ' + err.message;
+      var msg = 'Não foi possível carregar a lista de restaurantes (data/restaurantes.json ou restaurantes.json na raiz). Verifique se o arquivo está no repositório e recarregue a página. Detalhe: ' + err.message;
       var erroEl = $('erro');
       erroEl.textContent = msg;
       erroEl.hidden = false;
