@@ -67,6 +67,8 @@ No GitHub, em **Settings → Developer settings → Personal access tokens → F
 
 Pelo menor preço por pessoa do rodízio: $ até R$ 49,99 · $$ R$ 50–79,99 · $$$ R$ 80–109,99 · $$$$ R$ 110–149,99 · $$$$$ R$ 150+. “Sem preço” = sem rodízio ou preço não encontrado. Preços de 04/12/2026, podem ter mudado — confirme com a casa.
 
+**Regra de rodízio (05/12/2026):** festival e buffet à vontade com preço fixo por pessoa contam como rodízio no app, e o texto do preço deixa claro quando é festival/buffet. Buffet por quilo e buffet só para eventos não contam.
+
 ## Avaliação — filtro
 
 - 5 estrelas: média ≥ 4,5
