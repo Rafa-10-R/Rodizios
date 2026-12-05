@@ -6,6 +6,13 @@
 <title>Rodízio — Restaurantes que sigo no Instagram</title>
 <meta name="description" content="Rodízio: restaurantes que o Rafa segue no Instagram, com rodízio, preço, tipo de comida e avaliação.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f1b16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rodízio">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -102,5 +109,15 @@
 </div>
 
 <script src="app.js"></script>
+<script>
+  // Registra o service worker (PWA) — só se o navegador suportar.
+  // Se falhar (ex.: abrindo o arquivo direto, sem servidor), o site
+  // continua funcionando normalmente, só sem instalar/offline.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* silencioso */ });
+    });
+  }
+</script>
 </body>
 </html>
