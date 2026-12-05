@@ -1,0 +1,1073 @@
+/* Rodízio — app estático, sem backend, sem login.
+   Dados: data/restaurantes.json (299 restaurantes).
+   Avaliações: localStorage, chave "avaliacoes-restaurantes-v1".
+   Sincronização (opcional): arquivo avaliacoes.json no repositório
+   Rafa-10-R/Rodizios, via GitHub Contents API. O token (fine-grained,
+   Contents: Read and write só no repositório Rodizios) fica SÓ no
+   navegador do usuário, na chave "rodizio-github-token" — nunca vai
+   para o código, para o repositório nem para os logs. */
+'use strict';
+
+var STORAGE_KEY = 'avaliacoes-restaurantes-v1';
+var APAGADAS_KEY = 'rodizio-avaliacoes-apagadas-v1';
+var TOKEN_KEY = 'rodizio-github-token';
+var SYNC_KEY = 'rodizio-github-sync';
+/* Última vez que a lista de restaurantes foi carregada/atualizada.
+   A data vem do cabeçalho Last-Modified do restaurantes.json quando
+   o servidor envia; senão, é a hora em que o app verificou a lista.
+   Nunca é inventada uma "data da base" que não exista. */
+var ULTIMA_ATUALIZACAO_KEY = 'rodizio-ultima-atualizacao-dados';
+var GITHUB_OWNER = 'Rafa-10-R';
+var GITHUB_REPO = 'Rodizios';
+var GITHUB_BRANCH = 'main';
+var GITHUB_ARQUIVO = 'avaliacoes.json';
+var TIPOS = ['Pizzaria', 'Japonês', 'Churrascaria', 'Hamburgueria', 'Bar e boteco', 'Internacional', 'Árabe', 'Mexicano', 'Italiano', 'Lanchonete', 'Brasileiro', 'Café e doceria', 'Asiático', 'Frutos do mar', 'Outro'];
+var FAIXAS = [
+  { valor: '$', rotulo: '$ — até R$ 49,99' },
+  { valor: '$$', rotulo: '$$ — R$ 50,00 a R$ 79,99' },
+  { valor: '$$$', rotulo: '$$$ — R$ 80,00 a R$ 109,99' },
+  { valor: '$$$$', rotulo: '$$$$ — R$ 110,00 a R$ 149,99' },
+  { valor: '$$$$$', rotulo: '$$$$$ — R$ 150,00 ou mais' },
+  { valor: '__sem__', rotulo: 'Sem preço' }
+];
+
+var restaurantes = [];
+var avaliacoes = {}; // { id: { estrelas, comentario, data } }
+var apagadas = {}; // { id: "AAAA-MM-DD" } — lápides de exclusão (ver mesclarAvaliacoes)
+var modalId = null;
+var estrelasSelecionadas = 0;
+var syncTimer = null;
+var sincronizando = false;
+var iniciado = false;
+
+function $(id) { return document.getElementById(id); }
+
+function normalizar(texto) {
+  return String(texto || '').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+function carregarAvaliacoes() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    avaliacoes = raw ? JSON.parse(raw) : {};
+    if (!avaliacoes || typeof avaliacoes !== 'object') avaliacoes = {};
+  } catch (e) { avaliacoes = {}; }
+}
+
+function salvarAvaliacoes() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(avaliacoes)); }
+  catch (e) { alert('Não foi possível salvar a avaliação neste navegador.'); }
+}
+
+function carregarApagadas() {
+  try {
+    var raw = localStorage.getItem(APAGADAS_KEY);
+    apagadas = raw ? JSON.parse(raw) : {};
+    if (!apagadas || typeof apagadas !== 'object') apagadas = {};
+  } catch (e) { apagadas = {}; }
+}
+
+function salvarApagadas() {
+  try { localStorage.setItem(APAGADAS_KEY, JSON.stringify(apagadas)); }
+  catch (e) { /* silencioso */ }
+}
+
+/* ---------- Sincronização com o GitHub (avaliacoes.json) ---------- */
+/* O token fica SÓ neste aparelho (localStorage, chave TOKEN_KEY).
+   Nunca é registrado em log nem exibido inteiro na tela. */
+
+function obterToken() {
+  try { return (localStorage.getItem(TOKEN_KEY) || '').trim(); }
+  catch (e) { return ''; }
+}
+
+function tokenMascarado() {
+  var t = obterToken();
+  return t ? '…' + t.slice(-4) : '';
+}
+
+function githubUrl() {
+  return 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
+    '/contents/' + GITHUB_ARQUIVO;
+}
+
+function githubHeaders(token) {
+  return {
+    'Authorization': 'Bearer ' + token,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+}
+
+/* base64 com acentos: btoa direto quebra com UTF-8. */
+function base64Utf8Encode(texto) {
+  if (typeof TextEncoder !== 'undefined') {
+    var bytes = new TextEncoder().encode(texto);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  return btoa(unescape(encodeURIComponent(texto)));
+}
+
+function base64Utf8Decode(b64) {
+  var bin = atob(b64.replace(/\s/g, ''));
+  if (typeof TextDecoder !== 'undefined') {
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  return decodeURIComponent(escape(bin));
+}
+
+function validarAvaliacao(v) {
+  if (!v || typeof v !== 'object') return null;
+  var estrelas = Number(v.estrelas);
+  if (estrelas < 1 || estrelas > 5) return null;
+  return {
+    estrelas: estrelas,
+    comentario: String(v.comentario || '').slice(0, 500),
+    data: String(v.data || hojeISO())
+  };
+}
+
+function validarMapaAvaliacoes(dados) {
+  var mapa = {};
+  if (!dados || typeof dados !== 'object') return mapa;
+  Object.keys(dados).forEach(function (id) {
+    var v = validarAvaliacao(dados[id]);
+    if (v) mapa[id] = v;
+  });
+  return mapa;
+}
+
+/* Mescla: por restaurante, vence a avaliação com a `data` mais recente;
+   em empate, vence a local. O que só existe de um lado continua no
+   resultado — EXCETO o que foi apagado: apagar registra uma lápide
+   (id → data da exclusão) em `apagadas`. Sem isso, a exclusão nunca
+   se propagaria: o GET antes do PUT traria a avaliação apagada de
+   volta do GitHub. Regra da lápide: uma entrada remota só volta se a
+   `data` dela for mais recente que a exclusão (ex.: avaliado de novo
+   em outro aparelho depois de apagar aqui); nesse caso a lápide some. */
+function mesclarAvaliacoes(local, remoto) {
+  var resultado = {};
+  Object.keys(remoto).forEach(function (id) { resultado[id] = remoto[id]; });
+  Object.keys(local).forEach(function (id) {
+    var l = local[id], r = resultado[id];
+    if (!r) { resultado[id] = l; return; }
+    var dl = String(l.data || ''), dr = String(r.data || '');
+    if (dl >= dr) resultado[id] = l; // empate: vence a local
+  });
+  var mudouLapides = false;
+  Object.keys(apagadas).forEach(function (id) {
+    var entrada = resultado[id];
+    if (!entrada) { return; }
+    if (String(apagadas[id] || '') >= String(entrada.data || '')) {
+      delete resultado[id]; // exclusão é mais recente: não ressuscita
+    } else {
+      delete apagadas[id]; // avaliação mais recente que a exclusão: volta
+      mudouLapides = true;
+    }
+  });
+  if (mudouLapides) salvarApagadas();
+  return resultado;
+}
+
+function formatarHora(iso) {
+  try {
+    var d = new Date(iso);
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  } catch (e) { return ''; }
+}
+
+function atualizarStatusSync(texto) {
+  var el = $('status-sync');
+  if (el) el.textContent = texto;
+  var msg = $('msg-sync');
+  if (msg) msg.textContent = texto;
+}
+
+function mostrarStatusSyncInicial() {
+  var token = obterToken();
+  if (!token) { atualizarStatusSync('Não sincronizado'); return; }
+  var ultimo = null;
+  try { ultimo = localStorage.getItem(SYNC_KEY); } catch (e) { ultimo = null; }
+  atualizarStatusSync(ultimo
+    ? 'Sincronizado em ' + formatarHora(ultimo)
+    : 'Sincronização configurada');
+}
+
+function marcarSincronizado() {
+  try { localStorage.setItem(SYNC_KEY, new Date().toISOString()); } catch (e) { /* silencioso */ }
+  atualizarStatusSync('Sincronizado em ' + formatarHora(new Date().toISOString()));
+}
+
+/* GET do avaliacoes.json: { dados, sha } ou { dados: null, sha: null }
+   quando o arquivo ainda não existe (404). Lança erro com .status. */
+function githubLerAvaliacoes(token) {
+  return fetch(githubUrl(), { method: 'GET', headers: githubHeaders(token), cache: 'no-store' })
+    .then(function (resp) {
+      if (resp.status === 404) return { dados: null, sha: null };
+      if (!resp.ok) {
+        var err = new Error('GitHub HTTP ' + resp.status);
+        err.status = resp.status;
+        throw err;
+      }
+      return resp.json();
+    })
+    .then(function (json) {
+      if (!json) return { dados: null, sha: null };
+      var dados = {};
+      try { dados = validarMapaAvaliacoes(JSON.parse(base64Utf8Decode(json.content || ''))); }
+      catch (e) { dados = {}; }
+      return { dados: dados, sha: json.sha || null };
+    });
+}
+
+function githubEscreverAvaliacoes(token, mapa, sha) {
+  var corpo = {
+    message: 'Atualiza avaliações',
+    content: base64Utf8Encode(JSON.stringify(mapa, null, 2) + '\n'),
+    branch: GITHUB_BRANCH
+  };
+  if (sha) corpo.sha = sha;
+  return fetch(githubUrl(), { method: 'PUT', headers: githubHeaders(token), body: JSON.stringify(corpo) })
+    .then(function (resp) {
+      if (!resp.ok) {
+        var err = new Error('GitHub HTTP ' + resp.status);
+        err.status = resp.status;
+        throw err;
+      }
+      return resp.json();
+    });
+}
+
+function erroSyncLegivel(err) {
+  if (err && err.status === 401) return 'Token inválido ou expirado. Crie um novo token e configure de novo.';
+  if (err && err.status === 403) return 'Token sem permissão para este repositório. Confira as permissões do token.';
+  if (err && err.status === 404) return 'Repositório não encontrado. Confira o nome do repositório.';
+  if (err && err.name === 'TypeError') return 'Sem internet. Avaliação salva só neste aparelho.';
+  return 'Não foi possível sincronizar agora. Avaliação salva só neste aparelho.';
+}
+
+/* Baixa o arquivo do GitHub, mescla com o local e salva o resultado.
+   Usado ao abrir o app com token configurado. Nunca apaga o local. */
+function baixarESincronizar() {
+  var token = obterToken();
+  if (!token) return Promise.resolve(false);
+  if (sincronizando) return Promise.resolve(false);
+  sincronizando = true;
+  atualizarStatusSync('Sincronizando…');
+  return githubLerAvaliacoes(token)
+    .then(function (remoto) {
+      if (remoto.dados === null) {
+        // Arquivo ainda não existe no GitHub: cria com o que já há local.
+        if (Object.keys(avaliacoes).length === 0) {
+          atualizarStatusSync('Sincronização configurada');
+          return false;
+        }
+        return githubEscreverAvaliacoes(token, avaliacoes, null)
+          .then(function () { marcarSincronizado(); return true; });
+      }
+      avaliacoes = mesclarAvaliacoes(avaliacoes, remoto.dados);
+      salvarAvaliacoes();
+      renderizar();
+      // Envia a mescla de volta, para o GitHub ficar igual ao local.
+      return githubEscreverAvaliacoes(token, avaliacoes, remoto.sha)
+        .then(function () { marcarSincronizado(); return true; });
+    })
+    .catch(function (err) {
+      atualizarStatusSync(erroSyncLegivel(err));
+      return false;
+    })
+    .then(function (ok) { sincronizando = false; return ok; });
+}
+
+/* Envia as avaliações locais para o GitHub. Antes de escrever, lê o
+   arquivo remoto e mescla, para não apagar o que veio de outro aparelho.
+   Em conflito 409, tenta de novo uma vez com o SHA atualizado. */
+function sincronizar() {
+  var token = obterToken();
+  if (!token) {
+    atualizarStatusSync('Configure o token para sincronizar.');
+    abrirPainelSync();
+    return Promise.resolve(false);
+  }
+  if (sincronizando) return Promise.resolve(false);
+  sincronizando = true;
+  atualizarStatusSync('Sincronizando…');
+  var tentativa = 0;
+  function tentar() {
+    tentativa++;
+    return githubLerAvaliacoes(token)
+      .then(function (remoto) {
+        var base = remoto.dados === null ? {} : remoto.dados;
+        avaliacoes = mesclarAvaliacoes(avaliacoes, base);
+        salvarAvaliacoes();
+        renderizar();
+        return githubEscreverAvaliacoes(token, avaliacoes, remoto.sha);
+      })
+      .catch(function (err) {
+        if (err && err.status === 409 && tentativa < 2) return tentar();
+        throw err;
+      });
+  }
+  return tentar()
+    .then(function () { marcarSincronizado(); return true; })
+    .catch(function (err) {
+      atualizarStatusSync(erroSyncLegivel(err));
+      return false;
+    })
+    .then(function (ok) { sincronizando = false; return ok; });
+}
+
+/* Dispara a sincronização em segundo plano, sem travar a tela. */
+function agendarSync() {
+  if (!obterToken()) return;
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(function () { sincronizar(); }, 800);
+}
+
+/* Avaliação efetiva: localStorage (v1) tem prioridade; se o JSON já trouxer
+   média/total, usa esses valores. Sem nada, é "Sem avaliação". */
+function avaliacaoDe(r) {
+  var local = avaliacoes[r.id];
+  if (local && local.estrelas) {
+    return { media: Number(local.estrelas), total: 1, local: local };
+  }
+  if (r.avaliacao_media != null && r.total_avaliacoes) {
+    return { media: Number(r.avaliacao_media), total: Number(r.total_avaliacoes), local: null };
+  }
+  if (Array.isArray(r.avaliacoes) && r.avaliacoes.length) {
+    var soma = r.avaliacoes.reduce(function (a, x) { return a + Number(x.estrelas || 0); }, 0);
+    return { media: soma / r.avaliacoes.length, total: r.avaliacoes.length, local: null };
+  }
+  return { media: null, total: 0, local: null };
+}
+
+function faixaEstrelas(media) {
+  if (media == null) return 'sem';
+  if (media >= 4.5) return '5';
+  if (media >= 3.5) return '4';
+  if (media >= 2.5) return '3';
+  if (media >= 1.5) return '2';
+  return '1';
+}
+
+function estrelasTexto(media) {
+  if (media == null) return 'Sem avaliação';
+  var cheias = Math.round(media);
+  var s = '';
+  for (var i = 1; i <= 5; i++) s += (i <= cheias ? '★' : '☆');
+  return s + ' ' + String(media).replace('.', ',');
+}
+
+function escapar(texto) {
+  return String(texto == null ? '' : texto)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function localidade(r) {
+  var partes = [r.bairro, r.cidade, r.estado].filter(function (x) { return x; });
+  return partes.length ? partes.join(' · ') : 'Local não informado';
+}
+
+function precoExibicao(r) {
+  if (r.faixa_preco) return r.faixa_preco;
+  return 'Sem preço';
+}
+
+/* ---------- Filtros ---------- */
+
+function lerFiltros() {
+  var tipos = Array.prototype.slice.call(document.querySelectorAll('#filtro-tipo input:checked')).map(function (el) { return el.value; });
+  var precos = Array.prototype.slice.call(document.querySelectorAll('#filtro-preco input:checked')).map(function (el) { return el.value; });
+  var av = document.querySelector('#filtro-avaliacao input:checked');
+  return {
+    busca: normalizar($('busca').value.trim()),
+    tipos: tipos,
+    precos: precos,
+    bairro: $('filtro-bairro').value,
+    estado: $('filtro-estado').value,
+    avaliacao: av ? av.value : '',
+    ordenacao: $('ordenacao').value
+  };
+}
+
+function filtrar() {
+  var f = lerFiltros();
+  var lista = restaurantes.filter(function (r) {
+    if (f.busca) {
+      var alvo = normalizar(r.nome + ' ' + r.username + ' ' + r.tipo);
+      if (alvo.indexOf(f.busca) === -1) return false;
+    }
+    if (f.tipos.length && f.tipos.indexOf(r.tipo) === -1) return false;
+    if (f.precos.length) {
+      var faixa = r.faixa_preco || '__sem__';
+      if (f.precos.indexOf(faixa) === -1) return false;
+    }
+    if (f.bairro) {
+      if (f.bairro === '__sem__') { if (r.bairro) return false; }
+      else if (r.bairro !== f.bairro) return false;
+    }
+    if (f.estado) {
+      if (f.estado === '__sem__') { if (r.estado) return false; }
+      else if (r.estado !== f.estado) return false;
+    }
+    if (f.avaliacao) {
+      var av = avaliacaoDe(r);
+      var faixaAv = faixaEstrelas(av.media);
+      if (faixaAv !== f.avaliacao) return false;
+    }
+    return true;
+  });
+
+  if (f.ordenacao === 'nome') {
+    lista.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
+  } else if (f.ordenacao === 'preco') {
+    lista.sort(function (a, b) {
+      if (a.preco_min_por_pessoa == null && b.preco_min_por_pessoa == null) return a.nome.localeCompare(b.nome, 'pt-BR');
+      if (a.preco_min_por_pessoa == null) return 1;
+      if (b.preco_min_por_pessoa == null) return -1;
+      return a.preco_min_por_pessoa - b.preco_min_por_pessoa || a.nome.localeCompare(b.nome, 'pt-BR');
+    });
+  } else if (f.ordenacao === 'avaliacao') {
+    lista.sort(function (a, b) {
+      var ma = avaliacaoDe(a).media, mb = avaliacaoDe(b).media;
+      if (ma == null && mb == null) return a.nome.localeCompare(b.nome, 'pt-BR');
+      if (ma == null) return 1;
+      if (mb == null) return -1;
+      return mb - ma || a.nome.localeCompare(b.nome, 'pt-BR');
+    });
+  }
+  return lista;
+}
+
+function filtrosAtivosCount() {
+  var f = lerFiltros();
+  var n = 0;
+  n += f.tipos.length;
+  n += f.precos.length;
+  if (f.bairro) n++;
+  if (f.estado) n++;
+  if (f.avaliacao) n++;
+  return n;
+}
+
+function formatarPreco(valor) {
+  return 'R$ ' + Number(valor).toFixed(2).replace('.', ',');
+}
+
+function atualizarBadge() {
+  var badge = $('badge-filtros');
+  if (!badge) return;
+  var n = filtrosAtivosCount();
+  badge.hidden = n === 0;
+  badge.textContent = String(n);
+}
+
+function atualizarChips() {
+  var f = lerFiltros();
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    var tipo = chip.getAttribute('data-tipo');
+    var ativo = tipo === '' ? f.tipos.length === 0 : (f.tipos.length === 1 && f.tipos[0] === tipo);
+    chip.setAttribute('aria-pressed', String(ativo));
+  });
+}
+
+function renderizar() {
+  var lista = filtrar();
+  var el = $('lista');
+  var semFiltro = !lerFiltros().busca && filtrosAtivosCount() === 0;
+  var textoContagem = (semFiltro && lista.length === restaurantes.length)
+    ? restaurantes.length + (restaurantes.length === 1 ? ' restaurante' : ' restaurantes')
+    : lista.length + (lista.length === 1 ? ' restaurante encontrado' : ' restaurantes encontrados');
+  $('contagem').textContent = textoContagem;
+  var painelContagem = $('contagem-painel');
+  if (painelContagem) painelContagem.textContent = textoContagem + ' de ' + restaurantes.length;
+  atualizarBadge();
+  atualizarChips();
+  $('vazio').hidden = lista.length !== 0;
+  el.innerHTML = '';
+  lista.forEach(function (r) {
+    var av = avaliacaoDe(r);
+    var precoHtml;
+    if (r.preco_min_por_pessoa != null) {
+      var precoTexto = r.rodizio_preco_texto ? escapar(r.rodizio_preco_texto) : formatarPreco(r.preco_min_por_pessoa);
+      precoHtml = '<p class="card-preco"><strong>' + precoTexto + '</strong>' +
+        (r.rodizio_preco_texto ? '' : ' <span class="por-pessoa">/ pessoa</span>') +
+        (r.faixa_preco ? ' <span class="faixa" title="Faixa de preço">' + escapar(r.faixa_preco) + '</span>' : '') + '</p>';
+    } else {
+      precoHtml = '<p class="card-preco sem">Preço não informado</p>';
+    }
+    var rodizioHtml = r.tem_rodizio === 'Sim'
+      ? '<span class="selo-rodizio">Rodízio confirmado</span>'
+      : '<span class="rodizio-neutro">' + escapar(r.tem_rodizio === 'Não' ? 'Sem rodízio' : 'Rodízio não informado') + '</span>';
+    var avaliacaoHtml = av.media == null
+      ? '<span class="card-avaliacao sem">Sem avaliação</span>'
+      : '<span class="card-avaliacao">' + escapar(estrelasTexto(av.media) + ' — ' + av.total + (av.total === 1 ? ' avaliação' : ' avaliações')) + '</span>';
+    var card = document.createElement('article');
+    card.className = 'card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', r.nome + ', ' + r.tipo);
+    card.innerHTML =
+      '<div class="card-topo"><h2>' + escapar(r.nome) + '</h2><span class="tag">' + escapar(r.tipo) + '</span></div>' +
+      '<p class="card-user">@' + escapar(r.username) + '</p>' +
+      precoHtml +
+      '<p class="card-local">' + escapar(localidade(r)) + '</p>' +
+      '<p class="card-linha">' + rodizioHtml + ' · ' + avaliacaoHtml + '</p>';
+    card.addEventListener('click', function () { abrirModal(r.id); });
+    card.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirModal(r.id); } });
+    el.appendChild(card);
+  });
+}
+
+/* ---------- Filtros: montar opções ---------- */
+
+function montarFiltros() {
+  var contTipo = {};
+  restaurantes.forEach(function (r) { contTipo[r.tipo] = (contTipo[r.tipo] || 0) + 1; });
+  var tipoEl = $('filtro-tipo');
+  tipoEl.innerHTML = '';
+  TIPOS.forEach(function (t) {
+    var n = contTipo[t] || 0;
+    if (!n) return;
+    var label = document.createElement('label');
+    label.innerHTML = '<input type="checkbox" value="' + escapar(t) + '"> ' + escapar(t) + ' (' + n + ')';
+    tipoEl.appendChild(label);
+  });
+
+  var contPreco = {};
+  restaurantes.forEach(function (r) { var k = r.faixa_preco || '__sem__'; contPreco[k] = (contPreco[k] || 0) + 1; });
+  var precoEl = $('filtro-preco');
+  precoEl.innerHTML = '';
+  FAIXAS.forEach(function (f) {
+    var n = contPreco[f.valor] || 0;
+    if (!n) return;
+    var label = document.createElement('label');
+    label.innerHTML = '<input type="checkbox" value="' + escapar(f.valor) + '"> ' + escapar(f.rotulo) + ' (' + n + ')';
+    precoEl.appendChild(label);
+  });
+
+  var bairros = {};
+  restaurantes.forEach(function (r) { if (r.bairro) bairros[r.bairro] = (bairros[r.bairro] || 0) + 1; });
+  var bairroEl = $('filtro-bairro');
+  // Limpa as opções antes de montar: sem isso, recarregar a lista
+  // (botão "Atualizar lista") duplicaria bairro e estado.
+  bairroEl.innerHTML = '<option value="">Todos os bairros</option>';
+  Object.keys(bairros).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (b) {
+    var opt = document.createElement('option');
+    opt.value = b; opt.textContent = b + ' (' + bairros[b] + ')';
+    bairroEl.appendChild(opt);
+  });
+  var semBairro = restaurantes.filter(function (r) { return !r.bairro; }).length;
+  if (semBairro) {
+    var optB = document.createElement('option');
+    optB.value = '__sem__'; optB.textContent = 'Bairro não informado (' + semBairro + ')';
+    bairroEl.appendChild(optB);
+  }
+
+  // Contagens reais dos chips de categoria em destaque.
+  var todosEl = document.querySelector('[data-contagem="todos"]');
+  if (todosEl) todosEl.textContent = String(restaurantes.length);
+  Object.keys(contTipo).forEach(function (t) {
+    var chipEl = document.querySelector('[data-contagem="' + t + '"]');
+    if (chipEl) chipEl.textContent = String(contTipo[t]);
+  });
+
+  var estados = {};
+  restaurantes.forEach(function (r) { if (r.estado) estados[r.estado] = (estados[r.estado] || 0) + 1; });
+  var estadoEl = $('filtro-estado');
+  estadoEl.innerHTML = '<option value="">Todos os estados</option>';
+  Object.keys(estados).sort().forEach(function (e) {
+    var opt = document.createElement('option');
+    opt.value = e; opt.textContent = e + ' (' + estados[e] + ')';
+    estadoEl.appendChild(opt);
+  });
+  var semEstado = restaurantes.filter(function (r) { return !r.estado; }).length;
+  if (semEstado) {
+    var optE = document.createElement('option');
+    optE.value = '__sem__'; optE.textContent = 'Estado não informado (' + semEstado + ')';
+    estadoEl.appendChild(optE);
+  }
+}
+
+function limparFiltros() {
+  $('busca').value = '';
+  document.querySelectorAll('#filtro-tipo input:checked, #filtro-preco input:checked').forEach(function (el) { el.checked = false; });
+  $('filtro-bairro').value = '';
+  $('filtro-estado').value = '';
+  var todas = document.querySelector('#filtro-avaliacao input[value=""]');
+  if (todas) todas.checked = true;
+  $('ordenacao').value = 'nome';
+  renderizar();
+}
+
+/* ---------- Menu ⋮, chips e painel de filtros ---------- */
+
+function fecharMenu() {
+  var menu = $('menu-avaliacoes');
+  if (menu) menu.hidden = true;
+  var btn = $('btn-menu');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function alternarMenu() {
+  var menu = $('menu-avaliacoes');
+  if (!menu) return;
+  var aberto = menu.hidden;
+  menu.hidden = !aberto;
+  $('btn-menu').setAttribute('aria-expanded', String(aberto));
+}
+
+/* ---------- Painel de sincronização (token do GitHub) ---------- */
+
+function abrirPainelSync() {
+  fecharMenu();
+  var token = obterToken();
+  var salvo = $('token-salvo');
+  if (salvo) {
+    salvo.hidden = !token;
+    if (token) salvo.textContent = 'Token salvo (' + tokenMascarado() + ') — ele fica só neste aparelho.';
+  }
+  var input = $('input-token');
+  if (input) input.value = '';
+  $('painel-sync').hidden = false;
+  $('overlay-sync').hidden = false;
+  document.body.classList.add('painel-aberto');
+  if (input) input.focus();
+}
+
+function fecharPainelSync() {
+  $('painel-sync').hidden = true;
+  $('overlay-sync').hidden = true;
+  document.body.classList.remove('painel-aberto');
+}
+
+function salvarToken() {
+  var input = $('input-token');
+  var valor = input ? input.value.trim() : '';
+  var msg = $('msg-sync');
+  if (!valor) {
+    if (msg) msg.textContent = 'Cole o token para salvar.';
+    return;
+  }
+  if (valor.indexOf('github_pat_') !== 0 && valor.indexOf('ghp_') !== 0) {
+    if (msg) msg.textContent = 'Esse token não parece um token do GitHub (começa com github_pat_ ou ghp_). Confira e cole de novo.';
+    return;
+  }
+  try { localStorage.setItem(TOKEN_KEY, valor); } catch (e) { /* silencioso */ }
+  if (input) input.value = '';
+  var salvo = $('token-salvo');
+  if (salvo) {
+    salvo.hidden = false;
+    salvo.textContent = 'Token salvo (' + tokenMascarado() + ') — ele fica só neste aparelho.';
+  }
+  mostrarStatusSyncInicial();
+  if (msg) msg.textContent = 'Token salvo. Sincronizando…';
+  fecharPainelSync();
+  sincronizar();
+}
+
+function removerToken() {
+  try {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(SYNC_KEY);
+  } catch (e) { /* silencioso */ }
+  var salvo = $('token-salvo');
+  if (salvo) salvo.hidden = true;
+  atualizarStatusSync('Não sincronizado');
+  var msg = $('msg-sync');
+  if (msg) msg.textContent = 'Token removido. As avaliações continuam salvas neste aparelho.';
+}
+
+function abrirFiltros() {
+  $('painel-filtros').hidden = false;
+  $('overlay-filtros').hidden = false;
+  document.body.classList.add('painel-aberto');
+  $('btn-filtros').setAttribute('aria-expanded', 'true');
+}
+
+function fecharFiltros() {
+  $('painel-filtros').hidden = true;
+  $('overlay-filtros').hidden = true;
+  document.body.classList.remove('painel-aberto');
+  $('btn-filtros').setAttribute('aria-expanded', 'false');
+}
+
+function aplicarChip(tipo) {
+  document.querySelectorAll('#filtro-tipo input').forEach(function (el) {
+    el.checked = tipo !== '' && el.value === tipo;
+  });
+  renderizar();
+}
+
+/* ---------- Perfil / modal ---------- */
+
+function encontrar(id) {
+  for (var i = 0; i < restaurantes.length; i++) if (restaurantes[i].id === id) return restaurantes[i];
+  return null;
+}
+
+function hojeISO() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function abrirModal(id) {
+  var r = encontrar(id);
+  if (!r) return;
+  modalId = id;
+  var av = avaliacaoDe(r);
+  var local = av.local;
+  estrelasSelecionadas = local ? Number(local.estrelas) : 0;
+  var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.endereco || (r.nome + ' ' + (r.cidade || '')));
+  var corpo = $('modal-corpo');
+  corpo.innerHTML =
+    '<h2 id="modal-nome">' + escapar(r.nome) + '</h2>' +
+    '<p><a href="' + escapar(r.instagram_url) + '" target="_blank" rel="noopener">@' + escapar(r.username) + '</a></p>' +
+    '<p><strong>Tipo:</strong> ' + escapar(r.tipo) + '</p>' +
+    '<p><strong>Endereço:</strong> ' + escapar(r.endereco || 'Não encontrado') + '</p>' +
+    '<p><strong>Bairro:</strong> ' + escapar(r.bairro || 'Não informado') + ' · <strong>Cidade:</strong> ' + escapar(r.cidade || 'Não informada') + ' · <strong>Estado:</strong> ' + escapar(r.estado || 'Não informado') + '</p>' +
+    '<p><strong>Rodízio:</strong> ' + escapar(r.tem_rodizio) + '</p>' +
+    '<p><strong>Preço do rodízio:</strong> ' + escapar(r.rodizio_preco_texto || '—') + ' <span class="faixa">' + escapar(precoExibicao(r)) + '</span></p>' +
+    '<p class="acoes-perfil"><a class="botao" href="' + escapar(r.instagram_url) + '" target="_blank" rel="noopener">Abrir no Instagram</a> ' +
+    '<a class="botao" href="' + escapar(mapsUrl) + '" target="_blank" rel="noopener">Ver no Google Maps</a></p>' +
+    '<hr>' +
+    '<section aria-label="Avaliação">' +
+    '<h3>Sua avaliação</h3>' +
+    '<p>' + escapar(av.media == null ? 'Sem avaliação ainda.' : estrelasTexto(av.media) + ' — ' + av.total + (av.total === 1 ? ' avaliação' : ' avaliações')) + '</p>' +
+    (local && local.comentario ? '<p class="comentario">“' + escapar(local.comentario) + '” — ' + escapar(local.data || '') + '</p>' : '') +
+    '<p class="aviso-local">' + (obterToken() ? 'Sua avaliação fica salva neste aparelho e no GitHub.' : 'Sua avaliação fica salva neste aparelho. Ative a sincronização no menu ⋮ para salvar também no GitHub.') + '</p>' +
+    '<div class="estrelas-input" role="radiogroup" aria-label="Estrelas de 1 a 5">' +
+    [1, 2, 3, 4, 5].map(function (n) {
+      return '<button type="button" class="estrela" data-n="' + n + '" aria-label="' + n + (n === 1 ? ' estrela' : ' estrelas') + '" aria-pressed="' + (n <= estrelasSelecionadas) + '">' + (n <= estrelasSelecionadas ? '★' : '☆') + '</button>';
+    }).join('') +
+    '</div>' +
+    '<label for="comentario">Comentário (opcional, até 500 caracteres)</label>' +
+    '<textarea id="comentario" maxlength="500" rows="3" placeholder="Como foi? Vale o rodízio?">' + escapar(local ? (local.comentario || '') : '') + '</textarea>' +
+    '<p class="contador"><span id="contador-caracteres">' + (local && local.comentario ? local.comentario.length : 0) + '</span>/500</p>' +
+    '<div class="acoes-perfil">' +
+    '<button id="btn-salvar-avaliacao" type="button">Salvar avaliação</button>' +
+    (local ? ' <button id="btn-apagar-avaliacao" type="button">Apagar avaliação</button>' : '') +
+    '</div>' +
+    '<p id="msg-avaliacao" role="status"></p>' +
+    '</section>';
+  $('modal').hidden = false;
+  document.body.classList.add('modal-aberto');
+
+  Array.prototype.slice.call(corpo.querySelectorAll('.estrela')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      estrelasSelecionadas = Number(btn.getAttribute('data-n'));
+      Array.prototype.slice.call(corpo.querySelectorAll('.estrela')).forEach(function (b) {
+        var n = Number(b.getAttribute('data-n'));
+        b.textContent = n <= estrelasSelecionadas ? '★' : '☆';
+        b.setAttribute('aria-pressed', String(n <= estrelasSelecionadas));
+      });
+    });
+  });
+  $('comentario').addEventListener('input', function () {
+    $('contador-caracteres').textContent = String($('comentario').value.length);
+  });
+  $('btn-salvar-avaliacao').addEventListener('click', function () {
+    if (!estrelasSelecionadas || estrelasSelecionadas < 1 || estrelasSelecionadas > 5) {
+      $('msg-avaliacao').textContent = 'Escolha de 1 a 5 estrelas para salvar.';
+      return;
+    }
+    var comentario = $('comentario').value.trim().slice(0, 500);
+    avaliacoes[r.id] = { estrelas: estrelasSelecionadas, comentario: comentario, data: hojeISO() };
+    salvarAvaliacoes();
+    agendarSync();
+    $('msg-avaliacao').textContent = 'Avaliação salva.';
+    renderizar();
+    abrirModal(r.id);
+  });
+  var apagar = $('btn-apagar-avaliacao');
+  if (apagar) {
+    apagar.addEventListener('click', function () {
+      if (!confirm('Apagar sua avaliação deste restaurante?')) return;
+      delete avaliacoes[r.id];
+      apagadas[r.id] = hojeISO(); // lápide: sem ela, o GitHub traria a nota de volta
+      salvarApagadas();
+      salvarAvaliacoes();
+      agendarSync();
+      renderizar();
+      abrirModal(r.id);
+    });
+  }
+}
+
+function fecharModal() {
+  $('modal').hidden = true;
+  document.body.classList.remove('modal-aberto');
+  modalId = null;
+}
+
+/* ---------- Exportar / importar ---------- */
+
+function exportar() {
+  var blob = new Blob([JSON.stringify(avaliacoes, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'avaliacoes-restaurantes.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+function importarArquivo(file) {
+  if (!file) return;
+  var leitor = new FileReader();
+  leitor.onload = function () {
+    try {
+      var dados = JSON.parse(leitor.result);
+      if (!dados || typeof dados !== 'object') throw new Error('formato inválido');
+      var importadas = 0, ignoradas = 0;
+      Object.keys(dados).forEach(function (id) {
+        var v = dados[id];
+        var existe = restaurantes.some(function (r) { return r.id === id; });
+        var estrelas = v && Number(v.estrelas);
+        if (existe && estrelas >= 1 && estrelas <= 5) {
+          avaliacoes[id] = {
+            estrelas: estrelas,
+            comentario: String(v.comentario || '').slice(0, 500),
+            data: String(v.data || hojeISO())
+          };
+          delete apagadas[id]; // importar é uma ação explícita: a nota volta
+          importadas++;
+        } else { ignoradas++; }
+      });
+      salvarAvaliacoes();
+      salvarApagadas();
+      renderizar();
+      if (obterToken()) agendarSync();
+      alert('Importação concluída: ' + importadas + ' avaliação(ões) importada(s)' + (ignoradas ? ', ' + ignoradas + ' ignorada(s) (restaurante não encontrado ou estrelas inválidas).' : '.') + (obterToken() ? ' Será sincronizada com o GitHub.' : ''));
+    } catch (e) {
+      alert('Não foi possível importar: arquivo JSON inválido.');
+    }
+  };
+  leitor.readAsText(file);
+}
+
+/* ---------- Atualizar lista (refresh) ---------- */
+/* O botão "Atualizar lista" recarrega o restaurantes.json já publicado
+   no GitHub, ignorando o cache. Ele NÃO busca o Instagram direto do
+   celular (conta privada, login e CORS impedem) — novos restaurantes
+   do Instagram só entram na checagem semanal da Muse (ver o item
+   "Verificar novos do Instagram" no menu ⋮). */
+
+function formatarDataHora(iso) {
+  try {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var dia = String(d.getDate()).padStart(2, '0');
+    var mes = String(d.getMonth() + 1).padStart(2, '0');
+    return dia + '/' + mes + '/' + d.getFullYear() + ' ' +
+      String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  } catch (e) { return ''; }
+}
+
+function mostrarUltimaAtualizacao() {
+  var el = $('msg-atualizacao');
+  if (!el) return;
+  var base = 'Atualiza com a última lista publicada. Novos restaurantes do Instagram entram na checagem semanal.';
+  var ultimo = null;
+  try { ultimo = localStorage.getItem(ULTIMA_ATUALIZACAO_KEY); } catch (e) { ultimo = null; }
+  var texto = formatarDataHora(ultimo);
+  el.textContent = texto ? 'Lista atualizada em ' + texto + '. ' + base : base;
+}
+
+function registrarAtualizacaoDados(lastModified) {
+  var iso = null;
+  if (lastModified) {
+    var d = new Date(lastModified);
+    if (!isNaN(d.getTime())) iso = d.toISOString();
+  }
+  if (!iso) iso = new Date().toISOString();
+  try { localStorage.setItem(ULTIMA_ATUALIZACAO_KEY, iso); } catch (e) { /* silencioso */ }
+  mostrarUltimaAtualizacao();
+  return iso;
+}
+
+/* Remove do cache do service worker as cópias velhas da lista, para
+   o refresh buscar a versão publicada mais recente. */
+function limparCacheDados() {
+  if (typeof caches === 'undefined') return Promise.resolve();
+  return caches.keys().then(function (nomes) {
+    return Promise.all(nomes.map(function (nome) {
+      return caches.open(nome).then(function (cache) {
+        return cache.keys().then(function (reqs) {
+          return Promise.all(reqs.map(function (req) {
+            if (req.url.indexOf('restaurantes.json') !== -1) return cache.delete(req);
+            return null;
+          }));
+        });
+      });
+    }));
+  }).catch(function () { /* silencioso: sem cache, segue direto */ });
+}
+
+/* Carrega a lista (data/restaurantes.json, com fallback para a raiz).
+   Com forcar=true, ignora o cache com ?t= e limpa o cache de dados. */
+function carregarRestaurantes(forcar) {
+  var sufixo = forcar ? '?t=' + Date.now() : '';
+  var ultimoModificado = null;
+  function buscar(url) {
+    return fetch(url + sufixo, { cache: 'no-store' }).then(function (resp) {
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      try { ultimoModificado = resp.headers.get('Last-Modified'); } catch (e) { /* sem cabeçalho */ }
+      return resp.json();
+    });
+  }
+  var trabalho = forcar ? limparCacheDados().then(function () { return buscar('data/restaurantes.json'); })
+    : buscar('data/restaurantes.json');
+  return trabalho
+    .catch(function () {
+      // Fallback: o arquivo também pode estar na raiz do repositório.
+      return buscar('restaurantes.json');
+    })
+    .then(function (dados) {
+      if (!Array.isArray(dados) || !dados.length) throw new Error('lista vazia');
+      restaurantes = dados;
+      registrarAtualizacaoDados(ultimoModificado);
+      if ($('total')) $('total').textContent = String(restaurantes.length);
+      montarFiltros();
+      document.querySelectorAll('#filtro-tipo input, #filtro-preco input').forEach(function (el) {
+        el.addEventListener('change', renderizar);
+      });
+      renderizar();
+      return restaurantes.length;
+    });
+}
+
+function atualizarLista() {
+  var btn = $('btn-atualizar');
+  var msg = $('msg-atualizacao');
+  if (btn) { btn.disabled = true; btn.textContent = '↻ Atualizando…'; }
+  if (msg) msg.textContent = 'Buscando a última lista publicada…';
+  return carregarRestaurantes(true)
+    .then(function (total) {
+      if (msg) {
+        var ultimo = null;
+        try { ultimo = localStorage.getItem(ULTIMA_ATUALIZACAO_KEY); } catch (e) { ultimo = null; }
+        msg.textContent = 'Lista atualizada — ' + total + ' restaurantes' +
+          (formatarDataHora(ultimo) ? ' · atualizada em ' + formatarDataHora(ultimo) : '') +
+          '. Novos restaurantes do Instagram entram na checagem semanal.';
+      }
+      return total;
+    })
+    .catch(function (err) {
+      var erroEl = $('erro');
+      erroEl.textContent = 'Não foi possível atualizar agora (' + err.message + '). A lista anterior continua na tela — tente de novo com internet.';
+      erroEl.hidden = false;
+      mostrarUltimaAtualizacao();
+      return null;
+    })
+    .then(function (total) {
+      if (btn) { btn.disabled = false; btn.textContent = '↻ Atualizar lista'; }
+      return total;
+    });
+}
+
+/* ---------- Painel "Verificar novos do Instagram" ---------- */
+/* Só exibe o aviso: não finge sincronizar com o Instagram. */
+
+function abrirPainelNovos() {
+  fecharMenu();
+  $('painel-novos').hidden = false;
+  $('overlay-novos').hidden = false;
+  document.body.classList.add('painel-aberto');
+}
+
+function fecharPainelNovos() {
+  $('painel-novos').hidden = true;
+  $('overlay-novos').hidden = true;
+  document.body.classList.remove('painel-aberto');
+}
+
+/* ---------- Inicialização ---------- */
+
+function iniciar() {
+  // Proteção contra inicialização dupla (ex.: DOMContentLoaded
+  // disparado duas vezes): sem ela, listeners e sincronizações
+  // rodariam em duplicata.
+  if (iniciado) return;
+  iniciado = true;
+  carregarAvaliacoes();
+  carregarApagadas();
+  $('busca').addEventListener('input', renderizar);
+  $('ordenacao').addEventListener('change', renderizar);
+  $('filtro-bairro').addEventListener('change', renderizar);
+  $('filtro-estado').addEventListener('change', renderizar);
+  $('filtro-avaliacao').addEventListener('change', renderizar);
+  $('btn-limpar').addEventListener('click', limparFiltros);
+  $('btn-limpar-2').addEventListener('click', limparFiltros);
+  $('modal-fechar').addEventListener('click', fecharModal);
+  $('modal').addEventListener('click', function (ev) { if (ev.target === $('modal')) fecharModal(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    if (!$('modal').hidden) fecharModal();
+    else if (!$('painel-sync').hidden) fecharPainelSync();
+    else if (!$('painel-novos').hidden) fecharPainelNovos();
+    else if (!$('painel-filtros').hidden) fecharFiltros();
+    else fecharMenu();
+  });
+  $('btn-exportar').addEventListener('click', function () { fecharMenu(); exportar(); });
+  $('btn-importar').addEventListener('click', function () { fecharMenu(); $('input-importar').click(); });
+
+  // Sincronização com o GitHub (menu ⋮).
+  mostrarStatusSyncInicial();
+  $('btn-sincronizar').addEventListener('click', function () { fecharMenu(); sincronizar(); });
+  $('btn-config-sync').addEventListener('click', function () { abrirPainelSync(); });
+  $('btn-salvar-token').addEventListener('click', salvarToken);
+  $('btn-remover-token').addEventListener('click', removerToken);
+  $('btn-fechar-sync').addEventListener('click', fecharPainelSync);
+  $('overlay-sync').addEventListener('click', fecharPainelSync);
+  $('input-importar').addEventListener('change', function () {
+    importarArquivo(this.files && this.files[0]);
+    this.value = '';
+  });
+
+  // Menu ⋮ do cabeçalho.
+  $('btn-menu').addEventListener('click', function (ev) { ev.stopPropagation(); alternarMenu(); });
+  document.addEventListener('click', function (ev) {
+    var menu = $('menu-avaliacoes');
+    if (menu && !menu.hidden && !ev.target.closest('.menu-wrap')) fecharMenu();
+  });
+
+  // Chips de categoria em destaque.
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () { aplicarChip(chip.getAttribute('data-tipo')); });
+  });
+
+  // Painel de filtros (bottom sheet no mobile, painel no desktop).
+  $('btn-filtros').addEventListener('click', abrirFiltros);
+  $('btn-fechar-filtros').addEventListener('click', fecharFiltros);
+  $('overlay-filtros').addEventListener('click', fecharFiltros);
+  $('btn-aplicar').addEventListener('click', function () { renderizar(); fecharFiltros(); });
+
+  // Botão "Atualizar lista" (refresh) e painel "Verificar novos".
+  mostrarUltimaAtualizacao();
+  $('btn-atualizar').addEventListener('click', atualizarLista);
+  $('btn-verificar-novos').addEventListener('click', abrirPainelNovos);
+  $('btn-fechar-novos').addEventListener('click', fecharPainelNovos);
+  $('overlay-novos').addEventListener('click', fecharPainelNovos);
+
+  carregarRestaurantes(false)
+    .then(function () {
+      // Com token configurado, baixa as avaliações do GitHub e mescla.
+      baixarESincronizar();
+    })
+    .catch(function (err) {
+      var msg = 'Não foi possível carregar a lista de restaurantes (data/restaurantes.json ou restaurantes.json na raiz). Verifique se o arquivo está no repositório e recarregue a página. Detalhe: ' + err.message;
+      var erroEl = $('erro');
+      erroEl.textContent = msg;
+      erroEl.hidden = false;
+      if ($('total')) $('total').textContent = '0';
+      $('contagem').textContent = '0 restaurantes encontrados';
+    });
+}
+
+document.addEventListener('DOMContentLoaded', iniciar);
