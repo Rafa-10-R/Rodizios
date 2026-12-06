@@ -18,5 +18,10 @@
     "estrelas": 5,
     "comentario": "A melhor comida mexicana dentre os restaurantes disponíveis.",
     "data": "2026-12-06"
+  },
+  "espetinhomoema": {
+    "estrelas": 4,
+    "comentario": "Ótimo rodízio, um dos melhores de espetinho. Só poderia ter uma maior variedade de carnes e incluir os espetinhos doces no rodízio.",
+    "data": "2026-12-06"
   }
 }
