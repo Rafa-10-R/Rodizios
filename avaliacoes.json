@@ -8,5 +8,10 @@
     "estrelas": 5,
     "comentario": "O melhor rodízio de pizza da cidade. Ingredientes de qualidade, sabores diferenciados e ótimo atendimento.",
     "data": "2026-12-05"
+  },
+  "tocomfome.food": {
+    "estrelas": 4,
+    "comentario": "Ótimo rodízio de pastéis, sendo o único na região. Por vezes deixa a desejar no atendimento, mas os pastéis são bem saborosos.",
+    "data": "2026-12-06"
   }
 }
