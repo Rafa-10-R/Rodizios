@@ -99,12 +99,12 @@ body {
   cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
 }
 .btn-atualizar:disabled { opacity: 0.6; cursor: wait; }
-.btn-aberto-hoje, .btn-perto, .btn-mapa {
+.btn-aberto-hoje, .btn-aberto-agora, .btn-perto, .btn-mapa {
   min-height: 44px; padding: 10px 14px; font: inherit; font-weight: 600;
   border-radius: 12px; border: 1px solid var(--borda); background: var(--cartao); color: var(--verde);
   cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
 }
-.btn-aberto-hoje[aria-pressed="true"], .btn-perto[aria-pressed="true"], .btn-mapa[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+.btn-aberto-hoje[aria-pressed="true"], .btn-aberto-agora[aria-pressed="true"], .btn-perto[aria-pressed="true"], .btn-mapa[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
 .btn-perto:disabled, .btn-mapa:disabled { opacity: 0.6; cursor: wait; }
 .nota-atualizacao { margin: 0 0 10px; font-size: 0.85rem; color: var(--muted); }
 .btn-filtros {
@@ -218,6 +218,9 @@ legend { font-weight: 700; padding: 0 4px; }
 .card-horarios { margin: 4px 0; color: var(--muted); font-size: 0.92rem; }
 .card-unidades { margin: 4px 0 0; color: var(--verde); font-size: 0.9rem; font-weight: 600; }
 .card-distancia { margin: 4px 0; color: var(--verde); font-size: 0.92rem; font-weight: 600; }
+.card-fecha { margin: 4px 0; color: var(--verde); font-size: 0.92rem; font-weight: 600; }
+.status-agora { margin: 8px 0; }
+.status-agora.aberto { color: var(--verde); font-weight: 600; }
 
 /* ---------- Mapa ---------- */
 .mapa-wrap { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 12px; margin: 0 0 14px; }

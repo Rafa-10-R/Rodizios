@@ -1,5 +1,5 @@
 /* Rodízio — app estático, sem backend, sem login.
-   Dados: data/restaurantes.json (359 restaurantes).
+   Dados: data/restaurantes.json (352 restaurantes).
    Avaliações: localStorage, chave "avaliacoes-restaurantes-v1".
    Sincronização (opcional): arquivo avaliacoes.json no repositório
    Rafa-10-R/Rodizios, via GitHub Contents API. O token (fine-grained,
@@ -39,6 +39,7 @@ var FAIXAS = [
 
 var restaurantes = [];
 var abertoHoje = false; // filtro rápido: só restaurantes confirmados abertos hoje
+var abertoAgora = false; // filtro rápido: só restaurantes confirmados abertos neste instante
 var pertoDeMim = false; // "Perto de mim": ordena por distância da posição do usuário
 var posicaoUsuario = null; // {latitude, longitude} — só na memória, nunca salvo nem enviado
 var mapa = null; // instância Leaflet (só existe com internet, carregada sob demanda)
@@ -408,6 +409,7 @@ function lerFiltros() {
     estado: $('filtro-estado').value,
     avaliacao: av ? av.value : '',
     abertoHoje: abertoHoje,
+    abertoAgora: abertoAgora,
     ordenacao: $('ordenacao').value
   };
 }
@@ -425,6 +427,426 @@ function abertoNoDia(r, diaSemana) {
     }
   }
   return false;
+}
+
+/* ---------- "Aberto agora" (parser de horários) ---------- */
+/* O campo `horarios_texto` é texto livre ("11h - 23h45",
+   "Seg e Ter 11h30–17h; Qua e Qui 11h30–23h; Sex e Sáb 11h30–00h;
+   Dom 11h30–19h", "11h30–15h / 18h–22h",
+   "18h–23h30 (Sáb e Dom a partir das 12h)",
+   "Rodízio: Sáb, 12h–22h"). Este parser transforma o texto em
+   intervalos por dia da semana, sem inventar nada: sem horário ou
+   com texto que não dá para transformar em ao menos um intervalo, o
+   restaurante NÃO aparece como aberto agora — continua na lista
+   normal e em "Aberto hoje", só não entra em "Aberto agora".
+   Rótulo do botão é estático ("Aberto agora", sem a hora): a hora
+   viva no rótulo exigiria um relógio e complicaria os testes. */
+
+var DIA_POR_NOME = {
+  dom: 0, domingo: 0,
+  seg: 1, segunda: 1,
+  ter: 2, terca: 2,
+  qua: 3, quarta: 3,
+  qui: 4, quinta: 4,
+  sex: 5, sexta: 5,
+  sab: 6, sabado: 6
+};
+
+/* "Seg a Qui", "Ter-Qui, Dom", "Sex e Sáb", "Dom a Sex",
+   "Todos os dias". Devolve dias (0=dom..6=sáb) ou null sem dia.
+   Procura os nomes dos dias por posição: "Sex e Sáb até 23h" dá
+   [5,6] (o "até 23h" não pode "colar" no Sáb e fazê-lo sumir). */
+function parseDiasExpressao(texto) {
+  if (texto == null) return null;
+  var t = normalizar(texto);
+  if (/todos os dias/.test(t)) return [0, 1, 2, 3, 4, 5, 6];
+  var re = /\b(domingo|dom|segunda|seg|terca|ter|quarta|qua|quinta|qui|sexta|sex|sabado|sab)\b/g;
+  var ocorr = [], m;
+  while ((m = re.exec(t)) !== null) {
+    ocorr.push({ dia: DIA_POR_NOME[m[1]], inicio: m.index, fim: m.index + m[0].length });
+  }
+  if (!ocorr.length) return null;
+  var dias = {};
+  for (var i = 0; i < ocorr.length; i++) {
+    var cur = ocorr[i];
+    var prox = ocorr[i + 1];
+    if (prox) {
+      var entre = t.slice(cur.fim, prox.inicio);
+      if (/^\s*(a|-)\s*$/.test(entre)) {
+        // Faixa "X a Y" / "X-Y", com volta (ex.: "Sex a Dom" = 5,6,0).
+        var d = cur.dia, n = 0;
+        while (n < 7) {
+          dias[d] = true;
+          if (d === prox.dia) break;
+          d = (d + 1) % 7; n++;
+        }
+        i++; // consome o próximo nome
+        continue;
+      }
+    }
+    dias[cur.dia] = true;
+  }
+  return Object.keys(dias).map(Number).sort(function (a, b) { return a - b; });
+}
+
+/* Verdadeiro quando o texto é SÓ uma expressão de dias ("Seg-Qui",
+   "Dom, Qua, Qui", "Sex e Sáb"). "Sex e Sáb até 23h" não é pura. */
+function ehExpressaoDiasPura(texto) {
+  var limpo = normalizar(limparPrefixoDias(texto));
+  var resto = limpo
+    .replace(/todos os dias/g, '')
+    .replace(/\b(domingo|dom|segunda|seg|terca|ter|quarta|qua|quinta|qui|sexta|sex|sabado|sab)\b/g, '')
+    .replace(/[\s,;:\-\/–e]+/g, ' ')
+    .trim();
+  return resto === '';
+}
+
+/* "11h30" -> 690. "24h" -> 1440. null quando inválido. */
+function tempoParaMinutos(h, m) {
+  var hora = Number(h), min = m ? Number(m) : 0;
+  if (hora < 0 || hora > 24 || min < 0 || min > 59) return null;
+  if (hora === 24 && min !== 0) return null;
+  return hora * 60 + min;
+}
+
+/* Normaliza um intervalo: fim 0h vira 24h; fim <= início cruza a
+   meia-noite (ex.: "17h - 1h" vira 17h–25h). */
+function normalizarIntervalo(ini, fim) {
+  if (ini == null || fim == null) return null;
+  if (fim === 0) fim = 1440;
+  if (fim <= ini) fim += 1440;
+  if (fim - ini > 24 * 60 || fim - ini <= 0) return null;
+  return { ini: ini, fim: fim };
+}
+
+/* Tira do começo de um trecho palavras que não são dias, para achar
+   o qualificador de dias: "Almoço Seg a Sex" -> "Seg a Sex". */
+function limparPrefixoDias(texto) {
+  return String(texto || '')
+    .replace(/almoço|almoco|jantar|noite|buffet|rodízio|rodizio|de pizza|só|so|delivery|todos os dias: /gi, ' ')
+    .replace(/[:]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/* Divide o texto em trechos de nível superior, fora dos parênteses:
+   ';' e '·' sempre; '/' só entre horários ("15h / 18h"), nunca em
+   "Sex/Sáb". */
+function dividirTrechos(texto) {
+  var out = [];
+  var atual = '';
+  var i = 0;
+  while (i < texto.length) {
+    var c = texto[i];
+    if (c === ';' || c === '·') {
+      out.push(atual); atual = ''; i++;
+    } else if (c === '/') {
+      var antes = atual.replace(/\s+$/, '').slice(-1);
+      var depois = texto[i + 1] || '';
+      if (/[0-9h)]/.test(antes) && /\d/.test(depois)) { out.push(atual); atual = ''; i++; }
+      else { atual += c; i++; }
+    } else { atual += c; i++; }
+  }
+  out.push(atual);
+  return out.map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+}
+
+/* Extrai grupos "(...)" do texto, substituindo por marcadores §N.
+   Devolve { texto, grupos }. */
+function extrairGrupos(texto) {
+  var grupos = [];
+  var novo = texto.replace(/\(([^()]*)\)/g, function (m, conteudo) {
+    grupos.push(conteudo);
+    return ' §' + (grupos.length - 1) + ' ';
+  });
+  return { texto: novo, grupos: grupos };
+}
+
+function novoAcumulador() {
+  return { regrasBase: [], regrasExcecao: [], overrides: [], iniciosAbertos: [] };
+}
+
+/* Analisa um trecho (ou subtrecho de grupo) e acumula regras/overrides.
+   escopoHeranca: dias a usar quando o trecho não tem qualificador
+   próprio (null = todos os dias). emGrupo: dentro de parênteses,
+   "a partir das" vira override de início em vez de início aberto.
+   Devolve o escopo final (para o próximo subtrecho herdar, ex.:
+   "Sáb 12h-16h / 19h-23h"). */
+function parseTrecho(trecho, grupos, acc, escopoHeranca, emGrupo) {
+  var escopoAtual = escopoHeranca || null; // null = todos os dias
+  var ultimaFaixa = null; // { dias, intervalos } da última faixa encontrada
+  var reToken = /(§\d+)|(\d{1,2}h\d{0,2}\s*-\s*\d{1,2}h\d{0,2})|(\b24h\b)|(a partir das\s+\d{1,2}h\d{0,2})|(até\s+\d{1,2}h\d{0,2})/g;
+  var pos = 0, m;
+  function escopoDoTrecho(ate) {
+    var gap = trecho.slice(pos, ate);
+    var limpo = limparPrefixoDias(gap);
+    var dias = parseDiasExpressao(limpo);
+    if (dias) escopoAtual = dias;
+    return escopoAtual;
+  }
+  function registrarFaixa(iniMin, fimMin, dias) {
+    var iv = normalizarIntervalo(iniMin, fimMin);
+    if (!iv) return;
+    // explícito: o texto diz o dia (ex.: "Sáb 11h-18h"). Herdado:
+    // faixa sem dia, que vale para todos os dias de `dias` — nunca
+    // sozinha prova que um dia fora de `dias` está aberto.
+    iv.explicito = dias != null;
+    var regra = { dias: dias, intervalos: [iv] };
+    acc.regrasBase.push(regra);
+    ultimaFaixa = regra;
+  }
+  while ((m = reToken.exec(trecho)) !== null) {
+    var token = m[0];
+    var indice = m.index;
+    if (/^§\d+$/.test(token)) {
+      // Grupo entre parênteses: analisa o conteúdo como subtrechos.
+      var gi = Number(token.slice(1));
+      var conteudo = grupos[gi] || '';
+      if (/rod[íi]zio/i.test(conteudo)) { pos = reToken.lastIndex; continue; } // sobre o rodízio, não sobre abrir
+      var subAcc = novoAcumulador();
+      var subTrechos = dividirTrechos(conteudo);
+      var escopoGrupo = escopoAtual;
+      for (var s = 0; s < subTrechos.length; s++) {
+        escopoGrupo = parseTrecho(subTrechos[s], grupos, subAcc, escopoGrupo, true);
+      }
+      // Subtrecho com faixas e dias próprios vira regra de exceção;
+      // subtrecho sem faixas e sem dias (ex.: "(só jantar)") é ignorado.
+      // Faixa "pura de dias" (sem tempos) vira escopo retroativo.
+      var tinhaFaixa = false;
+      for (var r = 0; r < subAcc.regrasBase.length; r++) {
+        acc.regrasExcecao.push(subAcc.regrasBase[r]);
+        tinhaFaixa = true;
+      }
+      for (var o = 0; o < subAcc.overrides.length; o++) acc.overrides.push(subAcc.overrides[o]);
+      for (var a = 0; a < subAcc.iniciosAbertos.length; a++) acc.iniciosAbertos.push(subAcc.iniciosAbertos[a]);
+      if (!tinhaFaixa && subAcc.regrasBase.length === 0 && ehExpressaoDiasPura(conteudo)) {
+        // "(Seg-Qui)": só dias, sem tempos — escopo retroativo da última
+        // faixa deste trecho. Grupos com "até"/"a partir" não entram aqui.
+        var diasGrupo = parseDiasExpressao(limparPrefixoDias(conteudo));
+        if (diasGrupo) {
+          if (ultimaFaixa) ultimaFaixa.dias = diasGrupo;
+          escopoAtual = diasGrupo;
+        }
+      }
+      pos = reToken.lastIndex;
+      continue;
+    }
+    if (/^\d{1,2}h\d{0,2}\s*-/.test(token)) {
+      var partes = token.match(/(\d{1,2})h(\d{2})?\s*-\s*(\d{1,2})h(\d{2})?/);
+      var ini = tempoParaMinutos(partes[1], partes[2]);
+      var fim = tempoParaMinutos(partes[3], partes[4]);
+      var diasFaixa = escopoDoTrecho(indice);
+      registrarFaixa(ini, fim, diasFaixa);
+      pos = reToken.lastIndex;
+      continue;
+    }
+    if (token === '24h') {
+      var dias24 = escopoDoTrecho(indice);
+      registrarFaixa(0, 1440, dias24);
+      pos = reToken.lastIndex;
+      continue;
+    }
+    if (/^a partir das/.test(token)) {
+      var hp = token.match(/(\d{1,2})h(\d{2})?/);
+      var iniA = tempoParaMinutos(hp[1], hp[2]);
+      var diasA = escopoDoTrecho(indice);
+      if (iniA != null) {
+        if (emGrupo) {
+          // Dentro do parêntese, "a partir das X" muda a abertura.
+          acc.overrides.push({ dias: diasA, ini: iniA, alvo: 'primeiro' });
+        } else {
+          acc.iniciosAbertos.push({ ini: iniA, dias: diasA });
+        }
+      }
+      pos = reToken.lastIndex;
+      continue;
+    }
+    if (/^até/.test(token)) {
+      var ht = token.match(/(\d{1,2})h(\d{2})?/);
+      var fimA = tempoParaMinutos(ht[1], ht[2]);
+      if (fimA != null) {
+        acc.overrides.push({ dias: escopoDoTrecho(indice), fim: fimA, alvo: /almo[cç]o/i.test(trecho.slice(pos, indice)) ? 'primeiro' : 'ultimo' });
+      }
+      pos = reToken.lastIndex;
+      continue;
+    }
+    pos = reToken.lastIndex;
+  }
+  return escopoAtual;
+}
+
+/* Aplica overrides de um trecho aos intervalos daquele dia.
+   ini-override mexe no primeiro intervalo; fim-override, no último
+   (ou no primeiro quando menciona "almoço"). */
+function aplicarOverrides(intervalos, overrides, dia) {
+  var lista = intervalos.slice();
+  if (!lista.length) return lista;
+  lista.sort(function (a, b) { return a.ini - b.ini; });
+  overrides.forEach(function (ov) {
+    if (ov.dias && ov.dias.indexOf(dia) === -1) return;
+    if (ov.ini != null) {
+      var alvoIni = lista[0];
+      if (ov.ini < alvoIni.fim) lista[0] = { ini: ov.ini, fim: alvoIni.fim, explicito: alvoIni.explicito };
+    }
+    if (ov.fim != null) {
+      var alvoFim = ov.alvo === 'primeiro' ? lista[0] : lista[lista.length - 1];
+      var idx = lista.indexOf(alvoFim);
+      var fim = ov.fim === 0 ? 1440 : ov.fim;
+      if (fim <= alvoFim.ini) fim += 1440;
+      if (fim > alvoFim.ini) lista[idx] = { ini: alvoFim.ini, fim: fim, explicito: alvoFim.explicito };
+    }
+  });
+  return lista;
+}
+
+/* Regra de exceção "abrangente": cobre almoço e jantar — nesse caso
+   ela substitui a base do dia, em vez de se somar a ela. */
+function intervaloCobre(iv) {
+  if (iv.fim - iv.ini >= 24 * 60) return true;
+  return iv.ini <= 15 * 60 && iv.fim >= 18 * 60;
+}
+
+function fundirIntervalos(lista) {
+  var l = lista.slice().sort(function (a, b) { return a.ini - b.ini; });
+  var out = [];
+  l.forEach(function (iv) {
+    var ultimo = out[out.length - 1];
+    if (ultimo && iv.ini <= ultimo.fim) {
+      if (iv.fim > ultimo.fim) ultimo.fim = iv.fim;
+      ultimo.explicito = ultimo.explicito || iv.explicito;
+    } else out.push({ ini: iv.ini, fim: iv.fim, explicito: !!iv.explicito });
+  });
+  return out;
+}
+
+/* Parse principal: devolve { porDia: [7 listas], parseavel: bool,
+   intervalosTotais: n }. */
+function parseHorarios(texto) {
+  var porDia = [[], [], [], [], [], [], []];
+  if (!texto || typeof texto !== 'string') return { porDia: porDia, parseavel: false, intervalosTotais: 0 };
+  var t = texto.replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
+  if (!t) return { porDia: porDia, parseavel: false, intervalosTotais: 0 };
+  var ext = extrairGrupos(t);
+  var trechos = dividirTrechos(ext.texto);
+  var total = 0;
+  trechos.forEach(function (trecho) {
+    var acc = novoAcumulador();
+    parseTrecho(trecho, ext.grupos, acc, null);
+    // Intervalos por dia vindos das regras base e das de exceção.
+    for (var dia = 0; dia < 7; dia++) {
+      var baseDoDia = [];
+      acc.regrasBase.forEach(function (regra) {
+        if (!regra.dias || regra.dias.indexOf(dia) !== -1) baseDoDia = baseDoDia.concat(regra.intervalos);
+      });
+      var excecaoDoDia = [];
+      var excecaoAbrangente = false;
+      acc.regrasExcecao.forEach(function (regra) {
+        if (!regra.dias || regra.dias.indexOf(dia) !== -1) {
+          excecaoDoDia = excecaoDoDia.concat(regra.intervalos);
+          if (regra.intervalos.some(intervaloCobre)) excecaoAbrangente = true;
+        }
+      });
+      var intervalos = excecaoAbrangente ? excecaoDoDia : baseDoDia.concat(excecaoDoDia);
+      // Início aberto ("a partir das X") + override de fim no mesmo dia.
+      acc.iniciosAbertos.forEach(function (ia) {
+        if (ia.dias && ia.dias.indexOf(dia) === -1) return;
+        acc.overrides.forEach(function (ov) {
+          if (ov.fim == null) return;
+          if (ov.dias && ov.dias.indexOf(dia) === -1) return;
+          var fim = ov.fim === 0 ? 1440 : ov.fim;
+          if (fim <= ia.ini) fim += 1440;
+          intervalos.push({ ini: ia.ini, fim: fim, explicito: ia.dias != null });
+        });
+      });
+      intervalos = aplicarOverrides(intervalos, acc.overrides, dia);
+      intervalos = fundirIntervalos(intervalos);
+      porDia[dia] = porDia[dia].concat(intervalos);
+    }
+  });
+  for (var d = 0; d < 7; d++) {
+    porDia[d] = fundirIntervalos(porDia[d]);
+    total += porDia[d].length;
+  }
+  return { porDia: porDia, parseavel: total > 0, intervalosTotais: total };
+}
+
+/* Um intervalo prova abertura num dia quando é explícito para ele
+   (o texto diz o dia) ou quando é herdado (faixa sem dia) e o dia
+   está no campo `dias`. */
+function intervaloVale(iv, dia, dias) {
+  return iv.explicito || dias.indexOf(dia) !== -1;
+}
+
+/* Estado de um ponto (restaurante ou unidade) num instante.
+   estado: 'aberto' | 'fechado' | 'desconhecido'. fechaMin: minuto
+   de fechamento (pode passar de 1440 quando cruza a meia-noite). */
+function statusAbertoAgora(ponto, data) {
+  var dia = data.getDay();
+  if (!ponto || !Array.isArray(ponto.dias) || ponto.dias.length === 0) {
+    return { estado: 'desconhecido', fechaMin: null };
+  }
+  var parsed = parseHorarios(ponto.horarios_texto);
+  if (!parsed.parseavel) return { estado: 'desconhecido', fechaMin: null };
+  var agoraMin = data.getHours() * 60 + data.getMinutes();
+  var hoje = parsed.porDia[dia] || [];
+  for (var i = 0; i < hoje.length; i++) {
+    if (agoraMin >= hoje[i].ini && agoraMin < hoje[i].fim && intervaloVale(hoje[i], dia, ponto.dias)) {
+      return { estado: 'aberto', fechaMin: hoje[i].fim };
+    }
+  }
+  // Madrugada: serviço de ontem que cruza a meia-noite.
+  var ontem = (dia + 6) % 7;
+  var ivs = parsed.porDia[ontem] || [];
+  for (var j = 0; j < ivs.length; j++) {
+    if (ivs[j].fim > 1440 && agoraMin < ivs[j].fim - 1440 && intervaloVale(ivs[j], ontem, ponto.dias)) {
+      return { estado: 'aberto', fechaMin: ivs[j].fim };
+    }
+  }
+  // Nada cobre agora. Dia fora de `dias` = fechado.
+  if (ponto.dias.indexOf(dia) === -1) return { estado: 'fechado', fechaMin: null };
+  // O dia está em `dias`, mas o texto não traz nenhum horário para ele
+  // (ex.: "Dom até 22h" sem abertura, ou só "Seg a Sex ..."): não dá
+  // para afirmar que está fechado — horário desconhecido.
+  if (hoje.length === 0) return { estado: 'desconhecido', fechaMin: null };
+  return { estado: 'fechado', fechaMin: null };
+}
+
+/* Estado do restaurante: aberto se QUALQUER ponto (principal ou
+   unidade) estiver aberto; senão, vale o status da unidade principal.
+   Se a principal está fechada, o restaurante está fechado agora,
+   mesmo que outras unidades não tenham horário informado. */
+function statusRestaurante(r, data) {
+  var pontos = [r].concat(Array.isArray(r.unidades) ? r.unidades : []);
+  for (var i = 0; i < pontos.length; i++) {
+    var st = statusAbertoAgora(pontos[i], data);
+    if (st.estado === 'aberto') return st;
+  }
+  var stMain = statusAbertoAgora(pontos[0], data);
+  if (stMain.estado === 'fechado') return { estado: 'fechado', fechaMin: null };
+  return { estado: 'desconhecido', fechaMin: null };
+}
+
+/* Cache do status por minuto: o filtro roda a cada tecla digitada;
+   sem cache, os 352 horários seriam reparseados a cada render. */
+var cacheAbertoAgora = { minuto: -1, porId: {} };
+
+function statusRestauranteCache(r, data) {
+  var minuto = Math.floor(data.getTime() / 60000);
+  if (cacheAbertoAgora.minuto !== minuto) {
+    cacheAbertoAgora = { minuto: minuto, porId: {} };
+  }
+  if (!cacheAbertoAgora.porId[r.id]) {
+    cacheAbertoAgora.porId[r.id] = statusRestaurante(r, data);
+  }
+  return cacheAbertoAgora.porId[r.id];
+}
+
+/* 1440 -> "00h", 1500 -> "01h", 1425 -> "23h45". */
+function formatarHoraFechamento(minutos) {
+  var m = minutos % 1440;
+  var h = Math.floor(m / 60);
+  var min = m % 60;
+  return String(h).padStart(2, '0') + 'h' + (min ? String(min).padStart(2, '0') : '');
 }
 
 /* ---------- Distância ("Perto de mim") ---------- */
@@ -502,6 +924,10 @@ function filtrar() {
       if (f.zonas.indexOf(zona) === -1) return false;
     }
     if (f.abertoHoje && !abertoNoDia(r, new Date().getDay())) return false;
+    // "Aberto agora": só quem tem abertura confirmada neste instante
+    // (dias + horário parseado). Sem horário, não entra — nunca é
+    // adivinhado que está aberto.
+    if (f.abertoAgora && statusRestauranteCache(r, new Date()).estado !== 'aberto') return false;
     if (f.precos.length) {
       var faixa = r.faixa_preco || '__sem__';
       if (f.precos.indexOf(faixa) === -1) return false;
@@ -562,6 +988,7 @@ function filtrosAtivosCount() {
   if (f.estado) n++;
   if (f.avaliacao) n++;
   if (f.abertoHoje) n++;
+  if (f.abertoAgora) n++;
   if (pertoDeMim) n++;
   return n;
 }
@@ -632,6 +1059,14 @@ function renderizar() {
       var dist = distanciaDe(r);
       if (dist != null) distanciaHtml = '<p class="card-distancia">' + escapar(formatarDistancia(dist)) + ' daqui</p>';
     }
+    // No modo "Aberto agora", o cartão mostra até quando está aberto.
+    var fechaHtml = '';
+    if (abertoAgora) {
+      var stAgora = statusRestauranteCache(r, new Date());
+      if (stAgora.estado === 'aberto' && stAgora.fechaMin != null) {
+        fechaHtml = '<p class="card-fecha">Fecha às ' + escapar(formatarHoraFechamento(stAgora.fechaMin)) + '</p>';
+      }
+    }
     var card = document.createElement('article');
     card.className = 'card';
     card.tabIndex = 0;
@@ -645,6 +1080,7 @@ function renderizar() {
       unidadesHtml +
       distanciaHtml +
       horariosHtml +
+      fechaHtml +
       '<p class="card-linha">' + rodizioHtml + ' · ' + avaliacaoHtml + '</p>';
     card.addEventListener('click', function () { abrirModal(r.id); });
     card.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirModal(r.id); } });
@@ -749,6 +1185,7 @@ function limparFiltros() {
   if (todas) todas.checked = true;
   $('ordenacao').value = 'nome';
   definirAbertoHoje(false);
+  definirAbertoAgora(false);
   definirPertoDeMim(false);
   renderizar();
 }
@@ -762,6 +1199,18 @@ function definirAbertoHoje(valor) {
 
 function alternarAbertoHoje() {
   definirAbertoHoje(!abertoHoje);
+  renderizar();
+}
+
+/* Liga/desliga o filtro "Aberto agora" e atualiza o botão. */
+function definirAbertoAgora(valor) {
+  abertoAgora = !!valor;
+  var btn = $('btn-aberto-agora');
+  if (btn) btn.setAttribute('aria-pressed', String(abertoAgora));
+}
+
+function alternarAbertoAgora() {
+  definirAbertoAgora(!abertoAgora);
   renderizar();
 }
 
@@ -1049,6 +1498,21 @@ function unidadesHtml(r) {
   return '<h3>Unidades (' + r.unidades.length + ')</h3><ul class="unidades-lista">' + itens + '</ul>';
 }
 
+/* Linha de status no modal: "Aberto agora · Fecha às 23h",
+   "Fechado agora" ou "Horário não informado" (sem horário ou com
+   texto que não dá para interpretar — nunca inventado). */
+function statusAgoraHtml(r) {
+  var st = statusRestaurante(r, new Date());
+  if (st.estado === 'aberto') {
+    return '<p class="status-agora aberto"><strong>Agora:</strong> Aberto agora' +
+      (st.fechaMin != null ? ' · Fecha às ' + escapar(formatarHoraFechamento(st.fechaMin)) : '') + '</p>';
+  }
+  if (st.estado === 'fechado') {
+    return '<p class="status-agora"><strong>Agora:</strong> Fechado agora</p>';
+  }
+  return '<p class="status-agora"><strong>Agora:</strong> Horário não informado</p>';
+}
+
 function abrirModal(id) {
   var r = encontrar(id);
   if (!r) return;
@@ -1065,6 +1529,7 @@ function abrirModal(id) {
     '<p><strong>Endereço:</strong> ' + escapar(r.endereco || 'Não encontrado') + '</p>' +
     '<p><strong>Bairro:</strong> ' + escapar(r.bairro || 'Não informado') + ' · <strong>Cidade:</strong> ' + escapar(r.cidade || 'Não informada') + ' · <strong>Estado:</strong> ' + escapar(r.estado || 'Não informado') + ' · <strong>Zona:</strong> ' + escapar(r.zona || 'Não informado') + '</p>' +
     '<p><strong>Funcionamento:</strong> ' + escapar((r.dias_texto || 'Dias não informados') + (r.horarios_texto ? ' · ' + r.horarios_texto : '')) + '</p>' +
+    statusAgoraHtml(r) +
     '<p><strong>Rodízio:</strong> ' + escapar(r.tem_rodizio) + '</p>' +
     '<p><strong>Preço do rodízio:</strong> ' + escapar(r.rodizio_preco_texto || '—') + ' <span class="faixa">' + escapar(precoExibicao(r)) + '</span></p>' +
     unidadesHtml(r) +
@@ -1342,6 +1807,9 @@ function iniciar() {
   // Filtro rápido "Aberto hoje" (só dias confirmados; sem dia, não entra).
   rotuloAbertoHoje();
   $('btn-aberto-hoje').addEventListener('click', alternarAbertoHoje);
+
+  // Filtro rápido "Aberto agora" (dias + horário parseado; sem horário, não entra).
+  $('btn-aberto-agora').addEventListener('click', alternarAbertoAgora);
 
   // "Perto de mim" (geolocalização sob demanda) e mapa.
   $('btn-perto').addEventListener('click', alternarPertoDeMim);
