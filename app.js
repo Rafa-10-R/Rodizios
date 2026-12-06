@@ -408,17 +408,36 @@ function lerFiltros() {
 
 /* "Aberto hoje": só entra quem tem o dia de hoje confirmado no campo
    `dias` (0=dom … 6=sáb). Restaurante sem dias informados NÃO aparece
-   como aberto — dia desconhecido não é dia aberto. */
+   como aberto — dia desconhecido não é dia aberto. Restaurante com
+   várias unidades entra se QUALQUER unidade abrir hoje. */
 function abertoNoDia(r, diaSemana) {
-  return Array.isArray(r.dias) && r.dias.indexOf(diaSemana) !== -1;
+  if (Array.isArray(r.dias) && r.dias.indexOf(diaSemana) !== -1) return true;
+  if (Array.isArray(r.unidades)) {
+    for (var i = 0; i < r.unidades.length; i++) {
+      var u = r.unidades[i];
+      if (Array.isArray(u.dias) && u.dias.indexOf(diaSemana) !== -1) return true;
+    }
+  }
+  return false;
+}
+
+/* Texto de busca: nome, usuário, tipo e, quando houver, nomes e bairros
+   das unidades (ex.: buscar "Morumbi" acha o Outback de lá). */
+function textoBusca(r) {
+  var base = r.nome + ' ' + r.username + ' ' + r.tipo;
+  if (Array.isArray(r.unidades)) {
+    r.unidades.forEach(function (u) {
+      base += ' ' + (u.nome || '') + ' ' + (u.bairro || '') + ' ' + (u.cidade || '');
+    });
+  }
+  return normalizar(base);
 }
 
 function filtrar() {
   var f = lerFiltros();
   var lista = restaurantes.filter(function (r) {
     if (f.busca) {
-      var alvo = normalizar(r.nome + ' ' + r.username + ' ' + r.tipo);
-      if (alvo.indexOf(f.busca) === -1) return false;
+      if (textoBusca(r).indexOf(f.busca) === -1) return false;
     }
     if (f.tipos.length && f.tipos.indexOf(r.tipo) === -1) return false;
     if (f.zonas.length) {
@@ -537,6 +556,10 @@ function renderizar() {
       var horariosTexto = (r.dias_texto || '') + (r.horarios_texto ? ' · ' + r.horarios_texto : '');
       horariosHtml = '<p class="card-horarios">' + escapar(horariosTexto) + '</p>';
     }
+    var unidadesHtml = '';
+    if (Array.isArray(r.unidades) && r.unidades.length > 1) {
+      unidadesHtml = '<p class="card-unidades">' + r.unidades.length + ' unidades</p>';
+    }
     var card = document.createElement('article');
     card.className = 'card';
     card.tabIndex = 0;
@@ -547,6 +570,7 @@ function renderizar() {
       '<p class="card-user">@' + escapar(r.username) + '</p>' +
       precoHtml +
       '<p class="card-local">' + escapar(localidade(r)) + '</p>' +
+      unidadesHtml +
       horariosHtml +
       '<p class="card-linha">' + rodizioHtml + ' · ' + avaliacaoHtml + '</p>';
     card.addEventListener('click', function () { abrirModal(r.id); });
@@ -784,6 +808,27 @@ function hojeISO() {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
+/* Lista de unidades no modal: endereço, bairro/cidade/zona, dias/horários
+   e rodízio de cada unidade, com link para o Google Maps. */
+function unidadesHtml(r) {
+  if (!Array.isArray(r.unidades) || r.unidades.length < 2) return '';
+  var itens = r.unidades.map(function (u) {
+    var local = [u.bairro, u.cidade, u.estado].filter(function (x) { return x; }).join(' · ');
+    if (u.zona) local += (local ? ' · ' : '') + 'Zona ' + u.zona;
+    var func = (u.dias_texto || 'Dias não informados') + (u.horarios_texto ? ' · ' + u.horarios_texto : '');
+    var rod = u.tem_rodizio === 'Sim'
+      ? 'Rodízio: Sim' + (u.rodizio_preco_texto ? ' — ' + u.rodizio_preco_texto : '')
+      : 'Rodízio: ' + (u.tem_rodizio || 'Não informado');
+    var mapsU = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(u.endereco || (u.nome + ' ' + (u.cidade || '')));
+    return '<li><strong>' + escapar(u.nome || 'Unidade') + '</strong><br>' +
+      escapar(u.endereco || 'Endereço não informado') + '<br>' +
+      escapar(local || 'Local não informado') + '<br>' +
+      escapar(func) + '<br>' + escapar(rod) + ' · ' +
+      '<a href="' + escapar(mapsU) + '" target="_blank" rel="noopener">Ver no mapa</a></li>';
+  }).join('');
+  return '<h3>Unidades (' + r.unidades.length + ')</h3><ul class="unidades-lista">' + itens + '</ul>';
+}
+
 function abrirModal(id) {
   var r = encontrar(id);
   if (!r) return;
@@ -802,6 +847,7 @@ function abrirModal(id) {
     '<p><strong>Funcionamento:</strong> ' + escapar((r.dias_texto || 'Dias não informados') + (r.horarios_texto ? ' · ' + r.horarios_texto : '')) + '</p>' +
     '<p><strong>Rodízio:</strong> ' + escapar(r.tem_rodizio) + '</p>' +
     '<p><strong>Preço do rodízio:</strong> ' + escapar(r.rodizio_preco_texto || '—') + ' <span class="faixa">' + escapar(precoExibicao(r)) + '</span></p>' +
+    unidadesHtml(r) +
     '<p class="acoes-perfil"><a class="botao" href="' + escapar(r.instagram_url) + '" target="_blank" rel="noopener">Abrir no Instagram</a> ' +
     '<a class="botao" href="' + escapar(mapsUrl) + '" target="_blank" rel="noopener">Ver no Google Maps</a></p>' +
     '<hr>' +
