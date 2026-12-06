@@ -56,6 +56,8 @@
     <div class="resumo-acoes">
       <button id="btn-atualizar" type="button" class="btn-atualizar" aria-label="Atualizar lista com a última versão publicada">↻ Atualizar lista</button>
       <button id="btn-aberto-hoje" type="button" class="btn-aberto-hoje" aria-pressed="false">Aberto hoje</button>
+      <button id="btn-perto" type="button" class="btn-perto" aria-pressed="false">Perto de mim</button>
+      <button id="btn-mapa" type="button" class="btn-mapa" aria-pressed="false">Mapa</button>
       <button id="btn-filtros" type="button" class="btn-filtros" aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-filtros">Filtros <span id="badge-filtros" class="badge" hidden>0</span></button>
     </div>
   </div>
@@ -75,8 +77,19 @@
       <option value="nome">Nome A–Z</option>
       <option value="preco">Preço: do mais barato ao mais caro</option>
       <option value="avaliacao">Avaliação: maior primeiro</option>
+      <option value="distancia">Distância: mais perto primeiro</option>
     </select>
   </div>
+
+  <section id="mapa-wrap" class="mapa-wrap" hidden>
+    <div class="mapa-cabecalho">
+      <h2>Mapa</h2>
+      <button id="btn-fechar-mapa" type="button" class="btn-fechar" aria-label="Fechar mapa">×</button>
+    </div>
+    <div id="mapa" class="mapa" role="application" aria-label="Mapa dos restaurantes"></div>
+    <p class="legenda">O mapa precisa de internet para carregar. A lista continua funcionando sem internet.</p>
+    <p id="msg-mapa" class="legenda" role="status"></p>
+  </section>
 
   <p id="erro" class="erro" hidden></p>
 

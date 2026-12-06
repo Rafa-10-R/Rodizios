@@ -39,6 +39,12 @@ var FAIXAS = [
 
 var restaurantes = [];
 var abertoHoje = false; // filtro rápido: só restaurantes confirmados abertos hoje
+var pertoDeMim = false; // "Perto de mim": ordena por distância da posição do usuário
+var posicaoUsuario = null; // {latitude, longitude} — só na memória, nunca salvo nem enviado
+var mapa = null; // instância Leaflet (só existe com internet, carregada sob demanda)
+var camadaMarcadores = null;
+var mapaAberto = false;
+var leafletCarregando = null;
 var avaliacoes = {}; // { id: { estrelas, comentario, data } }
 var apagadas = {}; // { id: "AAAA-MM-DD" } — lápides de exclusão (ver mesclarAvaliacoes)
 var modalId = null;
@@ -421,6 +427,57 @@ function abertoNoDia(r, diaSemana) {
   return false;
 }
 
+/* ---------- Distância ("Perto de mim") ---------- */
+/* Distância em linha reta (haversine). Não é distância de carro nem
+   tempo de trajeto: é a distância direta entre dois pontos. */
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  var R = 6371;
+  var dLat = (lat2 - lat1) * Math.PI / 180;
+  var dLon = (lon2 - lon1) * Math.PI / 180;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+/* Todos os pontos de um restaurante: a unidade principal e cada unidade
+   com coordenadas. Sem coordenadas, o restaurante não tem ponto. */
+function coordenadasDe(r) {
+  var pts = [];
+  if (r.latitude != null && r.longitude != null) {
+    pts.push({ latitude: r.latitude, longitude: r.longitude, unidade: null });
+  }
+  if (Array.isArray(r.unidades)) {
+    r.unidades.forEach(function (u) {
+      if (u.latitude != null && u.longitude != null) {
+        pts.push({ latitude: u.latitude, longitude: u.longitude, unidade: u.nome || null });
+      }
+    });
+  }
+  return pts;
+}
+
+/* Distância até o ponto mais próximo do restaurante (unidade mais
+   perto, quando há várias). Sem posição do usuário ou sem coordenadas,
+   devolve null — nunca uma distância inventada. */
+function distanciaDe(r) {
+  if (!posicaoUsuario) return null;
+  var pts = coordenadasDe(r);
+  var menor = null;
+  pts.forEach(function (p) {
+    var d = haversineKm(posicaoUsuario.latitude, posicaoUsuario.longitude, p.latitude, p.longitude);
+    if (menor == null || d < menor) menor = d;
+  });
+  return menor;
+}
+
+function formatarDistancia(km) {
+  if (km == null) return '';
+  if (km < 1) return Math.round(km * 1000) + ' m';
+  return km.toFixed(1).replace('.', ',') + ' km';
+}
+
 /* Texto de busca: nome, usuário, tipo e, quando houver, nomes e bairros
    das unidades (ex.: buscar "Morumbi" acha o Outback de lá). */
 function textoBusca(r) {
@@ -482,6 +539,15 @@ function filtrar() {
       if (mb == null) return -1;
       return mb - ma || a.nome.localeCompare(b.nome, 'pt-BR');
     });
+  } else if (f.ordenacao === 'distancia') {
+    // Sem posição ou sem coordenadas: vai para o fim, sem distância.
+    lista.sort(function (a, b) {
+      var da = distanciaDe(a), db = distanciaDe(b);
+      if (da == null && db == null) return a.nome.localeCompare(b.nome, 'pt-BR');
+      if (da == null) return 1;
+      if (db == null) return -1;
+      return da - db || a.nome.localeCompare(b.nome, 'pt-BR');
+    });
   }
   return lista;
 }
@@ -496,6 +562,7 @@ function filtrosAtivosCount() {
   if (f.estado) n++;
   if (f.avaliacao) n++;
   if (f.abertoHoje) n++;
+  if (pertoDeMim) n++;
   return n;
 }
 
@@ -560,6 +627,11 @@ function renderizar() {
     if (Array.isArray(r.unidades) && r.unidades.length > 1) {
       unidadesHtml = '<p class="card-unidades">' + r.unidades.length + ' unidades</p>';
     }
+    var distanciaHtml = '';
+    if (pertoDeMim) {
+      var dist = distanciaDe(r);
+      if (dist != null) distanciaHtml = '<p class="card-distancia">' + escapar(formatarDistancia(dist)) + ' daqui</p>';
+    }
     var card = document.createElement('article');
     card.className = 'card';
     card.tabIndex = 0;
@@ -571,12 +643,14 @@ function renderizar() {
       precoHtml +
       '<p class="card-local">' + escapar(localidade(r)) + '</p>' +
       unidadesHtml +
+      distanciaHtml +
       horariosHtml +
       '<p class="card-linha">' + rodizioHtml + ' · ' + avaliacaoHtml + '</p>';
     card.addEventListener('click', function () { abrirModal(r.id); });
     card.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirModal(r.id); } });
     el.appendChild(card);
   });
+  if (mapaAberto) atualizarMapa();
 }
 
 /* ---------- Filtros: montar opções ---------- */
@@ -675,6 +749,7 @@ function limparFiltros() {
   if (todas) todas.checked = true;
   $('ordenacao').value = 'nome';
   definirAbertoHoje(false);
+  definirPertoDeMim(false);
   renderizar();
 }
 
@@ -695,6 +770,151 @@ function rotuloAbertoHoje() {
   if (!btn) return;
   var hoje = DIAS_SEMANA_CURTO[new Date().getDay()];
   btn.textContent = 'Aberto hoje · ' + hoje;
+}
+
+/* ---------- "Perto de mim" (geolocalização) ---------- */
+/* A localização só é pedida quando o usuário toca no botão, fica só
+   na memória desta visita (nunca é salva nem enviada a lugar nenhum)
+   e pode ser negada: nesse caso a lista continua como estava. */
+
+function definirPertoDeMim(valor) {
+  pertoDeMim = !!valor;
+  var btn = $('btn-perto');
+  if (btn) btn.setAttribute('aria-pressed', String(pertoDeMim));
+}
+
+function mostrarErroLocalizacao(msg) {
+  var el = $('erro');
+  if (el) { el.textContent = msg; el.hidden = false; }
+}
+
+function esconderErroLocalizacao() {
+  var el = $('erro');
+  if (el) { el.hidden = true; el.textContent = ''; }
+}
+
+function alternarPertoDeMim() {
+  if (pertoDeMim) { definirPertoDeMim(false); renderizar(); return; }
+  if (!navigator.geolocation) {
+    mostrarErroLocalizacao('Este navegador não suporta geolocalização.');
+    return;
+  }
+  var btn = $('btn-perto');
+  if (btn) { btn.disabled = true; btn.textContent = 'Buscando localização…'; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+    if (btn) { btn.disabled = false; btn.textContent = 'Perto de mim'; }
+    definirPertoDeMim(true);
+    $('ordenacao').value = 'distancia';
+    esconderErroLocalizacao();
+    renderizar();
+  }, function () {
+    if (btn) { btn.disabled = false; btn.textContent = 'Perto de mim'; }
+    mostrarErroLocalizacao('Não consegui sua localização — verifique a permissão do navegador.');
+  }, { timeout: 10000 });
+}
+
+/* ---------- Mapa (Leaflet + OpenStreetMap) ---------- */
+/* O mapa precisa de internet para carregar os azulejos e a biblioteca
+   Leaflet (CDN, sem chave de API). Por isso o Leaflet só é carregado
+   quando o mapa é aberto pela primeira vez — sem internet, a lista
+   continua funcionando normalmente. Os arquivos do CDN NÃO entram no
+   cache do service worker. */
+
+function carregarLeaflet() {
+  if (window.L) return Promise.resolve(true);
+  if (leafletCarregando) return leafletCarregando;
+  leafletCarregando = new Promise(function (resolve) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(link);
+    var script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.onload = function () { resolve(true); };
+    script.onerror = function () { resolve(false); };
+    document.head.appendChild(script);
+  });
+  return leafletCarregando;
+}
+
+function abrirMapa() {
+  mapaAberto = true;
+  $('mapa-wrap').hidden = false;
+  $('btn-mapa').setAttribute('aria-pressed', 'true');
+  var msg = $('msg-mapa');
+  carregarLeaflet().then(function (ok) {
+    if (!ok || !window.L) {
+      if (msg) msg.textContent = 'Não foi possível carregar o mapa sem internet. A lista continua funcionando.';
+      return;
+    }
+    if (!mapa) {
+      var centro = posicaoUsuario
+        ? [posicaoUsuario.latitude, posicaoUsuario.longitude]
+        : [-23.5505, -46.6333]; // Sé, São Paulo
+      mapa = window.L.map('mapa').setView(centro, posicaoUsuario ? 13 : 11);
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(mapa);
+      camadaMarcadores = window.L.layerGroup().addTo(mapa);
+    }
+    atualizarMapa(true);
+    setTimeout(function () { if (mapa) mapa.invalidateSize(); }, 100);
+  });
+}
+
+function fecharMapa() {
+  mapaAberto = false;
+  $('mapa-wrap').hidden = true;
+  $('btn-mapa').setAttribute('aria-pressed', 'false');
+}
+
+/* Plota os restaurantes da lista atual (respeita busca e filtros).
+   Um marcador por unidade com coordenadas; no máximo 200, os mais
+   próximos primeiro quando a localização está ativa. Tocar no marcador
+   abre o detalhe do restaurante. */
+function atualizarMapa(ajustarVisao) {
+  if (!mapa || !camadaMarcadores || typeof window.L === 'undefined') return;
+  camadaMarcadores.clearLayers();
+  var lista = filtrar();
+  var pontos = [];
+  lista.forEach(function (r) {
+    coordenadasDe(r).forEach(function (p) {
+      var d = posicaoUsuario
+        ? haversineKm(posicaoUsuario.latitude, posicaoUsuario.longitude, p.latitude, p.longitude)
+        : null;
+      pontos.push({ r: r, lat: p.latitude, lon: p.longitude, unidade: p.unidade, d: d });
+    });
+  });
+  if (posicaoUsuario) {
+    pontos.sort(function (a, b) { return (a.d == null ? 1e9 : a.d) - (b.d == null ? 1e9 : b.d); });
+  }
+  var totalPontos = pontos.length;
+  pontos = pontos.slice(0, 200);
+  pontos.forEach(function (pt) {
+    var titulo = pt.r.nome + (pt.unidade ? ' — ' + pt.unidade : '');
+    var marcador = window.L.marker([pt.lat, pt.lon], { title: titulo });
+    marcador.bindPopup('<strong>' + escapar(titulo) + '</strong><br>' + escapar(pt.r.tipo) +
+      (pt.d != null ? ' · ' + escapar(formatarDistancia(pt.d)) + ' daqui' : ''));
+    marcador.on('click', function () { abrirModal(pt.r.id); });
+    marcador.addTo(camadaMarcadores);
+  });
+  if (posicaoUsuario) {
+    window.L.circleMarker([posicaoUsuario.latitude, posicaoUsuario.longitude], {
+      radius: 8, color: '#173D32', weight: 2, fillColor: '#E7A64B', fillOpacity: 0.9
+    }).addTo(camadaMarcadores).bindPopup('Você está aqui');
+  }
+  var msg = $('msg-mapa');
+  if (msg) {
+    msg.textContent = totalPontos > 200
+      ? 'Mostrando os 200 mais próximos no mapa (de ' + totalPontos + ' pontos na lista). Refine os filtros para ver os demais.'
+      : (totalPontos === 0 ? 'Nenhum restaurante com localização na lista atual.' : '');
+  }
+  if (ajustarVisao && pontos.length) {
+    var bounds = camadaMarcadores.getBounds();
+    if (bounds.isValid()) mapa.fitBounds(bounds.pad(0.1));
+  }
 }
 
 /* ---------- Menu ⋮, chips e painel de filtros ---------- */
@@ -1122,6 +1342,13 @@ function iniciar() {
   // Filtro rápido "Aberto hoje" (só dias confirmados; sem dia, não entra).
   rotuloAbertoHoje();
   $('btn-aberto-hoje').addEventListener('click', alternarAbertoHoje);
+
+  // "Perto de mim" (geolocalização sob demanda) e mapa.
+  $('btn-perto').addEventListener('click', alternarPertoDeMim);
+  $('btn-mapa').addEventListener('click', function () {
+    if (mapaAberto) fecharMapa(); else abrirMapa();
+  });
+  $('btn-fechar-mapa').addEventListener('click', fecharMapa);
   $('modal-fechar').addEventListener('click', fecharModal);
   $('modal').addEventListener('click', function (ev) { if (ev.target === $('modal')) fecharModal(); });
   document.addEventListener('keydown', function (ev) {
@@ -1130,6 +1357,7 @@ function iniciar() {
     else if (!$('painel-sync').hidden) fecharPainelSync();
     else if (!$('painel-novos').hidden) fecharPainelNovos();
     else if (!$('painel-filtros').hidden) fecharFiltros();
+    else if (mapaAberto) fecharMapa();
     else fecharMenu();
   });
   $('btn-exportar').addEventListener('click', function () { fecharMenu(); exportar(); });

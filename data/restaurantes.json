@@ -27,7 +27,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "16h30 - 23h30"
+    "horarios_texto": "16h30 - 23h30",
+    "latitude": -23.56422,
+    "longitude": -46.51292
   },
   {
     "id": "butiquimdacidade",
@@ -58,7 +60,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 16h (Seg-Ter) / 11h30 - 01h (Qua-Sex) / 11h30 - 02h (Sáb) / 11h30 - 23h (Dom)"
+    "horarios_texto": "11h30 - 16h (Seg-Ter) / 11h30 - 01h (Qua-Sex) / 11h30 - 02h (Sáb) / 11h30 - 23h (Dom)",
+    "latitude": -23.55779,
+    "longitude": -46.69032
   },
   {
     "id": "restaurantemexicanissimo",
@@ -89,7 +93,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h e 18h - 23h30 (Seg-Qui) / 12h - 15h e 18h - 00h (Sex-Sáb) / 12h - 22h (Dom)"
+    "horarios_texto": "12h - 15h e 18h - 23h30 (Seg-Qui) / 12h - 15h e 18h - 00h (Sex-Sáb) / 12h - 22h (Dom)",
+    "latitude": -23.55541,
+    "longitude": -46.6891
   },
   {
     "id": "clubedoacaraje",
@@ -118,7 +124,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "15h30 - 22h45 (Qua-Sex) / 12h - 22h45 (Sáb-Dom)"
+    "horarios_texto": "15h30 - 22h45 (Qua-Sex) / 12h - 22h45 (Sáb-Dom)",
+    "latitude": -23.53197,
+    "longitude": -46.79174
   },
   {
     "id": "cervejaria3americas_taboao",
@@ -150,7 +158,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 21h45"
+    "horarios_texto": "11h - 21h45",
+    "latitude": -23.61449,
+    "longitude": -46.77565
   },
   {
     "id": "3tentacoesdelivery",
@@ -173,7 +183,9 @@
     "zona": "Leste",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": -23.55413,
+    "longitude": -46.57487
   },
   {
     "id": "afigueira_churrascaria",
@@ -204,7 +216,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "almazen_chefmazenzwawe",
@@ -234,7 +248,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 00h"
+    "horarios_texto": "12h - 00h",
+    "latitude": -23.55671,
+    "longitude": -46.69258
   },
   {
     "id": "franciulli14",
@@ -264,7 +280,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h - 16h (Ter-Qui) / 11h - 23h (Sex-Sáb) / 11h - 18h (Dom)"
+    "horarios_texto": "11h - 16h (Ter-Qui) / 11h - 23h (Sex-Sáb) / 11h - 18h (Dom)",
+    "latitude": -23.55441,
+    "longitude": -46.64397
   },
   {
     "id": "alibabaroficial",
@@ -295,7 +313,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": -23.50262,
+    "longitude": -46.62761
   },
   {
     "id": "almanararestaurante",
@@ -349,7 +369,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 119,00",
         "preco_min_por_pessoa": 119.0,
-        "preco_max_por_pessoa": 119.0
+        "preco_max_por_pessoa": 119.0,
+        "latitude": -23.5464,
+        "longitude": -46.64199
       },
       {
         "nome": "Oscar Freire",
@@ -372,7 +394,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56544,
+        "longitude": -46.66646
       },
       {
         "nome": "Shopping Iguatemi",
@@ -395,7 +419,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57651,
+        "longitude": -46.68758
       },
       {
         "nome": "Shopping JK Iguatemi",
@@ -418,7 +444,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59147,
+        "longitude": -46.68972
       },
       {
         "nome": "MorumbiShopping",
@@ -441,7 +469,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.62345,
+        "longitude": -46.69821
       },
       {
         "nome": "Shopping Pátio Paulista",
@@ -464,7 +494,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57044,
+        "longitude": -46.64366
       },
       {
         "nome": "Shopping Villa-Lobos",
@@ -487,7 +519,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55169,
+        "longitude": -46.72202
       },
       {
         "nome": "Shopping Jardim Sul",
@@ -510,7 +544,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.63087,
+        "longitude": -46.73641
       },
       {
         "nome": "Shopping Anália Franco",
@@ -533,7 +569,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5614,
+        "longitude": -46.56068
       },
       {
         "nome": "Shopping Bourbon Pompeia",
@@ -556,7 +594,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.52649,
+        "longitude": -46.68091
       },
       {
         "nome": "Shopping Eldorado",
@@ -579,7 +619,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57243,
+        "longitude": -46.69593
       },
       {
         "nome": "Shopping Pátio Higienópolis",
@@ -602,7 +644,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54271,
+        "longitude": -46.6576
       },
       {
         "nome": "Alphaville",
@@ -625,7 +669,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.4955,
+        "longitude": -46.84846
       },
       {
         "nome": "Shopping Iguatemi Campinas",
@@ -648,9 +694,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -22.89267,
+        "longitude": -47.02726
       }
-    ]
+    ],
+    "latitude": -23.5464,
+    "longitude": -46.64199
   },
   {
     "id": "anhangueragrillepizza",
@@ -681,7 +731,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "antenagrill",
@@ -712,7 +764,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 23h"
+    "horarios_texto": "11h - 23h",
+    "latitude": -23.55573,
+    "longitude": -46.66575
   },
   {
     "id": "aofornopizzaria",
@@ -743,7 +797,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 00h"
+    "horarios_texto": "18h - 00h",
+    "latitude": -23.63187,
+    "longitude": -46.759
   },
   {
     "id": "armazem.maya",
@@ -773,7 +829,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "17h - 00h"
+    "horarios_texto": "17h - 00h",
+    "latitude": -23.45531,
+    "longitude": -46.53323
   },
   {
     "id": "artzenrestaurante",
@@ -799,7 +857,9 @@
       6
     ],
     "dias_texto": "Sab - Dom",
-    "horarios_texto": "09h - 13h"
+    "horarios_texto": "09h - 13h",
+    "latitude": -23.5359,
+    "longitude": -46.66216
   },
   {
     "id": "asssbar_tatuape",
@@ -830,7 +890,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": -23.53076,
+    "longitude": -46.57081
   },
   {
     "id": "athorgastronomia",
@@ -856,7 +918,9 @@
       6
     ],
     "dias_texto": "Rodízio: Sáb a Dom",
-    "horarios_texto": "12h - 16h"
+    "horarios_texto": "12h - 16h",
+    "latitude": -23.57224,
+    "longitude": -46.63806
   },
   {
     "id": "ayumisushiprime",
@@ -887,7 +951,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h e 18h - 23h (Seg-Sex) / 11h30 - 23h (Sáb-Dom)"
+    "horarios_texto": "11h30 - 15h e 18h - 23h (Seg-Sex) / 11h30 - 23h (Sáb-Dom)",
+    "latitude": -23.5647,
+    "longitude": -46.55857
   },
   {
     "id": "balacotacomexican",
@@ -917,7 +983,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 00h"
+    "horarios_texto": "18h - 00h",
+    "latitude": -23.56206,
+    "longitude": -46.59326
   },
   {
     "id": "quintaldavobr",
@@ -947,7 +1015,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 17h (Ter-Qui) / 12h - 23h (Sex-Sáb) / 12h - 18h (Dom)"
+    "horarios_texto": "12h - 17h (Ter-Qui) / 12h - 23h (Sex-Sáb) / 12h - 18h (Dom)",
+    "latitude": -23.6495,
+    "longitude": -46.74584
   },
   {
     "id": "bardobrenno_itaim",
@@ -1001,7 +1071,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.58418,
+        "longitude": -46.68261
       },
       {
         "nome": "Bar do Brenno - Pinheiros",
@@ -1024,7 +1096,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56803,
+        "longitude": -46.68866
       },
       {
         "nome": "Bar do Brenno - Jardins",
@@ -1039,7 +1113,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56475,
+        "longitude": -46.66509
       },
       {
         "nome": "Bar do Brenno - Paulista",
@@ -1062,7 +1138,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55637,
+        "longitude": -46.66197
       },
       {
         "nome": "Bar do Brenno - Berrini",
@@ -1077,9 +1155,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       }
-    ]
+    ],
+    "latitude": -23.58418,
+    "longitude": -46.68261
   },
   {
     "id": "barfigueiras",
@@ -1110,7 +1192,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 00h"
+    "horarios_texto": "12h - 00h",
+    "latitude": -23.64215,
+    "longitude": -46.54413
   },
   {
     "id": "barsaopauloo",
@@ -1141,7 +1225,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom: 12h–0h; Seg: 12h–2h; Ter e Qua: 12h–18h; Qui: 12h–1h; Sex e Sáb: 12h–4h"
+    "horarios_texto": "Dom: 12h–0h; Seg: 12h–2h; Ter e Qua: 12h–18h; Qui: 12h–1h; Sex e Sáb: 12h–4h",
+    "latitude": -23.69984,
+    "longitude": -46.71536
   },
   {
     "id": "barakahcozinhaarabe",
@@ -1195,7 +1281,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 84,50 por pessoa (inclui 2 bebidas)",
         "preco_min_por_pessoa": 84.5,
-        "preco_max_por_pessoa": 84.5
+        "preco_max_por_pessoa": 84.5,
+        "latitude": -23.6318,
+        "longitude": -46.70872
       },
       {
         "nome": "Faria Lima",
@@ -1218,7 +1306,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 84,50 por pessoa",
         "preco_min_por_pessoa": 84.5,
-        "preco_max_por_pessoa": 84.5
+        "preco_max_por_pessoa": 84.5,
+        "latitude": -23.57144,
+        "longitude": -46.69023
       },
       {
         "nome": "Itaim",
@@ -1239,7 +1329,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.58478,
+        "longitude": -46.67881
       },
       {
         "nome": "Berrini",
@@ -1260,7 +1352,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.60937,
+        "longitude": -46.69462
       },
       {
         "nome": "Morumbi",
@@ -1275,7 +1369,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.62531,
+        "longitude": -46.6997
       },
       {
         "nome": "Vila Olímpia",
@@ -1290,9 +1386,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59483,
+        "longitude": -46.6809
       }
-    ]
+    ],
+    "latitude": -23.6318,
+    "longitude": -46.70872
   },
   {
     "id": "barecitobar",
@@ -1321,7 +1421,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "17h30 - 01h"
+    "horarios_texto": "17h30 - 01h",
+    "latitude": -23.48869,
+    "longitude": -46.60982
   },
   {
     "id": "restaurantebaruk",
@@ -1352,7 +1454,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 16h45 e 19h - 23h"
+    "horarios_texto": "12h - 16h45 e 19h - 23h",
+    "latitude": -23.58297,
+    "longitude": -46.67607
   },
   {
     "id": "beduesfihas.barueri",
@@ -1383,7 +1487,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Todos os dias: 11h–23h"
+    "horarios_texto": "Todos os dias: 11h–23h",
+    "latitude": -23.53861,
+    "longitude": -46.88706
   },
   {
     "id": "bellaparmavalinhos",
@@ -1413,7 +1519,9 @@
       6
     ],
     "dias_texto": "Ter a Dom (fechado às segundas)",
-    "horarios_texto": "Ter a Qui: 11h–14h30 e 18h–21h; Sex: 11h–14h30 e 18h30–22h; Sáb: 11h–16h e 18h30–22h; Dom: 11h–16h"
+    "horarios_texto": "Ter a Qui: 11h–14h30 e 18h–21h; Sex: 11h–14h30 e 18h30–22h; Sáb: 11h–16h e 18h30–22h; Dom: 11h–16h",
+    "latitude": -22.96906,
+    "longitude": -47.00152
   },
   {
     "id": "buffetbenedita",
@@ -1444,7 +1552,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom: 10h30–15h; Seg a Sáb: 10h30–15h e 18h–22h"
+    "horarios_texto": "Dom: 10h30–15h; Seg a Sáb: 10h30–15h e 18h–22h",
+    "latitude": -23.57806,
+    "longitude": -46.64114
   },
   {
     "id": "beneditabuffet",
@@ -1474,7 +1584,9 @@
       6
     ],
     "dias_texto": "Rodízio: Seg a Sáb",
-    "horarios_texto": "18h - 22h"
+    "horarios_texto": "18h - 22h",
+    "latitude": -23.57806,
+    "longitude": -46.64114
   },
   {
     "id": "beytirestaurante",
@@ -1505,7 +1617,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h30 / 18h - 22h"
+    "horarios_texto": "11h30 - 15h30 / 18h - 22h",
+    "latitude": -23.59348,
+    "longitude": -46.67711
   },
   {
     "id": "bigbossrodizio",
@@ -1536,7 +1650,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "15h - 23h (Sex/Sáb até 0h; Dom 14h - 22h)"
+    "horarios_texto": "15h - 23h (Sex/Sáb até 0h; Dom 14h - 22h)",
+    "latitude": -23.54593,
+    "longitude": -46.57144
   },
   {
     "id": "bistrodangelina",
@@ -1567,7 +1683,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 0h"
+    "horarios_texto": "11h30 - 0h",
+    "latitude": -23.55221,
+    "longitude": -46.54408
   },
   {
     "id": "blackrockburger",
@@ -1598,7 +1716,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h30"
+    "horarios_texto": "11h30 - 23h30",
+    "latitude": -23.45571,
+    "longitude": -46.53273
   },
   {
     "id": "boizaoanaliafranco",
@@ -1652,7 +1772,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 113,90 (rodízio completo regular; Black Friday nov/2026: R$ 84,90 no jantar)",
         "preco_min_por_pessoa": 113.9,
-        "preco_max_por_pessoa": 113.9
+        "preco_max_por_pessoa": 113.9,
+        "latitude": -23.55335,
+        "longitude": -46.56227
       },
       {
         "nome": "Marginal Tietê",
@@ -1675,9 +1797,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 99,90 (seg a sex) / R$ 109,90 (sáb) / R$ 119,90 (dom)",
         "preco_min_por_pessoa": 99.9,
-        "preco_max_por_pessoa": 119.9
+        "preco_max_por_pessoa": 119.9,
+        "latitude": null,
+        "longitude": null
       }
-    ]
+    ],
+    "latitude": -23.55335,
+    "longitude": -46.56227
   },
   {
     "id": "bosschoppburgers",
@@ -1707,7 +1833,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "15h - 23h"
+    "horarios_texto": "15h - 23h",
+    "latitude": -23.62022,
+    "longitude": -46.79042
   },
   {
     "id": "boteco_aclimacao",
@@ -1738,7 +1866,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 0h"
+    "horarios_texto": "11h30 - 0h",
+    "latitude": -23.57553,
+    "longitude": -46.63442
   },
   {
     "id": "botecoboavista",
@@ -1769,7 +1899,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 2h"
+    "horarios_texto": "12h - 2h",
+    "latitude": -23.46444,
+    "longitude": -46.52585
   },
   {
     "id": "boteco_casavelha",
@@ -1799,7 +1931,9 @@
       5
     ],
     "dias_texto": "Dom a Sex (sábado não confirmado)",
-    "horarios_texto": "Almoço Seg a Sex 11h–16h; noite a partir das 19h (Sex até 2h); Dom até 22h"
+    "horarios_texto": "Almoço Seg a Sex 11h–16h; noite a partir das 19h (Sex até 2h); Dom até 22h",
+    "latitude": -23.66006,
+    "longitude": -46.76632
   },
   {
     "id": "botecodourso",
@@ -1828,7 +1962,9 @@
       4
     ],
     "dias_texto": "Rodízio: Seg a Qui e Dom",
-    "horarios_texto": "Seg a Qui 18h - 23h; Dom 13h - 18h"
+    "horarios_texto": "Seg a Qui 18h - 23h; Dom 13h - 18h",
+    "latitude": -23.55822,
+    "longitude": -46.68988
   },
   {
     "id": "boutiquesalad_",
@@ -1852,7 +1988,9 @@
     "zona": "Não informado",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "brascatta",
@@ -1883,7 +2021,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h / 18h - 23h30"
+    "horarios_texto": "11h30 - 15h / 18h - 23h30",
+    "latitude": -23.53175,
+    "longitude": -46.71741
   },
   {
     "id": "brasserie_victoria",
@@ -1914,7 +2054,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 20h"
+    "horarios_texto": "11h30 - 20h",
+    "latitude": -23.58795,
+    "longitude": -46.67494
   },
   {
     "id": "brunholigrill",
@@ -1944,7 +2086,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 15h / 18h30 - 22h30"
+    "horarios_texto": "11h30 - 15h / 18h30 - 22h30",
+    "latitude": -23.17617,
+    "longitude": -46.89827
   },
   {
     "id": "espetinhosbskprime",
@@ -1975,7 +2119,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 16h / 17h - 22h"
+    "horarios_texto": "11h30 - 16h / 17h - 22h",
+    "latitude": -23.53252,
+    "longitude": -46.56972
   },
   {
     "id": "crepe.esplendor",
@@ -2006,7 +2152,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "8h - 18h"
+    "horarios_texto": "8h - 18h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "burgerkingbr",
@@ -2060,7 +2208,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55762,
+        "longitude": -46.66038
       },
       {
         "nome": "Av. Paulista 633",
@@ -2083,7 +2233,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56317,
+        "longitude": -46.6541
       },
       {
         "nome": "Jardim Paulista – Pamplona",
@@ -2106,7 +2258,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57089,
+        "longitude": -46.6609
       },
       {
         "nome": "Av. Brigadeiro Luís Antônio 633",
@@ -2121,7 +2275,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Água Branca – Francisco Matarazzo",
@@ -2136,7 +2292,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.52735,
+        "longitude": -46.67926
       },
       {
         "nome": "Aclimação – Lins de Vasconcelos",
@@ -2151,7 +2309,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57855,
+        "longitude": -46.6241
       },
       {
         "nome": "Indianópolis – Moreira Guimarães (Drive)",
@@ -2166,7 +2326,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.6118,
+        "longitude": -46.65679
       },
       {
         "nome": "São Mateus – Ragueb Chohfi (Drive)",
@@ -2181,9 +2343,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59889,
+        "longitude": -46.46446
       }
-    ]
+    ],
+    "latitude": -23.55762,
+    "longitude": -46.66038
   },
   {
     "id": "burgerxbrasil",
@@ -2214,7 +2380,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 1h"
+    "horarios_texto": "11h - 1h",
+    "latitude": -19.94091,
+    "longitude": -43.93207
   },
   {
     "id": "burgerbits",
@@ -2244,7 +2412,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "burg.up",
@@ -2275,7 +2445,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h30"
+    "horarios_texto": "18h - 23h30",
+    "latitude": -23.57337,
+    "longitude": -46.72545
   },
   {
     "id": "butecodeminassp",
@@ -2306,7 +2478,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 23h30"
+    "horarios_texto": "11h - 23h30",
+    "latitude": -23.55575,
+    "longitude": -46.65719
   },
   {
     "id": "butecoo.7",
@@ -2336,7 +2510,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "11h - 14h / 18h - 22h45"
+    "horarios_texto": "11h - 14h / 18h - 22h45",
+    "latitude": -23.59947,
+    "longitude": -51.64217
   },
   {
     "id": "obutiquimdoespeto",
@@ -2367,7 +2543,9 @@
       6
     ],
     "dias_texto": "Rodízio: Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.46415,
+    "longitude": -46.52605
   },
   {
     "id": "cabralburger",
@@ -2397,7 +2575,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.61571,
+    "longitude": -46.57034
   },
   {
     "id": "caetanoszonasul",
@@ -2427,7 +2607,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 0h"
+    "horarios_texto": "11h30 - 0h",
+    "latitude": -23.62646,
+    "longitude": -46.66534
   },
   {
     "id": "caipineira",
@@ -2458,7 +2640,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Buffet 11h30–17h30; rodízio de pizza 18h–23h"
+    "horarios_texto": "Buffet 11h30–17h30; rodízio de pizza 18h–23h",
+    "latitude": -23.5592,
+    "longitude": -46.44531
   },
   {
     "id": "cajueirozn",
@@ -2487,7 +2671,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "12h - 22h"
+    "horarios_texto": "12h - 22h",
+    "latitude": -23.48267,
+    "longitude": -46.62183
   },
   {
     "id": "caktusosasco",
@@ -2518,7 +2704,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 16h / 18h - 0h"
+    "horarios_texto": "11h - 16h / 18h - 0h",
+    "latitude": -23.53202,
+    "longitude": -46.81314
   },
   {
     "id": "canamanianatural",
@@ -2550,7 +2738,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 19h30"
+    "horarios_texto": "11h30 - 19h30",
+    "latitude": -23.55782,
+    "longitude": -46.63583
   },
   {
     "id": "cantinadirene",
@@ -2581,7 +2771,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h e 19h - 22h30"
+    "horarios_texto": "12h - 15h e 19h - 22h30",
+    "latitude": -23.55975,
+    "longitude": -46.59704
   },
   {
     "id": "cantinadavilahamburgueria",
@@ -2612,7 +2804,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "24h"
+    "horarios_texto": "24h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "carola.restobar",
@@ -2643,7 +2837,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "17h"
+    "horarios_texto": "17h",
+    "latitude": -23.55446,
+    "longitude": -46.65739
   },
   {
     "id": "padariacasacunha",
@@ -2674,7 +2870,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "06h - 22h"
+    "horarios_texto": "06h - 22h",
+    "latitude": -23.53531,
+    "longitude": -46.6654
   },
   {
     "id": "casadapizza.com.br",
@@ -2705,7 +2903,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 00h"
+    "horarios_texto": "18h - 00h",
+    "latitude": -23.70242,
+    "longitude": -46.71478
   },
   {
     "id": "casaturcasp",
@@ -2736,7 +2936,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 22h"
+    "horarios_texto": "11h - 22h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "celeirodafazenda",
@@ -2768,7 +2970,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h30 e 18h - 23h"
+    "horarios_texto": "12h - 15h30 e 18h - 23h",
+    "latitude": -23.49625,
+    "longitude": -46.61224
   },
   {
     "id": "centralmorumbi",
@@ -2799,7 +3003,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "06h - 23h"
+    "horarios_texto": "06h - 23h",
+    "latitude": -23.5922,
+    "longitude": -46.72133
   },
   {
     "id": "charlespizzaria",
@@ -2830,7 +3036,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.61624,
+    "longitude": -46.64343
   },
   {
     "id": "chebrasa",
@@ -2860,7 +3068,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "17h - 23h"
+    "horarios_texto": "17h - 23h",
+    "latitude": -23.14041,
+    "longitude": -46.55462
   },
   {
     "id": "chebaempanadas",
@@ -2888,7 +3098,9 @@
       6
     ],
     "dias_texto": "Rodízio: Qua a Sáb",
-    "horarios_texto": "12h–19h"
+    "horarios_texto": "12h–19h",
+    "latitude": -23.61174,
+    "longitude": -46.68706
   },
   {
     "id": "chef.mineiro",
@@ -2919,7 +3131,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h30"
+    "horarios_texto": "11h30 - 23h30",
+    "latitude": -23.5561,
+    "longitude": -46.65674
   },
   {
     "id": "chefspub",
@@ -2947,7 +3161,9 @@
       6
     ],
     "dias_texto": "Rodízio: Qua a Sáb",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.54331,
+    "longitude": -46.36236
   },
   {
     "id": "chinadaserrasushi",
@@ -2978,7 +3194,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 23h"
+    "horarios_texto": "11h - 23h",
+    "latitude": -23.60733,
+    "longitude": -46.75466
   },
   {
     "id": "chipsburger",
@@ -3008,7 +3226,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 15h e 18h30 - 23h"
+    "horarios_texto": "12h - 15h e 18h30 - 23h",
+    "latitude": -23.5033,
+    "longitude": -46.63524
   },
   {
     "id": "chopptimesp",
@@ -3038,7 +3258,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "11h30 - 15h e 17h - 23h20"
+    "horarios_texto": "11h30 - 15h e 17h - 23h20",
+    "latitude": -23.63016,
+    "longitude": -46.70596
   },
   {
     "id": "churrascariaepizzariaanalia",
@@ -3069,7 +3291,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h30"
+    "horarios_texto": "11h30 - 23h30",
+    "latitude": -23.55524,
+    "longitude": -46.57602
   },
   {
     "id": "anchietagrill",
@@ -3100,7 +3324,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 23h"
+    "horarios_texto": "11h - 23h",
+    "latitude": -23.66929,
+    "longitude": -46.57524
   },
   {
     "id": "churrascariaessenciagaucha",
@@ -3130,7 +3356,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 22h"
+    "horarios_texto": "11h30 - 22h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "churrascariagarzon33",
@@ -3161,7 +3389,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 22h30"
+    "horarios_texto": "12h - 22h30",
+    "latitude": -23.52211,
+    "longitude": -46.60822
   },
   {
     "id": "no_carvao",
@@ -3192,7 +3422,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": -23.58138,
+    "longitude": -46.58709
   },
   {
     "id": "ponteiojaguare",
@@ -3223,7 +3455,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 23h"
+    "horarios_texto": "12h - 23h",
+    "latitude": -23.54846,
+    "longitude": -46.73699
   },
   {
     "id": "tchegauchomboi",
@@ -3254,7 +3488,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 16h"
+    "horarios_texto": "11h - 16h",
+    "latitude": -23.69667,
+    "longitude": -46.77935
   },
   {
     "id": "churrosdamari",
@@ -3284,7 +3520,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 22h"
+    "horarios_texto": "12h - 22h",
+    "latitude": -23.45316,
+    "longitude": -46.56674
   },
   {
     "id": "clubjeca",
@@ -3315,7 +3553,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": -23.5811,
+    "longitude": -46.73097
   },
   {
     "id": "colherdepaubolosedoces",
@@ -3347,7 +3587,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "07h - 21h"
+    "horarios_texto": "07h - 21h",
+    "latitude": -20.5395,
+    "longitude": -47.37541
   },
   {
     "id": "pizzariacomopizza",
@@ -3377,7 +3619,9 @@
       6
     ],
     "dias_texto": "Ter a Dom (fecha às segundas)",
-    "horarios_texto": "Ter a Qui 19h–22h30; Sex e Sáb 19h–23h; Dom 19h–22h"
+    "horarios_texto": "Ter a Qui 19h–22h30; Sex e Sáb 19h–23h; Dom 19h–22h",
+    "latitude": -23.5856,
+    "longitude": -46.83404
   },
   {
     "id": "confeitariavanessapinheiro",
@@ -3404,7 +3648,9 @@
       6
     ],
     "dias_texto": "Rodízio: Sex e Sáb",
-    "horarios_texto": "10h - 19h"
+    "horarios_texto": "10h - 19h",
+    "latitude": -23.62682,
+    "longitude": -46.69995
   },
   {
     "id": "corujinha.restaurantelazer",
@@ -3430,7 +3676,9 @@
       6
     ],
     "dias_texto": "Sáb e Dom",
-    "horarios_texto": "08h30 - 18h"
+    "horarios_texto": "08h30 - 18h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "costelariaeoponto",
@@ -3461,7 +3709,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 16h"
+    "horarios_texto": "11h30 - 16h",
+    "latitude": -23.61498,
+    "longitude": -46.66321
   },
   {
     "id": "crepealphaville",
@@ -3492,7 +3742,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 22h30"
+    "horarios_texto": "11h - 22h30",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "croco.gastrobar",
@@ -3522,7 +3774,9 @@
       6
     ],
     "dias_texto": "Rodízio: Ter a Dom",
-    "horarios_texto": "12h - 15h45 e 18h - 22h30"
+    "horarios_texto": "12h - 15h45 e 18h - 22h30",
+    "latitude": -23.64739,
+    "longitude": -46.54409
   },
   {
     "id": "cromaburguers",
@@ -3553,7 +3807,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 00h"
+    "horarios_texto": "12h - 00h",
+    "latitude": -23.54193,
+    "longitude": -46.77775
   },
   {
     "id": "dbresciachurrascaria",
@@ -3584,7 +3840,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h45 - 23h"
+    "horarios_texto": "11h45 - 23h",
+    "latitude": -23.58373,
+    "longitude": -46.68327
   },
   {
     "id": "dedodelachica",
@@ -3614,7 +3872,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": -23.55576,
+    "longitude": -46.6861
   },
   {
     "id": "degaspinheiros",
@@ -3645,7 +3905,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": -23.55658,
+    "longitude": -46.67609
   },
   {
     "id": "degustarebelem",
@@ -3675,7 +3937,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "Ter a Qui e Dom 18h - 22h; Sex e Sáb 18h - 23h"
+    "horarios_texto": "Ter a Qui e Dom 18h - 22h; Sex e Sáb 18h - 23h",
+    "latitude": -23.17189,
+    "longitude": -46.85715
   },
   {
     "id": "delicias_do_arraia",
@@ -3698,7 +3962,9 @@
     "zona": "Oeste",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": -23.57725,
+    "longitude": -46.70818
   },
   {
     "id": "dipaolobrasil",
@@ -3752,7 +4018,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 143,00",
         "preco_min_por_pessoa": 143.0,
-        "preco_max_por_pessoa": 143.0
+        "preco_max_por_pessoa": 143.0,
+        "latitude": -23.62141,
+        "longitude": -46.69984
       },
       {
         "nome": "Pinheiros",
@@ -3775,7 +4043,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56083,
+        "longitude": -46.69355
       },
       {
         "nome": "Vila Olímpia",
@@ -3798,7 +4068,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.60471,
+        "longitude": -46.67903
       },
       {
         "nome": "Shopping Lar Center",
@@ -3821,7 +4093,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.51678,
+        "longitude": -46.61665
       },
       {
         "nome": "Campinas",
@@ -3844,7 +4118,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Campos do Jordão",
@@ -3867,7 +4143,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -22.71944,
+        "longitude": -45.56836
       },
       {
         "nome": "São José dos Campos",
@@ -3890,7 +4168,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.21442,
+        "longitude": -45.90107
       },
       {
         "nome": "Sorocaba",
@@ -3913,9 +4193,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.53285,
+        "longitude": -47.46216
       }
-    ]
+    ],
+    "latitude": -23.616,
+    "longitude": -46.69655
   },
   {
     "id": "templudohamburguer",
@@ -3946,7 +4230,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h30"
+    "horarios_texto": "18h - 23h30",
+    "latitude": -23.51272,
+    "longitude": -46.47679
   },
   {
     "id": "domgaletosgrill_morumbi",
@@ -4000,7 +4286,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 129,99 por pessoa (rodízio de petisco + bebidas, seg–sex 18h–21h; post 17/07/2025)",
         "preco_min_por_pessoa": 129.99,
-        "preco_max_por_pessoa": 129.99
+        "preco_max_por_pessoa": 129.99,
+        "latitude": -23.62263,
+        "longitude": -46.69535
       },
       {
         "nome": "Haddock Lobo",
@@ -4015,7 +4303,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "General Jardim",
@@ -4030,9 +4320,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       }
-    ]
+    ],
+    "latitude": -23.62263,
+    "longitude": -46.69535
   },
   {
     "id": "dompizza2020",
@@ -4063,7 +4357,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h–0h"
+    "horarios_texto": "18h–0h",
+    "latitude": -23.6434,
+    "longitude": -46.50547
   },
   {
     "id": "doncappone",
@@ -4094,7 +4390,9 @@
       6
     ],
     "dias_texto": "Rodízio: Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.65749,
+    "longitude": -46.53595
   },
   {
     "id": "doncrepe.saoroque",
@@ -4146,7 +4444,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 62,90",
         "preco_min_por_pessoa": 62.9,
-        "preco_max_por_pessoa": 62.9
+        "preco_max_por_pessoa": 62.9,
+        "latitude": -23.52256,
+        "longitude": -47.13202
       },
       {
         "nome": "Sorocaba",
@@ -4169,9 +4469,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.52685,
+        "longitude": -47.49058
       }
-    ]
+    ],
+    "latitude": -23.52256,
+    "longitude": -47.13202
   },
   {
     "id": "donmiguelmexican",
@@ -4201,7 +4505,9 @@
       6
     ],
     "dias_texto": "Rodízio: Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.55003,
+    "longitude": -46.56538
   },
   {
     "id": "dresp_eto",
@@ -4231,7 +4537,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 00h"
+    "horarios_texto": "18h - 00h",
+    "latitude": -23.63417,
+    "longitude": -46.78529
   },
   {
     "id": "dubaione_oficial",
@@ -4261,7 +4569,9 @@
       6
     ],
     "dias_texto": "Ter a Dom (fecha às segundas)",
-    "horarios_texto": "11h30–23h"
+    "horarios_texto": "11h30–23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "duhburgers",
@@ -4291,7 +4601,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 23h45"
+    "horarios_texto": "11h30 - 23h45",
+    "latitude": -23.67114,
+    "longitude": -46.76825
   },
   {
     "id": "elbotinmexicano",
@@ -4322,7 +4634,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "13h - 23h"
+    "horarios_texto": "13h - 23h",
+    "latitude": -23.67468,
+    "longitude": -46.55852
   },
   {
     "id": "cantinaelmariachi",
@@ -4352,7 +4666,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.56033,
+    "longitude": -46.69242
   },
   {
     "id": "emporiodopasteloficial",
@@ -4381,7 +4697,9 @@
       6
     ],
     "dias_texto": "Ter a Sáb",
-    "horarios_texto": "11h30 - 23h30"
+    "horarios_texto": "11h30 - 23h30",
+    "latitude": -23.51277,
+    "longitude": -46.77934
   },
   {
     "id": "encantomineirooficial",
@@ -4412,7 +4730,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h - 22h"
+    "horarios_texto": "11h - 22h",
+    "latitude": -23.56407,
+    "longitude": -46.69
   },
   {
     "id": "esfihariadachacara27",
@@ -4442,7 +4762,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "11h - 23h"
+    "horarios_texto": "11h - 23h",
+    "latitude": -23.6294,
+    "longitude": -46.7007
   },
   {
     "id": "espetinhomoema",
@@ -4473,7 +4795,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "17h - 23h"
+    "horarios_texto": "17h - 23h",
+    "latitude": -23.61194,
+    "longitude": -46.65963
   },
   {
     "id": "esquinaarabe",
@@ -4504,7 +4828,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "17h - 00h"
+    "horarios_texto": "17h - 00h",
+    "latitude": -21.78422,
+    "longitude": -48.17708
   },
   {
     "id": "esquinagold",
@@ -4532,7 +4858,9 @@
       6
     ],
     "dias_texto": "Sex - Dom",
-    "horarios_texto": "17h - 00h"
+    "horarios_texto": "17h - 00h",
+    "latitude": -23.65913,
+    "longitude": -46.85883
   },
   {
     "id": "estancia_caipira_sp",
@@ -4563,7 +4891,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 23h"
+    "horarios_texto": "11h - 23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "famiglia.geraci",
@@ -4594,7 +4924,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 22h"
+    "horarios_texto": "11h30 - 22h",
+    "latitude": -23.5945,
+    "longitude": -46.68425
   },
   {
     "id": "farol_gourmet",
@@ -4624,7 +4956,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "17h - 00h"
+    "horarios_texto": "17h - 00h",
+    "latitude": -23.69055,
+    "longitude": -46.71411
   },
   {
     "id": "feiticobrasileiro",
@@ -4655,7 +4989,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 00h"
+    "horarios_texto": "11h30 - 00h",
+    "latitude": -23.55655,
+    "longitude": -46.65782
   },
   {
     "id": "pizzariafelicita",
@@ -4685,7 +5021,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h (Sex e Sáb até 00h30)"
+    "horarios_texto": "18h - 23h (Sex e Sáb até 00h30)",
+    "latitude": -23.51048,
+    "longitude": -46.87777
   },
   {
     "id": "festivaisceagesp",
@@ -4714,7 +5052,9 @@
       6
     ],
     "dias_texto": "Qui a Dom",
-    "horarios_texto": "18h - 23h30 (Sáb e Dom a partir das 12h)"
+    "horarios_texto": "18h - 23h30 (Sáb e Dom a partir das 12h)",
+    "latitude": -23.535,
+    "longitude": -46.73399
   },
   {
     "id": "pizzariafiodesal",
@@ -4745,7 +5085,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h (Sex e Sáb até 23h30)"
+    "horarios_texto": "18h - 23h (Sex e Sáb até 23h30)",
+    "latitude": -23.58962,
+    "longitude": -46.71814
   },
   {
     "id": "flordoparaisooficial",
@@ -4777,7 +5119,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "06h - 23h"
+    "horarios_texto": "06h - 23h",
+    "latitude": -23.57773,
+    "longitude": -46.64097
   },
   {
     "id": "flying_sushi",
@@ -4831,7 +5175,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 199,90 para o casal (R$ 99,95 por pessoa)",
         "preco_min_por_pessoa": 99.95,
-        "preco_max_por_pessoa": 99.95
+        "preco_max_por_pessoa": 99.95,
+        "latitude": -23.53654,
+        "longitude": -46.66712
       },
       {
         "nome": "Paulista",
@@ -4854,7 +5200,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 199,90 para o casal (R$ 99,95 por pessoa)",
         "preco_min_por_pessoa": 99.95,
-        "preco_max_por_pessoa": 99.95
+        "preco_max_por_pessoa": 99.95,
+        "latitude": -23.57187,
+        "longitude": -46.6443
       },
       {
         "nome": "Morumbi",
@@ -4877,7 +5225,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 199,90 para o casal (R$ 99,95 por pessoa)",
         "preco_min_por_pessoa": 99.95,
-        "preco_max_por_pessoa": 99.95
+        "preco_max_por_pessoa": 99.95,
+        "latitude": -23.60694,
+        "longitude": -46.7252
       },
       {
         "nome": "Butantã",
@@ -4900,7 +5250,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 199,90 para o casal (R$ 99,95 por pessoa)",
         "preco_min_por_pessoa": 99.95,
-        "preco_max_por_pessoa": 99.95
+        "preco_max_por_pessoa": 99.95,
+        "latitude": -23.58761,
+        "longitude": -46.73643
       },
       {
         "nome": "Taboão",
@@ -4923,9 +5275,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 199,90 para o casal (R$ 99,95 por pessoa)",
         "preco_min_por_pessoa": 99.95,
-        "preco_max_por_pessoa": 99.95
+        "preco_max_por_pessoa": 99.95,
+        "latitude": null,
+        "longitude": null
       }
-    ]
+    ],
+    "latitude": -23.53654,
+    "longitude": -46.66712
   },
   {
     "id": "fogacaspizzaria",
@@ -4956,7 +5312,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.69723,
+    "longitude": -46.77927
   },
   {
     "id": "forallsvilamariana",
@@ -4980,7 +5338,9 @@
     "zona": "Sul",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "forneriapresidente",
@@ -5012,7 +5372,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h30 (Sex e Sáb até 23h45)"
+    "horarios_texto": "18h - 23h30 (Sex e Sáb até 23h45)",
+    "latitude": -23.48382,
+    "longitude": -46.54607
   },
   {
     "id": "freedom.freicaneca",
@@ -5044,7 +5406,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 00h (Sex e Sáb até 01h)"
+    "horarios_texto": "11h - 00h (Sex e Sáb até 01h)",
+    "latitude": -23.55604,
+    "longitude": -46.6566
   },
   {
     "id": "galetoitaliagramado",
@@ -5075,7 +5439,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h45 - 15h e 19h - 23h"
+    "horarios_texto": "11h45 - 15h e 19h - 23h",
+    "latitude": -29.38387,
+    "longitude": -50.87907
   },
   {
     "id": "gaucha_grill",
@@ -5106,7 +5472,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom e Seg 11h–15h30; Ter a Qui 11h–22h; Sex e Sáb 11h–23h"
+    "horarios_texto": "Dom e Seg 11h–15h30; Ter a Qui 11h–22h; Sex e Sáb 11h–23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "gauchaochurras",
@@ -5137,7 +5505,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h30"
+    "horarios_texto": "11h30 - 23h30",
+    "latitude": -23.5274,
+    "longitude": -46.57644
   },
   {
     "id": "geovanelepizzas",
@@ -5167,7 +5537,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.71075,
+    "longitude": -46.84917
   },
   {
     "id": "get_steakhouse",
@@ -5198,7 +5570,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "17h - 00h"
+    "horarios_texto": "17h - 00h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "pizzariagrega",
@@ -5228,7 +5602,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "18h - 23h30 (Sex e Sáb até 00h; Qua a Sex almoço 12h - 15h)"
+    "horarios_texto": "18h - 23h30 (Sex e Sáb até 00h; Qua a Sex almoço 12h - 15h)",
+    "latitude": -23.60285,
+    "longitude": -46.6932
   },
   {
     "id": "goldenmorumbi",
@@ -5259,7 +5635,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h e 18h - 22h30 (Sex e Sáb até 23h; Dom almoço até 16h)"
+    "horarios_texto": "11h30 - 15h e 18h - 22h30 (Sex e Sáb até 23h; Dom almoço até 16h)",
+    "latitude": -23.62621,
+    "longitude": -46.70182
   },
   {
     "id": "gracamineira",
@@ -5289,7 +5667,9 @@
       6
     ],
     "dias_texto": "Rodízio: Ter a Sáb",
-    "horarios_texto": "11h30 - 22h30 (Sex e Sáb até 23h)"
+    "horarios_texto": "11h30 - 22h30 (Sex e Sáb até 23h)",
+    "latitude": -23.59791,
+    "longitude": -46.6383
   },
   {
     "id": "gramadogrillraposo",
@@ -5320,7 +5700,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 22h (Seg até 15h30; Sáb até 22h30)"
+    "horarios_texto": "11h - 22h (Seg até 15h30; Sáb até 22h30)",
+    "latitude": -23.59649,
+    "longitude": -46.86321
   },
   {
     "id": "gran_royalle",
@@ -5351,7 +5733,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom 11h30–0h; Seg, Qua e Qui 11h30–23h30; Ter 18h–23h45; Sex e Sáb 11h30–0h"
+    "horarios_texto": "Dom 11h30–0h; Seg, Qua e Qui 11h30–23h30; Ter 18h–23h45; Sex e Sáb 11h30–0h",
+    "latitude": -23.57634,
+    "longitude": -46.45806
   },
   {
     "id": "habanerobar",
@@ -5381,7 +5765,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "17h30 - 23h30 (Sex e Sáb até 00h; Sáb e Dom a partir das 13h)"
+    "horarios_texto": "17h30 - 23h30 (Sex e Sáb até 00h; Sáb e Dom a partir das 13h)",
+    "latitude": -23.50319,
+    "longitude": -46.64224
   },
   {
     "id": "hairusushi",
@@ -5412,7 +5798,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 12h–15h e 18h–23h (Sex até 23h30); Sáb 12h–23h30; Dom 12h–23h"
+    "horarios_texto": "Seg a Sex 12h–15h e 18h–23h (Sex até 23h30); Sáb 12h–23h30; Dom 12h–23h",
+    "latitude": -23.6015,
+    "longitude": -46.63354
   },
   {
     "id": "strikeburguer_",
@@ -5442,7 +5830,9 @@
       6
     ],
     "dias_texto": "Rodízio: Seg a Sáb",
-    "horarios_texto": "18h - 22h"
+    "horarios_texto": "18h - 22h",
+    "latitude": -23.6533,
+    "longitude": -46.71503
   },
   {
     "id": "haruyamasushi",
@@ -5473,7 +5863,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h e 18h - 23h (Sáb e Dom 12h - 23h)"
+    "horarios_texto": "12h - 15h e 18h - 23h (Sáb e Dom 12h - 23h)",
+    "latitude": -23.65698,
+    "longitude": -46.6931
   },
   {
     "id": "hojirotatuape",
@@ -5504,7 +5896,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h e 19h - 23h (Sex e Sáb até 00h)"
+    "horarios_texto": "12h - 15h e 19h - 23h (Sex e Sáb até 00h)",
+    "latitude": -23.54588,
+    "longitude": -46.56799
   },
   {
     "id": "holycrepebr",
@@ -5551,7 +5945,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56828,
+        "longitude": -46.68917
       },
       {
         "nome": "Vila Olímpia",
@@ -5573,9 +5969,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.60037,
+        "longitude": -46.67547
       }
-    ]
+    ],
+    "latitude": -23.56828,
+    "longitude": -46.68917
   },
   {
     "id": "grupoholycrepe",
@@ -5600,7 +6000,9 @@
       6
     ],
     "dias_texto": "Rodízio: Sáb",
-    "horarios_texto": "12h - 22h"
+    "horarios_texto": "12h - 22h",
+    "latitude": -23.56828,
+    "longitude": -46.68917
   },
   {
     "id": "irohasushipirituba",
@@ -5638,9 +6040,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.60957,
+        "longitude": -46.6371
       }
-    ]
+    ],
+    "latitude": -23.60957,
+    "longitude": -46.6371
   },
   {
     "id": "itoshiipremiumsaude",
@@ -5671,7 +6077,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h (Dom até 22h; Sáb a partir das 12h)"
+    "horarios_texto": "11h30 - 23h (Dom até 22h; Sáb a partir das 12h)",
+    "latitude": -23.60921,
+    "longitude": -46.63697
   },
   {
     "id": "itsburger.itapecerica",
@@ -5701,7 +6109,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h (Sex e Sáb até 00h)"
+    "horarios_texto": "18h - 23h (Sex e Sáb até 00h)",
+    "latitude": -23.71223,
+    "longitude": -46.84793
   },
   {
     "id": "izakaya.toki",
@@ -5731,7 +6141,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "Ter a Sex 18h–22h30; Sáb 12h–16h e 18h30–22h30; Dom 12h–15h e 18h30–22h30"
+    "horarios_texto": "Ter a Sex 18h–22h30; Sáb 12h–16h e 18h30–22h30; Dom 12h–15h e 18h30–22h30",
+    "latitude": -23.56228,
+    "longitude": -46.68139
   },
   {
     "id": "jacare.grill",
@@ -5762,7 +6174,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg e Ter 11h30–17h; Qua e Qui 11h30–23h; Sex e Sáb 11h30–00h; Dom 11h30–19h"
+    "horarios_texto": "Seg e Ter 11h30–17h; Qua e Qui 11h30–23h; Sex e Sáb 11h30–00h; Dom 11h30–19h",
+    "latitude": -23.55552,
+    "longitude": -46.68791
   },
   {
     "id": "jeronimoburger",
@@ -5816,7 +6230,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61947,
+        "longitude": -46.65699
       },
       {
         "nome": "Jeronimo Burger Oscar Freire",
@@ -5831,7 +6247,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56113,
+        "longitude": -46.67108
       },
       {
         "nome": "Jeronimo Burger Ramos Batista",
@@ -5846,7 +6264,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59377,
+        "longitude": -46.68366
       },
       {
         "nome": "Jeronimo Burger West Plaza",
@@ -5861,7 +6281,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Jeronimo Burger Tatuapé",
@@ -5876,7 +6298,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5386,
+        "longitude": -46.56813
       },
       {
         "nome": "Jeronimo Burger SP Market",
@@ -5891,7 +6315,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.67674,
+        "longitude": -46.69979
       },
       {
         "nome": "Jeronimo Burger Vila Madalena",
@@ -5906,7 +6332,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55521,
+        "longitude": -46.68962
       },
       {
         "nome": "Jeronimo Burger Penha",
@@ -5921,9 +6349,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.52425,
+        "longitude": -46.54725
       }
-    ]
+    ],
+    "latitude": -23.61947,
+    "longitude": -46.65699
   },
   {
     "id": "joerobertoficial",
@@ -5954,7 +6386,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 12h–15h30 e 18h–23h; Sáb e Dom 12h–23h"
+    "horarios_texto": "Seg a Sex 12h–15h30 e 18h–23h; Sáb e Dom 12h–23h",
+    "latitude": -23.67626,
+    "longitude": -46.53745
   },
   {
     "id": "junjapanesefood",
@@ -5985,7 +6419,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sáb 12h–15h e 19h–23h; Dom 12h–16h e 18h30–22h"
+    "horarios_texto": "Seg a Sáb 12h–15h e 19h–23h; Dom 12h–16h e 18h30–22h",
+    "latitude": -23.45653,
+    "longitude": -46.53178
   },
   {
     "id": "kaishiosasco",
@@ -6016,7 +6452,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Qui 12h–15h e 19h–23h; Sex e Sáb 12h–16h e 19h–23h30; Dom 12h–16h e 19h–23h"
+    "horarios_texto": "Seg a Qui 12h–15h e 19h–23h; Sex e Sáb 12h–16h e 19h–23h30; Dom 12h–16h e 19h–23h",
+    "latitude": -23.55517,
+    "longitude": -46.76066
   },
   {
     "id": "kalikamelrestaurante",
@@ -6054,7 +6492,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56948,
+        "longitude": -46.71314
       },
       {
         "nome": "Kali Kamel (possível novo endereço, CNPJ)",
@@ -6069,9 +6509,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5695,
+        "longitude": -46.71329
       }
-    ]
+    ],
+    "latitude": -23.56948,
+    "longitude": -46.71314
   },
   {
     "id": "kazzabarerestaurante",
@@ -6102,7 +6546,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg 11h–16h; Ter a Qui 11h–00h; Sex e Sáb 11h–01h; Dom 11h–00h"
+    "horarios_texto": "Seg 11h–16h; Ter a Qui 11h–00h; Sex e Sáb 11h–01h; Dom 11h–00h",
+    "latitude": -23.55608,
+    "longitude": -46.6584
   },
   {
     "id": "kiaorapub",
@@ -6131,7 +6577,9 @@
       6
     ],
     "dias_texto": "Ter a Sáb",
-    "horarios_texto": "Ter 18h–23h; Qua 18h–01h; Qui 18h–02h; Sex 18h–03h; Sáb 19h–03h"
+    "horarios_texto": "Ter 18h–23h; Qua 18h–01h; Qui 18h–02h; Sex 18h–03h; Sáb 19h–03h",
+    "latitude": -23.58895,
+    "longitude": -46.67517
   },
   {
     "id": "klabingastronomia",
@@ -6161,7 +6609,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "11h30 - 15h"
+    "horarios_texto": "11h30 - 15h",
+    "latitude": -23.59498,
+    "longitude": -46.63494
   },
   {
     "id": "kobasbarpeixe",
@@ -6187,7 +6637,9 @@
       6
     ],
     "dias_texto": "Rodízio: Sáb e Dom",
-    "horarios_texto": "12h - 15h"
+    "horarios_texto": "12h - 15h",
+    "latitude": -23.07929,
+    "longitude": -47.21925
   },
   {
     "id": "koburgerhamburgueria",
@@ -6239,7 +6691,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Koburger Vila Mariana",
@@ -6254,7 +6708,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.58103,
+        "longitude": -46.62471
       },
       {
         "nome": "Koburger Boituva",
@@ -6269,9 +6725,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.28698,
+        "longitude": -47.67409
       }
-    ]
+    ],
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "kotaysushi",
@@ -6302,7 +6762,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 12h–15h e 19h–23h; Sáb e Dom 12h–16h e 19h–23h"
+    "horarios_texto": "Seg a Sex 12h–15h e 19h–23h; Sáb e Dom 12h–16h e 19h–23h",
+    "latitude": -23.58625,
+    "longitude": -46.64081
   },
   {
     "id": "kyooriental",
@@ -6334,7 +6796,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Qui 12h–15h e 18h–23h; Sex 12h–15h e 18h–00h; Sáb e Dom 12h–00h"
+    "horarios_texto": "Seg a Qui 12h–15h e 18h–23h; Sex 12h–15h e 18h–00h; Sáb e Dom 12h–00h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "kyodotemaki",
@@ -6364,7 +6828,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "Seg a Sex 12h–15h e 18h30–22h; Sáb 12h–22h"
+    "horarios_texto": "Seg a Sex 12h–15h e 18h30–22h; Sáb 12h–22h",
+    "latitude": -23.54399,
+    "longitude": -46.76629
   },
   {
     "id": "kyokosushibutanta",
@@ -6395,7 +6861,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Qui 11h30–15h e 18h30–23h; Sex 11h30–15h e 18h30–00h; Sáb 12h–00h; Dom 12h–23h"
+    "horarios_texto": "Seg a Qui 11h30–15h e 18h30–23h; Sex 11h30–15h e 18h30–00h; Sáb 12h–00h; Dom 12h–23h",
+    "latitude": -23.58024,
+    "longitude": -46.7369
   },
   {
     "id": "labuenaondamoema",
@@ -6426,7 +6894,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom a Qui 11h–22h; Sex e Sáb 11h–22h30"
+    "horarios_texto": "Dom a Qui 11h–22h; Sex e Sáb 11h–22h30",
+    "latitude": -23.60728,
+    "longitude": -46.66771
   },
   {
     "id": "lamexicanasp",
@@ -6456,7 +6926,9 @@
       6
     ],
     "dias_texto": "Ter a Sáb",
-    "horarios_texto": "Ter a Sex 12h–15h; Sáb 12h–16h"
+    "horarios_texto": "Ter a Sex 12h–15h; Sáb 12h–16h",
+    "latitude": -23.59379,
+    "longitude": -46.67877
   },
   {
     "id": "lavillamexicana",
@@ -6488,7 +6960,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h e 18h - 23h"
+    "horarios_texto": "12h - 15h e 18h - 23h",
+    "latitude": -23.63481,
+    "longitude": -46.71185
   },
   {
     "id": "lanchonetedacidade",
@@ -6519,7 +6993,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 23h"
+    "horarios_texto": "12h - 23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "larvegan",
@@ -6544,7 +7020,9 @@
       6
     ],
     "dias_texto": "Sab",
-    "horarios_texto": "19h"
+    "horarios_texto": "19h",
+    "latitude": -23.52492,
+    "longitude": -46.68522
   },
   {
     "id": "lasquecas.santoandre",
@@ -6575,7 +7053,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 11h–23h30; Sáb 11h30–23h30; Dom 11h30–22h"
+    "horarios_texto": "Seg a Sex 11h–23h30; Sáb 11h30–23h30; Dom 11h30–22h",
+    "latitude": -23.65459,
+    "longitude": -46.536
   },
   {
     "id": "lavillebakery",
@@ -6606,7 +7086,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg 6h–23h; Ter a Dom 24h"
+    "horarios_texto": "Seg 6h–23h; Ter a Dom 24h",
+    "latitude": -23.60863,
+    "longitude": -46.75611
   },
   {
     "id": "lelisespetaria",
@@ -6636,7 +7118,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "11h - 20h"
+    "horarios_texto": "11h - 20h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "lifepokeitaim",
@@ -6666,7 +7150,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "Seg a Sex 11h–18h; Sáb 13h–21h"
+    "horarios_texto": "Seg a Sex 11h–18h; Sáb 13h–21h",
+    "latitude": -23.58638,
+    "longitude": -46.67765
   },
   {
     "id": "casalovesp",
@@ -6693,7 +7179,9 @@
       6
     ],
     "dias_texto": "Qui a Sáb",
-    "horarios_texto": "Qui 20h–01h; Sex e Sáb 20h–02h"
+    "horarios_texto": "Qui 20h–01h; Sex e Sáb 20h–02h",
+    "latitude": -23.54591,
+    "longitude": -46.64497
   },
   {
     "id": "mdogaocaucaia",
@@ -6724,7 +7212,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom e Seg 11h–23h; Ter a Qui 11h–23h30; Sex e Sáb 11h–00h"
+    "horarios_texto": "Dom e Seg 11h–23h; Ter a Qui 11h–23h30; Sex e Sáb 11h–00h",
+    "latitude": -23.68603,
+    "longitude": -47.02199
   },
   {
     "id": "macaxeira.pinheiros",
@@ -6762,7 +7252,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.58873,
+        "longitude": -46.67446
       },
       {
         "nome": "Macaxeira Moema",
@@ -6777,7 +7269,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.60633,
+        "longitude": -46.67214
       },
       {
         "nome": "Macaxeira Morumbi",
@@ -6792,7 +7286,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.62947,
+        "longitude": -46.73177
       },
       {
         "nome": "Macaxeira Perdizes",
@@ -6807,7 +7303,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.53758,
+        "longitude": -46.67464
       },
       {
         "nome": "Macaxeira Anália Franco",
@@ -6822,7 +7320,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55283,
+        "longitude": -46.56541
       },
       {
         "nome": "Macaxeira Vila Olímpia",
@@ -6837,9 +7337,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59545,
+        "longitude": -46.68664
       }
-    ]
+    ],
+    "latitude": -23.58873,
+    "longitude": -46.67446
   },
   {
     "id": "maisburguinho",
@@ -6891,7 +7395,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 a R$ 79,90 por pessoa (quarta-feira R$ 49,90 promocional; terça e quinta R$ 69,90; sexta, sábado, domingo e feriados R$ 79,90)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 79.9
+        "preco_max_por_pessoa": 79.9,
+        "latitude": -23.4833,
+        "longitude": -46.6344
       },
       {
         "nome": "Moema",
@@ -6913,7 +7419,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 a R$ 79,90 por pessoa (quarta-feira R$ 49,90 promocional; terça e quinta R$ 69,90; sexta, sábado, domingo e feriados R$ 79,90)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 79.9
+        "preco_max_por_pessoa": 79.9,
+        "latitude": -23.61494,
+        "longitude": -46.66509
       },
       {
         "nome": "Tatuapé",
@@ -6928,9 +7436,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 a R$ 79,90 por pessoa (quarta-feira R$ 49,90 promocional; terça e quinta R$ 69,90; sexta, sábado, domingo e feriados R$ 79,90)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 79.9
+        "preco_max_por_pessoa": 79.9,
+        "latitude": -23.54412,
+        "longitude": -46.56425
       }
-    ]
+    ],
+    "latitude": -23.4833,
+    "longitude": -46.6344
   },
   {
     "id": "maispizzinha",
@@ -6960,7 +7472,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.4833,
+    "longitude": -46.63457
   },
   {
     "id": "mamaleilarestaurante",
@@ -6989,7 +7503,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "11h30 - 19h (Dom, Qua, Qui) · 11h30 - 21h30 (Sex, Sáb)"
+    "horarios_texto": "11h30 - 19h (Dom, Qua, Qui) · 11h30 - 21h30 (Sex, Sáb)",
+    "latitude": -23.55617,
+    "longitude": -46.68109
   },
   {
     "id": "mamascrepescreperia",
@@ -7012,7 +7528,9 @@
     "zona": "Grande SP",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": -23.61866,
+    "longitude": -46.77167
   },
   {
     "id": "mammaconcetta_pizzaepasta",
@@ -7042,7 +7560,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h30 - 23h (Ter-Qui, Dom) · 18h30 - 23h30 (Sex, Sáb)"
+    "horarios_texto": "18h30 - 23h (Ter-Qui, Dom) · 18h30 - 23h30 (Sex, Sáb)",
+    "latitude": -23.55004,
+    "longitude": -46.55633
   },
   {
     "id": "manihisushitambore",
@@ -7073,7 +7593,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 23h (Seg-Sáb) · 12h - 22h (Dom)"
+    "horarios_texto": "12h - 23h (Seg-Sáb) · 12h - 22h (Dom)",
+    "latitude": -23.50515,
+    "longitude": -46.83271
   },
   {
     "id": "mansaodapizzaoficial",
@@ -7104,7 +7626,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h30 (Dom-Qui) · 18h - 23h45 (Sex, Sáb)"
+    "horarios_texto": "18h - 23h30 (Dom-Qui) · 18h - 23h45 (Sex, Sáb)",
+    "latitude": -23.58508,
+    "longitude": -46.61854
   },
   {
     "id": "marebarsp",
@@ -7133,7 +7657,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "12h - 00h (Dom até 22h)"
+    "horarios_texto": "12h - 00h (Dom até 22h)",
+    "latitude": -23.5494,
+    "longitude": -46.57003
   },
   {
     "id": "mcdonalds_br",
@@ -7172,7 +7698,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55965,
+        "longitude": -46.65726
       },
       {
         "nome": "Av. Paulista 810",
@@ -7195,7 +7723,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56592,
+        "longitude": -46.65021
       },
       {
         "nome": "Shopping Cidade São Paulo",
@@ -7218,7 +7748,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56371,
+        "longitude": -46.65295
       },
       {
         "nome": "Av. Paulista 2034",
@@ -7233,7 +7765,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5586,
+        "longitude": -46.65939
       },
       {
         "nome": "Anália Franco – Regente Feijó 1739",
@@ -7248,7 +7782,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5614,
+        "longitude": -46.56068
       },
       {
         "nome": "Tatuapé – Regente Feijó 1644",
@@ -7263,7 +7799,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56164,
+        "longitude": -46.56344
       },
       {
         "nome": "Santana – Braz Leme",
@@ -7278,7 +7816,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.50402,
+        "longitude": -46.6392
       },
       {
         "nome": "Itaim Bibi – Faria Lima",
@@ -7293,7 +7833,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Butantã – Francisco Morato",
@@ -7308,7 +7850,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5765,
+        "longitude": -46.70738
       },
       {
         "nome": "Morumbi – Giovanni Gronchi",
@@ -7323,9 +7867,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.63234,
+        "longitude": -46.73711
       }
-    ]
+    ],
+    "latitude": -23.55965,
+    "longitude": -46.65726
   },
   {
     "id": "restaurantemomozinho",
@@ -7355,7 +7903,9 @@
       6
     ],
     "dias_texto": "Ter a Dom (almoço)",
-    "horarios_texto": "12h - 15h (Sáb e Dom até 16h30)"
+    "horarios_texto": "12h - 15h (Sáb e Dom até 16h30)",
+    "latitude": -23.5295,
+    "longitude": -46.72854
   },
   {
     "id": "monteirinho_rb",
@@ -7384,7 +7934,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "18h - 22h (Qua, Qui, Dom) · 18h - 00h (Sex, Sáb)"
+    "horarios_texto": "18h - 22h (Qua, Qui, Dom) · 18h - 00h (Sex, Sáb)",
+    "latitude": -23.70527,
+    "longitude": -46.70074
   },
   {
     "id": "moriohtasushi",
@@ -7415,7 +7967,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h · 19h - 23h (Seg-Qui) · 19h - 00h (Sex, Sáb)"
+    "horarios_texto": "12h - 15h · 19h - 23h (Seg-Qui) · 19h - 00h (Sex, Sáb)",
+    "latitude": -23.58426,
+    "longitude": -46.6855
   },
   {
     "id": "mrcheneyoficial",
@@ -7470,7 +8024,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56371,
+        "longitude": -46.65295
       },
       {
         "nome": "Shopping Anália Franco",
@@ -7493,7 +8049,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5614,
+        "longitude": -46.56068
       },
       {
         "nome": "Bourbon Shopping",
@@ -7516,7 +8074,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.53457,
+        "longitude": -46.66391
       },
       {
         "nome": "Center Norte",
@@ -7539,7 +8099,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.51626,
+        "longitude": -46.6177
       },
       {
         "nome": "Shopping Eldorado",
@@ -7562,7 +8124,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57243,
+        "longitude": -46.69593
       },
       {
         "nome": "Shopping Ibirapuera",
@@ -7585,7 +8149,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61012,
+        "longitude": -46.66718
       },
       {
         "nome": "Vila Olímpia – Cardoso de Melo",
@@ -7608,7 +8174,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59609,
+        "longitude": -46.68931
       },
       {
         "nome": "Casa Verde",
@@ -7631,7 +8199,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.50921,
+        "longitude": -46.66106
       },
       {
         "nome": "ABC Shopping – Santo André",
@@ -7654,7 +8224,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.66803,
+        "longitude": -46.5336
       },
       {
         "nome": "Internacional Shopping Guarulhos",
@@ -7677,9 +8249,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.48808,
+        "longitude": -46.54919
       }
-    ]
+    ],
+    "latitude": -23.56371,
+    "longitude": -46.65295
   },
   {
     "id": "myblendburger",
@@ -7709,7 +8285,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h (Ter-Qui) · 18h - 00h (Sex, Sáb) · 18h - 22h30 (Dom)"
+    "horarios_texto": "18h - 23h (Ter-Qui) · 18h - 00h (Sex, Sáb) · 18h - 22h30 (Dom)",
+    "latitude": -23.6845,
+    "longitude": -46.5584
   },
   {
     "id": "namontanha",
@@ -7738,7 +8316,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "12h - 18h"
+    "horarios_texto": "12h - 18h",
+    "latitude": -23.72074,
+    "longitude": -46.83637
   },
   {
     "id": "nagairosushi",
@@ -7769,7 +8349,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h30 · 18h30 - 22h (Seg-Qui) · 12h - 22h (Sáb, Dom)"
+    "horarios_texto": "11h30 - 15h30 · 18h30 - 22h (Seg-Qui) · 12h - 22h (Sáb, Dom)",
+    "latitude": -23.52735,
+    "longitude": -46.67926
   },
   {
     "id": "nakatozonasul",
@@ -7823,7 +8405,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 99,90 (almoço seg–sex) / R$ 119,90 (jantar seg–qui) / R$ 139,90 (sex à noite, fins de semana e feriados) — bebidas e 1 sorvete inclusos",
         "preco_min_por_pessoa": 99.9,
-        "preco_max_por_pessoa": 139.9
+        "preco_max_por_pessoa": 139.9,
+        "latitude": -23.68478,
+        "longitude": -46.74532
       },
       {
         "nome": "Cotia",
@@ -7846,7 +8430,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.60498,
+        "longitude": -46.91572
       },
       {
         "nome": "Osasco",
@@ -7869,7 +8455,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54247,
+        "longitude": -46.77426
       },
       {
         "nome": "São Bernardo do Campo",
@@ -7892,7 +8480,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.70128,
+        "longitude": -46.5773
       },
       {
         "nome": "Taboão da Serra",
@@ -7915,9 +8505,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61907,
+        "longitude": -46.7699
       }
-    ]
+    ],
+    "latitude": -23.68478,
+    "longitude": -46.74532
   },
   {
     "id": "nativasexpressbutanta",
@@ -7956,7 +8550,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Nativas Grill Butantã (churrascaria)",
@@ -7971,7 +8567,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57945,
+        "longitude": -46.74655
       },
       {
         "nome": "Nativas Express Mooca",
@@ -7986,9 +8584,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55935,
+        "longitude": -46.5827
       }
-    ]
+    ],
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "naturaldasanas",
@@ -8019,7 +8621,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h (Seg-Sex) · 11h30 - 16h (Sáb, Dom)"
+    "horarios_texto": "11h30 - 15h (Seg-Sex) · 11h30 - 16h (Sáb, Dom)",
+    "latitude": -23.6068,
+    "longitude": -46.67042
   },
   {
     "id": "nestorpizzariagastro",
@@ -8050,7 +8654,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 15h · 18h - 23h"
+    "horarios_texto": "11h - 15h · 18h - 23h",
+    "latitude": -23.5837,
+    "longitude": -46.57469
   },
   {
     "id": "newsorvetesjaguariuna",
@@ -8081,7 +8687,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "13h - 20h (Seg-Sex) · 12h - 20h (Sáb, Dom)"
+    "horarios_texto": "13h - 20h (Seg-Sex) · 12h - 20h (Sáb, Dom)",
+    "latitude": -22.69504,
+    "longitude": -46.981
   },
   {
     "id": "niigata_sushi",
@@ -8112,7 +8720,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h · 18h30 - 23h (Seg-Sex) · 12h - 23h (Sáb) · 12h - 22h (Dom)"
+    "horarios_texto": "11h30 - 15h · 18h30 - 23h (Seg-Sex) · 12h - 23h (Sáb) · 12h - 22h (Dom)",
+    "latitude": -23.53884,
+    "longitude": -46.72777
   },
   {
     "id": "nira.sushi",
@@ -8143,7 +8753,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h · 19h - 23h"
+    "horarios_texto": "12h - 15h · 19h - 23h",
+    "latitude": -23.59026,
+    "longitude": -46.57442
   },
   {
     "id": "niwamorumbi",
@@ -8174,7 +8786,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h · 19h - 23h (Seg-Qui) · 19h - 00h (Sex) · 12h - 00h (Sáb) · 12h - 23h (Dom)"
+    "horarios_texto": "12h - 15h · 19h - 23h (Seg-Qui) · 19h - 00h (Sex) · 12h - 00h (Sáb) · 12h - 23h (Dom)",
+    "latitude": -23.61479,
+    "longitude": -46.74176
   },
   {
     "id": "nonnaspaola.interlagos",
@@ -8228,7 +8842,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.67949,
+        "longitude": -46.68668
       },
       {
         "nome": "Vila das Belezas",
@@ -8251,9 +8867,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.63904,
+        "longitude": -46.74197
       }
-    ]
+    ],
+    "latitude": -23.67949,
+    "longitude": -46.68668
   },
   {
     "id": "nonnaspaola.viladasbelezas",
@@ -8307,7 +8927,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.63904,
+        "longitude": -46.74197
       },
       {
         "nome": "Interlagos",
@@ -8330,9 +8952,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.67949,
+        "longitude": -46.68668
       }
-    ]
+    ],
+    "latitude": -23.63904,
+    "longitude": -46.74197
   },
   {
     "id": "nossojapinhabutanta",
@@ -8364,7 +8990,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h · 19h - 23h (Seg-Sex) · 12h - 16h · 19h - 23h (Sáb, Dom)"
+    "horarios_texto": "12h - 15h · 19h - 23h (Seg-Sex) · 12h - 16h · 19h - 23h (Sáb, Dom)",
+    "latitude": -23.57768,
+    "longitude": -46.74067
   },
   {
     "id": "nova_fazendadocaipira",
@@ -8395,7 +9023,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "nuevomexicobar",
@@ -8425,7 +9055,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 23h30 (Ter-Sáb) · 13h - 21h30 (Dom)"
+    "horarios_texto": "12h - 23h30 (Ter-Sáb) · 13h - 21h30 (Dom)",
+    "latitude": -23.49998,
+    "longitude": -46.63237
   },
   {
     "id": "pizzariaofornes",
@@ -8463,7 +9095,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59723,
+        "longitude": -46.63004
       },
       {
         "nome": "O Fornês Santana",
@@ -8478,9 +9112,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.49158,
+        "longitude": -46.62863
       }
-    ]
+    ],
+    "latitude": -23.59723,
+    "longitude": -46.63004
   },
   {
     "id": "omineiroprime",
@@ -8511,7 +9149,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 00h (Dom-Qua, Sáb) · 11h - 01h (Qui, Sex)"
+    "horarios_texto": "11h - 00h (Dom-Qua, Sáb) · 11h - 01h (Qui, Sex)",
+    "latitude": -23.55671,
+    "longitude": -46.65762
   },
   {
     "id": "otcheoficial",
@@ -8549,7 +9189,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.6375,
+        "longitude": -46.71185
       },
       {
         "nome": "Bar Tchê! Santo André (original)",
@@ -8564,9 +9206,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.65367,
+        "longitude": -46.53448
       }
-    ]
+    ],
+    "latitude": -23.6375,
+    "longitude": -46.71185
   },
   {
     "id": "odosushi",
@@ -8597,7 +9243,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h / 18h30 - 23h"
+    "horarios_texto": "11h30 - 15h / 18h30 - 23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "oficinapizzabar",
@@ -8623,7 +9271,9 @@
       4
     ],
     "dias_texto": "Rodízio: Qua e Qui",
-    "horarios_texto": "18h - 22h"
+    "horarios_texto": "18h - 22h",
+    "latitude": -23.5455,
+    "longitude": -46.76286
   },
   {
     "id": "omalleysbar",
@@ -8654,7 +9304,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "17h - 02h30"
+    "horarios_texto": "17h - 02h30",
+    "latitude": -23.55831,
+    "longitude": -46.66597
   },
   {
     "id": "osteriagenerale",
@@ -8685,7 +9337,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 23h"
+    "horarios_texto": "11h - 23h",
+    "latitude": -23.56598,
+    "longitude": -46.65588
   },
   {
     "id": "othe.sp",
@@ -8708,7 +9362,9 @@
     "zona": "Oeste",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": -23.5606,
+    "longitude": -46.68972
   },
   {
     "id": "oyokisushi",
@@ -8739,7 +9395,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h / 18h30 - 23h"
+    "horarios_texto": "12h - 15h / 18h30 - 23h",
+    "latitude": -23.622,
+    "longitude": -46.78463
   },
   {
     "id": "padariabelasartes",
@@ -8793,7 +9451,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.6181,
+        "longitude": -46.79513
       },
       {
         "nome": "Padaria Belas Artes - Régis Bittencourt",
@@ -8808,7 +9468,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Padaria Belas Artes - Vida Nova",
@@ -8823,7 +9485,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61025,
+        "longitude": -46.76872
       },
       {
         "nome": "Padaria Belas Artes - Parque São Joaquim",
@@ -8838,7 +9502,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.63993,
+        "longitude": -46.79564
       },
       {
         "nome": "Padaria Belas Artes - Três Marias",
@@ -8853,7 +9519,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61642,
+        "longitude": -46.79102
       },
       {
         "nome": "Padaria Belas Artes - R. Carlos Roberto de Souza Felix",
@@ -8868,7 +9536,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.62481,
+        "longitude": -46.802
       },
       {
         "nome": "Padaria Belas Artes - Av. Anacé",
@@ -8883,7 +9553,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.62179,
+        "longitude": -46.75544
       },
       {
         "nome": "Padaria Belas Artes - Rua Dr. Luiz Migliano",
@@ -8898,7 +9570,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61721,
+        "longitude": -46.74325
       },
       {
         "nome": "Padaria Belas Artes - Av. Comendador Sant'Anna",
@@ -8913,7 +9587,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.6698,
+        "longitude": -46.77318
       },
       {
         "nome": "Padaria Belas Artes - Itapecerica da Serra",
@@ -8928,9 +9604,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.70861,
+        "longitude": -46.83205
       }
-    ]
+    ],
+    "latitude": -23.6181,
+    "longitude": -46.79513
   },
   {
     "id": "palhocaburguer",
@@ -8961,7 +9641,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 02h"
+    "horarios_texto": "18h - 02h",
+    "latitude": -23.50842,
+    "longitude": -46.78179
   },
   {
     "id": "pane_e_grano_padaria",
@@ -8992,7 +9674,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "06h - 23h"
+    "horarios_texto": "06h - 23h",
+    "latitude": -23.60491,
+    "longitude": -46.75012
   },
   {
     "id": "papaiogastronomia",
@@ -9023,7 +9707,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Ter a Dom 11h30 - 15h e 18h - 00h; Seg 18h - 00h (só jantar)"
+    "horarios_texto": "Ter a Dom 11h30 - 15h e 18h - 00h; Seg 18h - 00h (só jantar)",
+    "latitude": -23.81056,
+    "longitude": -46.73729
   },
   {
     "id": "paradapaulistaoficial",
@@ -9054,7 +9740,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "06h - 22h"
+    "horarios_texto": "06h - 22h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "parmebr",
@@ -9092,7 +9780,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": -22.87659,
+        "longitude": -43.27247
       },
       {
         "nome": "Méier",
@@ -9107,7 +9797,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": -22.90385,
+        "longitude": -43.28445
       },
       {
         "nome": "Bangu Shopping",
@@ -9122,7 +9814,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": -22.8782,
+        "longitude": -43.46731
       },
       {
         "nome": "Barra da Tijuca",
@@ -9137,7 +9831,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Norte Shopping",
@@ -9152,7 +9848,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": -22.8871,
+        "longitude": -43.28311
       },
       {
         "nome": "Tijuca – Campos Sales",
@@ -9167,7 +9865,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": -22.91666,
+        "longitude": -43.21819
       },
       {
         "nome": "Top Shopping – Nova Iguaçu",
@@ -9182,7 +9882,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": -22.75362,
+        "longitude": -43.45418
       },
       {
         "nome": "Campo Grande",
@@ -9197,7 +9899,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Recreio – Shopping Barra World",
@@ -9212,7 +9916,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": -23.01072,
+        "longitude": -43.44262
       },
       {
         "nome": "São Gonçalo – Partage Shopping",
@@ -9227,9 +9933,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 49.9
+        "preco_max_por_pessoa": 49.9,
+        "latitude": -22.82048,
+        "longitude": -43.04656
       }
-    ]
+    ],
+    "latitude": -22.87659,
+    "longitude": -43.27247
   },
   {
     "id": "pasteldifera",
@@ -9283,7 +9993,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 50,00",
         "preco_min_por_pessoa": 50.0,
-        "preco_max_por_pessoa": 50.0
+        "preco_max_por_pessoa": 50.0,
+        "latitude": -23.66746,
+        "longitude": -46.53182
       },
       {
         "nome": "Shoppinho Santo André",
@@ -9298,7 +10010,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.65786,
+        "longitude": -46.5273
       },
       {
         "nome": "São Caetano do Sul",
@@ -9321,7 +10035,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.62578,
+        "longitude": -46.55826
       },
       {
         "nome": "Mauá",
@@ -9344,7 +10060,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 50,00 (rodízio de pastel, 2h)",
         "preco_min_por_pessoa": 50.0,
-        "preco_max_por_pessoa": 50.0
+        "preco_max_por_pessoa": 50.0,
+        "latitude": -23.67233,
+        "longitude": -46.4588
       },
       {
         "nome": "Sapopemba",
@@ -9359,9 +10077,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       }
-    ]
+    ],
+    "latitude": -23.66746,
+    "longitude": -46.53182
   },
   {
     "id": "pasteldontis",
@@ -9391,7 +10113,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "14h - 00h"
+    "horarios_texto": "14h - 00h",
+    "latitude": -23.55532,
+    "longitude": -46.6571
   },
   {
     "id": "pastelgiganteoverdadeiro",
@@ -9421,7 +10145,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "11h - 22h"
+    "horarios_texto": "11h - 22h",
+    "latitude": -23.66154,
+    "longitude": -46.75306
   },
   {
     "id": "pastelgourmetdegaragem",
@@ -9450,7 +10176,9 @@
       6
     ],
     "dias_texto": "Ter a Sáb",
-    "horarios_texto": "11h - 15h / 17h - 21h"
+    "horarios_texto": "11h - 15h / 17h - 21h",
+    "latitude": -23.60284,
+    "longitude": -46.5867
   },
   {
     "id": "pastificiocarasi",
@@ -9481,7 +10209,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "10h - 23h"
+    "horarios_texto": "10h - 23h",
+    "latitude": -23.55395,
+    "longitude": -46.59464
   },
   {
     "id": "patroni.lins",
@@ -9535,7 +10265,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 49,90 (seg–qui) / R$ 69,90 (sex, sáb, dom e feriados) — todos os dias 17h–22h30",
         "preco_min_por_pessoa": 49.9,
-        "preco_max_por_pessoa": 69.9
+        "preco_max_por_pessoa": 69.9,
+        "latitude": -23.57535,
+        "longitude": -46.62345
       },
       {
         "nome": "Shopping Vila Olímpia",
@@ -9550,7 +10282,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59545,
+        "longitude": -46.68664
       },
       {
         "nome": "Shopping Metrô Tucuruvi",
@@ -9565,7 +10299,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.47835,
+        "longitude": -46.60175
       },
       {
         "nome": "Shopping Metrô Itaquera",
@@ -9580,7 +10316,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5395,
+        "longitude": -46.4627
       },
       {
         "nome": "Shopping Metrô Tatuapé",
@@ -9595,7 +10333,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54175,
+        "longitude": -46.57667
       },
       {
         "nome": "Cidade Mãe do Céu",
@@ -9610,7 +10350,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54179,
+        "longitude": -46.57658
       },
       {
         "nome": "Paraíso",
@@ -9625,9 +10367,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57333,
+        "longitude": -46.65027
       }
-    ]
+    ],
+    "latitude": -23.57535,
+    "longitude": -46.62345
   },
   {
     "id": "pattiesburger",
@@ -9658,7 +10404,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 22h"
+    "horarios_texto": "11h30 - 22h",
+    "latitude": -23.56552,
+    "longitude": -46.68282
   },
   {
     "id": "paulistana_bar",
@@ -9688,7 +10436,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "Ter a Sex 11h30 - 15h e 18h30 - 22h; Sáb 11h30 - 16h e 18h30 - 22h; Dom 11h30 - 16h (só almoço)"
+    "horarios_texto": "Ter a Sex 11h30 - 15h e 18h30 - 22h; Sáb 11h30 - 16h e 18h30 - 22h; Dom 11h30 - 16h (só almoço)",
+    "latitude": -23.64723,
+    "longitude": -46.52515
   },
   {
     "id": "pecattosp",
@@ -9719,7 +10469,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h45 - 22h"
+    "horarios_texto": "11h45 - 22h",
+    "latitude": -23.55342,
+    "longitude": -46.55632
   },
   {
     "id": "peixotosbar__",
@@ -9749,7 +10501,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "12h - 23h"
+    "horarios_texto": "12h - 23h",
+    "latitude": -23.59717,
+    "longitude": -46.68487
   },
   {
     "id": "oficialpitburger",
@@ -9780,7 +10534,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h45"
+    "horarios_texto": "18h - 23h45",
+    "latitude": -23.61629,
+    "longitude": -46.705
   },
   {
     "id": "pitzburguerosasco",
@@ -9811,7 +10567,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h30"
+    "horarios_texto": "11h30 - 23h30",
+    "latitude": -23.52647,
+    "longitude": -46.79971
   },
   {
     "id": "pizzahutbrasil",
@@ -9865,7 +10623,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Rodízio de pizza oferecido nesta unidade (preço não informado nas fontes)",
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.50024,
+        "longitude": -46.63756
       },
       {
         "nome": "Mooca Plaza",
@@ -9888,7 +10648,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57981,
+        "longitude": -46.59424
       },
       {
         "nome": "Consolação – Augusta",
@@ -9911,7 +10673,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55323,
+        "longitude": -46.65507
       },
       {
         "nome": "Shopping Boulevard Tatuapé",
@@ -9934,7 +10698,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.53899,
+        "longitude": -46.57637
       },
       {
         "nome": "Bela Vista – Brigadeiro Luís Antônio",
@@ -9957,7 +10723,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57178,
+        "longitude": -46.65316
       },
       {
         "nome": "Vila Mariana – Lins de Vasconcelos",
@@ -9980,7 +10748,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.58679,
+        "longitude": -46.62831
       },
       {
         "nome": "Bela Vista – Treze de Maio",
@@ -10003,7 +10773,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57044,
+        "longitude": -46.64366
       },
       {
         "nome": "Moema – Ibirapuera",
@@ -10026,7 +10798,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61015,
+        "longitude": -46.66671
       },
       {
         "nome": "Butantã – Francisco Morato",
@@ -10049,7 +10823,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57855,
+        "longitude": -46.70944
       },
       {
         "nome": "Campo Belo – Santo Amaro",
@@ -10072,9 +10848,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       }
-    ]
+    ],
+    "latitude": -23.50024,
+    "longitude": -46.63756
   },
   {
     "id": "pizzamariojundiai",
@@ -10104,7 +10884,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.17974,
+    "longitude": -46.87686
   },
   {
     "id": "baciodelnonno",
@@ -10158,7 +10940,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "a partir de R$ 65,90",
         "preco_min_por_pessoa": 65.9,
-        "preco_max_por_pessoa": 65.9
+        "preco_max_por_pessoa": 65.9,
+        "latitude": -23.59881,
+        "longitude": -46.68474
       },
       {
         "nome": "Morumbi",
@@ -10173,9 +10957,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61049,
+        "longitude": -46.74508
       }
-    ]
+    ],
+    "latitude": -23.59881,
+    "longitude": -46.68474
   },
   {
     "id": "bellaformosapizzaria",
@@ -10206,7 +10994,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.57279,
+    "longitude": -46.54097
   },
   {
     "id": "pizzariabomsucessoltda",
@@ -10236,7 +11026,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.60419,
+    "longitude": -46.75003
   },
   {
     "id": "pizzariaflypiz",
@@ -10266,7 +11058,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 23h30"
+    "horarios_texto": "18h - 23h30",
+    "latitude": -23.54812,
+    "longitude": -46.55518
   },
   {
     "id": "pizzariaplaybrasil",
@@ -10296,7 +11090,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h30 - 23h"
+    "horarios_texto": "18h30 - 23h",
+    "latitude": -23.68532,
+    "longitude": -46.55803
   },
   {
     "id": "ponchoverde_",
@@ -10327,7 +11123,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 22h"
+    "horarios_texto": "11h - 22h",
+    "latitude": -23.58543,
+    "longitude": -46.72432
   },
   {
     "id": "ponteiomorumbi.bar",
@@ -10358,7 +11156,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 23h"
+    "horarios_texto": "12h - 23h",
+    "latitude": -23.62577,
+    "longitude": -46.69236
   },
   {
     "id": "popeyesbrasil",
@@ -10412,7 +11212,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.53728,
+        "longitude": -46.45547
       },
       {
         "nome": "Shopping Cidade São Paulo",
@@ -10435,7 +11237,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56371,
+        "longitude": -46.65295
       },
       {
         "nome": "Shopping Metrô Tatuapé",
@@ -10458,7 +11262,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54175,
+        "longitude": -46.57667
       },
       {
         "nome": "Cantareira Norte Shopping",
@@ -10481,7 +11287,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.44519,
+        "longitude": -46.72326
       },
       {
         "nome": "Tietê Plaza Shopping",
@@ -10504,7 +11312,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.50655,
+        "longitude": -46.71804
       },
       {
         "nome": "Center Norte",
@@ -10527,7 +11337,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.51626,
+        "longitude": -46.6177
       },
       {
         "nome": "Internacional Shopping Guarulhos",
@@ -10550,7 +11362,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.48808,
+        "longitude": -46.54919
       },
       {
         "nome": "Parque Shopping Barueri",
@@ -10573,9 +11387,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": null,
+        "longitude": null
       }
-    ]
+    ],
+    "latitude": -23.53728,
+    "longitude": -46.45547
   },
   {
     "id": "restauranteportaldeminas",
@@ -10602,7 +11420,9 @@
       6
     ],
     "dias_texto": "Rodízio: Qui a Sáb",
-    "horarios_texto": "18h - 22h"
+    "horarios_texto": "18h - 22h",
+    "latitude": -23.61436,
+    "longitude": -46.74114
   },
   {
     "id": "praiahalloficial",
@@ -10630,7 +11450,9 @@
       5
     ],
     "dias_texto": "Qua - Sex",
-    "horarios_texto": "18h"
+    "horarios_texto": "18h",
+    "latitude": -23.58543,
+    "longitude": -46.72432
   },
   {
     "id": "pratocheiochurrascaria",
@@ -10661,7 +11483,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 22h30"
+    "horarios_texto": "11h - 22h30",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "qtalpizzariaosasco",
@@ -10692,7 +11516,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h20"
+    "horarios_texto": "18h - 23h20",
+    "latitude": -23.54628,
+    "longitude": -46.76243
   },
   {
     "id": "quintaldoespeto",
@@ -10724,7 +11550,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 0h"
+    "horarios_texto": "11h30 - 0h",
+    "latitude": -23.61448,
+    "longitude": -46.66549
   },
   {
     "id": "quintaldopaiolosasco",
@@ -10755,7 +11583,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h - 0h"
+    "horarios_texto": "11h - 0h",
+    "latitude": -23.54723,
+    "longitude": -46.77588
   },
   {
     "id": "rachsnacks_sp",
@@ -10793,7 +11623,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55492,
+        "longitude": -46.69331
       },
       {
         "nome": "RACH Snacks - Higienópolis",
@@ -10808,9 +11640,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54467,
+        "longitude": -46.66057
       }
-    ]
+    ],
+    "latitude": -23.55492,
+    "longitude": -46.69331
   },
   {
     "id": "radiantebar",
@@ -10835,7 +11671,9 @@
       5
     ],
     "dias_texto": "Sex",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.52809,
+    "longitude": -46.50809
   },
   {
     "id": "rafaburgerartesanal",
@@ -10866,7 +11704,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "16h30 - 23h30"
+    "horarios_texto": "16h30 - 23h30",
+    "latitude": -23.44557,
+    "longitude": -46.41629
   },
   {
     "id": "rafapassosparrillaburger",
@@ -10896,7 +11736,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": -23.61767,
+    "longitude": -46.56147
   },
   {
     "id": "ragazzooficial",
@@ -10951,7 +11793,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Rodízio de massas e minicoxinhas à vontade + sobremesa, a partir de R$ 29,90 por pessoa",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56812,
+        "longitude": -46.64925
       },
       {
         "nome": "Osasco – João de Andrade",
@@ -10974,7 +11818,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Rodízio de massas e minicoxinhas à vontade + sobremesa, a partir de R$ 29,90 por pessoa (seg a qui, com cupom no app)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55967,
+        "longitude": -46.79918
       },
       {
         "nome": "Osasco Plaza",
@@ -10997,7 +11843,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Rodízio de massas e minicoxinhas à vontade + sobremesa, a partir de R$ 29,90 por pessoa (seg a qui, com cupom no app)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.52915,
+        "longitude": -46.7784
       },
       {
         "nome": "Pirituba – Edgar Facó",
@@ -11020,7 +11868,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Rodízio de massas e minicoxinhas à vontade + sobremesa, a partir de R$ 29,90 por pessoa (seg a qui, com cupom no app)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.50538,
+        "longitude": -46.70642
       },
       {
         "nome": "Capão Redondo – Carlos Lacerda",
@@ -11035,7 +11885,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Rodízio de massas e minicoxinhas à vontade + sobremesa, a partir de R$ 29,90 por pessoa (seg a qui, com cupom no app)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.65504,
+        "longitude": -46.77652
       },
       {
         "nome": "Perus – Sylvio de Campos",
@@ -11058,9 +11910,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Rodízio de massas e minicoxinhas à vontade + sobremesa, a partir de R$ 29,90 por pessoa (seg a qui, com cupom no app)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.40676,
+        "longitude": -46.75711
       }
-    ]
+    ],
+    "latitude": -23.56812,
+    "longitude": -46.64925
   },
   {
     "id": "ragun.sushi.gourmet",
@@ -11091,7 +11947,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": -23.63401,
+    "longitude": -46.64005
   },
   {
     "id": "recaantoo",
@@ -11121,7 +11979,9 @@
       6
     ],
     "dias_texto": "Dom, Seg, Qua a Sáb",
-    "horarios_texto": "11h - 18h"
+    "horarios_texto": "11h - 18h",
+    "latitude": -23.3732,
+    "longitude": -46.70028
   },
   {
     "id": "recantoitaimchurrascaria",
@@ -11150,7 +12010,9 @@
       5
     ],
     "dias_texto": "Seg a Sex",
-    "horarios_texto": "11h30 - 15h"
+    "horarios_texto": "11h30 - 15h",
+    "latitude": -23.58287,
+    "longitude": -46.67413
   },
   {
     "id": "redentorsbcbar",
@@ -11180,7 +12042,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "16h - 0h"
+    "horarios_texto": "16h - 0h",
+    "latitude": -23.6853,
+    "longitude": -46.55684
   },
   {
     "id": "reetnamaste",
@@ -11210,7 +12074,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 23h"
+    "horarios_texto": "12h - 23h",
+    "latitude": -23.60654,
+    "longitude": -46.64819
   },
   {
     "id": "republicadoscamaroessp",
@@ -11238,7 +12104,9 @@
       5
     ],
     "dias_texto": "Rodízio: Ter a Sex",
-    "horarios_texto": "11h30 - 22h"
+    "horarios_texto": "11h30 - 22h",
+    "latitude": -23.53569,
+    "longitude": -46.55101
   },
   {
     "id": "restauranteaoyama",
@@ -11269,7 +12137,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 23h"
+    "horarios_texto": "12h - 23h",
+    "latitude": -23.58516,
+    "longitude": -46.68497
   },
   {
     "id": "bistrofarialima",
@@ -11299,7 +12169,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "12h - 0h"
+    "horarios_texto": "12h - 0h",
+    "latitude": -23.59264,
+    "longitude": -46.68055
   },
   {
     "id": "restaurantecamponesa",
@@ -11330,7 +12202,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "7h - 22h"
+    "horarios_texto": "7h - 22h",
+    "latitude": -23.14724,
+    "longitude": -48.43083
   },
   {
     "id": "restaurantecantareira",
@@ -11360,7 +12234,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "10h - 15h"
+    "horarios_texto": "10h - 15h",
+    "latitude": -23.42272,
+    "longitude": -46.66542
   },
   {
     "id": "damaqueberrini",
@@ -11389,7 +12265,9 @@
       5
     ],
     "dias_texto": "Seg a Sex",
-    "horarios_texto": "11h30 - 14h"
+    "horarios_texto": "11h30 - 14h",
+    "latitude": -23.61083,
+    "longitude": -46.69469
   },
   {
     "id": "sabahcozinhaarabe",
@@ -11420,7 +12298,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 21h45"
+    "horarios_texto": "11h30 - 21h45",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "fiorinogrill",
@@ -11451,7 +12331,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg 10h - 15h; Ter a Qui 10h - 22h; Sex e Sáb 10h - 23h; Dom 10h - 16h"
+    "horarios_texto": "Seg 10h - 15h; Ter a Qui 10h - 22h; Sex e Sáb 10h - 23h; Dom 10h - 16h",
+    "latitude": -23.63678,
+    "longitude": -46.64097
   },
   {
     "id": "restaurante_impar",
@@ -11477,7 +12359,9 @@
       6
     ],
     "dias_texto": "Rodízio: Sex e Sáb",
-    "horarios_texto": "19h - 23h"
+    "horarios_texto": "19h - 23h",
+    "latitude": -23.52807,
+    "longitude": -46.50825
   },
   {
     "id": "restaurantesegredosdeminas",
@@ -11508,7 +12392,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h (Dom a Ter); 11h30 - 00h (Qua a Sáb)"
+    "horarios_texto": "11h30 - 23h (Dom a Ter); 11h30 - 00h (Qua a Sáb)",
+    "latitude": -23.55544,
+    "longitude": -46.66054
   },
   {
     "id": "sereiadomarrestaurante",
@@ -11535,7 +12421,9 @@
       4
     ],
     "dias_texto": "Rodízio: Ter a Qui",
-    "horarios_texto": "18h30 - 22h"
+    "horarios_texto": "18h30 - 22h",
+    "latitude": -23.71797,
+    "longitude": -46.57319
   },
   {
     "id": "casadopastelgramado",
@@ -11566,7 +12454,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -29.38078,
+    "longitude": -50.8737
   },
   {
     "id": "rockeribscontinental",
@@ -11597,7 +12487,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 22h (Seg a Qui); 11h30 - 23h (Sex); 12h - 23h (Sáb); 12h - 21h (Dom)"
+    "horarios_texto": "11h30 - 22h (Seg a Qui); 11h30 - 23h (Sex); 12h - 23h (Sáb); 12h - 21h (Dom)",
+    "latitude": -23.54761,
+    "longitude": -46.75705
   },
   {
     "id": "rodiziodehamburguer",
@@ -11628,7 +12520,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h (Seg a Qua); 13h - 23h (Qui a Dom)"
+    "horarios_texto": "18h - 23h (Seg a Qua); 13h - 23h (Qui a Dom)",
+    "latitude": -23.60155,
+    "longitude": -46.64133
   },
   {
     "id": "doncamilloristorante",
@@ -11659,7 +12553,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "19h - 22h30 (Seg a Sex); 12h - 16h / 19h - 23h (Sáb); 12h - 17h (Dom)"
+    "horarios_texto": "19h - 22h30 (Seg a Sex); 12h - 16h / 19h - 23h (Sáb); 12h - 17h (Dom)",
+    "latitude": -23.5856,
+    "longitude": -46.83404
   },
   {
     "id": "pizzariaberlimoficial",
@@ -11690,7 +12586,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h30 / 18h30 - 23h"
+    "horarios_texto": "11h30 - 15h30 / 18h30 - 23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "rotasantistabar",
@@ -11721,7 +12619,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 14h30 / 19h - 23h"
+    "horarios_texto": "11h30 - 14h30 / 19h - 23h",
+    "latitude": -23.96765,
+    "longitude": -46.31399
   },
   {
     "id": "saltillomexicanoclassico",
@@ -11751,7 +12651,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 22h (Ter a Qui); 12h - 23h (Sex e Sáb); 12h - 17h (Dom)"
+    "horarios_texto": "12h - 22h (Ter a Qui); 12h - 23h (Sex e Sáb); 12h - 17h (Dom)",
+    "latitude": -23.54932,
+    "longitude": -46.56556
   },
   {
     "id": "sampagrill01",
@@ -11782,7 +12684,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h15 - 00h (Ter a Dom); 11h15 - 17h (Seg)"
+    "horarios_texto": "11h15 - 00h (Ter a Dom); 11h15 - 17h (Seg)",
+    "latitude": -23.55431,
+    "longitude": -46.65755
   },
   {
     "id": "sanmartinolibertybar",
@@ -11805,7 +12709,9 @@
     "zona": "Sul",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": -23.5805,
+    "longitude": -46.60795
   },
   {
     "id": "santacoxinhaoficial",
@@ -11835,7 +12741,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "Seg 10h30 - 21h30; Ter a Sáb 10h - 21h30"
+    "horarios_texto": "Seg 10h30 - 21h30; Ter a Sáb 10h - 21h30",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "santomarestaurante",
@@ -11865,7 +12773,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 22h30"
+    "horarios_texto": "12h - 22h30",
+    "latitude": -23.54403,
+    "longitude": -46.55857
   },
   {
     "id": "santopatronsampa",
@@ -11895,7 +12805,9 @@
       6
     ],
     "dias_texto": "Seg - Sab",
-    "horarios_texto": "18h - 23h"
+    "horarios_texto": "18h - 23h",
+    "latitude": -23.63301,
+    "longitude": -46.70241
   },
   {
     "id": "senhordapizza.original",
@@ -11926,7 +12838,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 00h"
+    "horarios_texto": "18h - 00h",
+    "latitude": -23.57022,
+    "longitude": -46.53092
   },
   {
     "id": "seopacheco.bar",
@@ -11957,7 +12871,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 00h (Dom a Qui); 11h30 - 01h (Sex e Sáb)"
+    "horarios_texto": "11h30 - 00h (Dom a Qui); 11h30 - 01h (Sex e Sáb)",
+    "latitude": -23.54881,
+    "longitude": -46.57071
   },
   {
     "id": "sfihasbr",
@@ -11988,7 +12904,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "16h - 22h45 (Dom a Qui); 16h - 23h45 (Sex e Sáb)"
+    "horarios_texto": "16h - 22h45 (Dom a Qui); 16h - 23h45 (Sex e Sáb)",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "singanegarbi",
@@ -12020,7 +12938,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "7h30 - 18h (Seg a Sex); 7h30 - 18h30 (Sáb e Dom)"
+    "horarios_texto": "7h30 - 18h (Seg a Sex); 7h30 - 18h30 (Sáb e Dom)",
+    "latitude": -23.52784,
+    "longitude": -46.63696
   },
   {
     "id": "sodiedoces",
@@ -12059,7 +12979,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.20206,
+        "longitude": -47.29307
       },
       {
         "nome": "Jardins – Pamplona",
@@ -12082,7 +13004,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56854,
+        "longitude": -46.65858
       },
       {
         "nome": "Santana Parque Shopping",
@@ -12105,7 +13029,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.48648,
+        "longitude": -46.63959
       },
       {
         "nome": "Bom Retiro – Anhaia",
@@ -12127,7 +13053,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.52525,
+        "longitude": -46.64447
       },
       {
         "nome": "Descampado",
@@ -12150,7 +13078,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.62128,
+        "longitude": -46.60266
       },
       {
         "nome": "Shopping Light",
@@ -12173,7 +13103,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54625,
+        "longitude": -46.63881
       },
       {
         "nome": "Mooca – Jumana",
@@ -12196,7 +13128,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56533,
+        "longitude": -46.59754
       },
       {
         "nome": "Perdizes – Ministro Godói",
@@ -12219,7 +13153,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.53344,
+        "longitude": -46.66937
       },
       {
         "nome": "Paraíso – Eliseu Guilherme",
@@ -12241,7 +13177,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57433,
+        "longitude": -46.64319
       },
       {
         "nome": "Bela Vista – Itapeva",
@@ -12256,9 +13194,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55843,
+        "longitude": -46.65078
       }
-    ]
+    ],
+    "latitude": -23.20206,
+    "longitude": -47.29307
   },
   {
     "id": "sonhoarabe",
@@ -12289,7 +13231,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 22h (Seg a Sáb); 11h30 - 21h (Dom)"
+    "horarios_texto": "11h30 - 22h (Seg a Sáb); 11h30 - 21h (Dom)",
+    "latitude": -23.63133,
+    "longitude": -46.70568
   },
   {
     "id": "stadiosburguer",
@@ -12319,7 +13263,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 20h"
+    "horarios_texto": "12h - 20h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "starsteakhouse",
@@ -12350,7 +13296,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h / 18h - 22h"
+    "horarios_texto": "12h - 15h / 18h - 22h",
+    "latitude": -23.51097,
+    "longitude": -46.8819
   },
   {
     "id": "superpizzapan",
@@ -12379,7 +13327,9 @@
       4
     ],
     "dias_texto": "Rodízio: Dom a Qui",
-    "horarios_texto": "18h - 22h30"
+    "horarios_texto": "18h - 22h30",
+    "latitude": -23.45556,
+    "longitude": -46.5339
   },
   {
     "id": "sushicasaverde",
@@ -12410,7 +13360,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h / 18h - 23h30"
+    "horarios_texto": "12h - 15h / 18h - 23h30",
+    "latitude": -23.51025,
+    "longitude": -46.66169
   },
   {
     "id": "ishii_sushi",
@@ -12441,7 +13393,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h / 19h - 23h"
+    "horarios_texto": "11h30 - 15h / 19h - 23h",
+    "latitude": -23.59495,
+    "longitude": -46.6064
   },
   {
     "id": "sushyoficial",
@@ -12472,7 +13426,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h / 18h - 23h"
+    "horarios_texto": "11h30 - 15h / 18h - 23h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "sutekilounge",
@@ -12502,7 +13458,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 14h30 / 18h30 - 22h30"
+    "horarios_texto": "11h30 - 14h30 / 18h30 - 22h30",
+    "latitude": -23.58083,
+    "longitude": -46.73545
   },
   {
     "id": "tacomex.mexicano",
@@ -12532,7 +13490,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "18h - 23h (Seg a Sex); 12h30 - 23h (Sáb)"
+    "horarios_texto": "18h - 23h (Seg a Sex); 12h30 - 23h (Sáb)",
+    "latitude": -23.61136,
+    "longitude": -46.62289
   },
   {
     "id": "tankarestaurante",
@@ -12562,7 +13522,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 15h / 18h - 22h (Sex e Sáb até 22h30)"
+    "horarios_texto": "11h30 - 15h / 18h - 22h (Sex e Sáb até 22h30)",
+    "latitude": -23.55526,
+    "longitude": -46.6352
   },
   {
     "id": "tapiocadocleytinho",
@@ -12594,7 +13556,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "16h - 23h (Dom e Sáb 17h - 23h)"
+    "horarios_texto": "16h - 23h (Dom e Sáb 17h - 23h)",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "tegrestaurante",
@@ -12624,7 +13588,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 16h / 18h30 - 23h30 (Sex e Sáb 11h30 - 23h45; Dom 11h30 - 20h)"
+    "horarios_texto": "11h30 - 16h / 18h30 - 23h30 (Sex e Sáb 11h30 - 23h45; Dom 11h30 - 20h)",
+    "latitude": -23.57018,
+    "longitude": -46.59173
   },
   {
     "id": "temakifry",
@@ -12655,7 +13621,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 3h30"
+    "horarios_texto": "11h30 - 3h30",
+    "latitude": -23.74284,
+    "longitude": -46.70736
   },
   {
     "id": "tendallgrill",
@@ -12709,7 +13677,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 89,90 a R$ 139,90 (São Judas R$ 89,90 seg–sex / R$ 109,90 sáb, dom e feriados; Rudge Ramos, Santo André e Aricanduva R$ 99,90 / R$ 119,90; Aeroporto R$ 119,90 / R$ 139,90)",
         "preco_min_por_pessoa": 89.9,
-        "preco_max_por_pessoa": 139.9
+        "preco_max_por_pessoa": 139.9,
+        "latitude": -23.57125,
+        "longitude": -46.50369
       },
       {
         "nome": "São Judas",
@@ -12732,7 +13702,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 89,90 (seg a sex) / R$ 109,90 (sáb, dom e feriados)",
         "preco_min_por_pessoa": 89.9,
-        "preco_max_por_pessoa": 109.9
+        "preco_max_por_pessoa": 109.9,
+        "latitude": -23.62682,
+        "longitude": -46.64193
       },
       {
         "nome": "Rudge Ramos",
@@ -12755,7 +13727,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 99,90 (seg a sex) / R$ 119,90 (sáb, dom e feriados)",
         "preco_min_por_pessoa": 99.9,
-        "preco_max_por_pessoa": 119.9
+        "preco_max_por_pessoa": 119.9,
+        "latitude": -23.65185,
+        "longitude": -46.57522
       },
       {
         "nome": "Santo André",
@@ -12778,7 +13752,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 99,90 (seg a sex) / R$ 119,90 (sáb, dom e feriados)",
         "preco_min_por_pessoa": 99.9,
-        "preco_max_por_pessoa": 119.9
+        "preco_max_por_pessoa": 119.9,
+        "latitude": -23.65117,
+        "longitude": -46.53434
       },
       {
         "nome": "Aeroporto",
@@ -12801,7 +13777,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 119,90 (seg a sex) / R$ 139,90 (sáb, dom e feriados)",
         "preco_min_por_pessoa": 119.9,
-        "preco_max_por_pessoa": 139.9
+        "preco_max_por_pessoa": 139.9,
+        "latitude": -23.62971,
+        "longitude": -46.66682
       },
       {
         "nome": "Bela Vista",
@@ -12824,9 +13802,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 99,90 (seg a sex) / R$ 119,90 (sáb, dom e feriados)",
         "preco_min_por_pessoa": 99.9,
-        "preco_max_por_pessoa": 119.9
+        "preco_max_por_pessoa": 119.9,
+        "latitude": -23.55062,
+        "longitude": -46.64606
       }
-    ]
+    ],
+    "latitude": -23.57125,
+    "longitude": -46.50369
   },
   {
     "id": "ten.shidelivery",
@@ -12849,7 +13831,9 @@
     "zona": "Não informado",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "theozzyburger",
@@ -12879,7 +13863,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "12h - 22h30 (Sex e Sáb até 23h30; Dom 18h - 22h30)"
+    "horarios_texto": "12h - 22h30 (Sex e Sáb até 23h30; Dom 18h - 22h30)",
+    "latitude": -23.5022,
+    "longitude": -46.7392
   },
   {
     "id": "theplaceburger_",
@@ -12909,7 +13895,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "11h30 - 15h / 18h - 23h (Sex e Sáb até 23h30)"
+    "horarios_texto": "11h30 - 15h / 18h - 23h (Sex e Sáb até 23h30)",
+    "latitude": -23.62005,
+    "longitude": -46.56159
   },
   {
     "id": "thunderloungeburguer",
@@ -12939,7 +13927,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "18h - 1h"
+    "horarios_texto": "18h - 1h",
+    "latitude": -23.65197,
+    "longitude": -46.77385
   },
   {
     "id": "ticanos.cm",
@@ -12969,7 +13959,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "12h - 15h45 / 17h30 - 20h45 (Sáb 13h - 16h)"
+    "horarios_texto": "12h - 15h45 / 17h30 - 20h45 (Sáb 13h - 16h)",
+    "latitude": -23.56439,
+    "longitude": -46.65344
   },
   {
     "id": "timesburger",
@@ -12997,7 +13989,9 @@
       6
     ],
     "dias_texto": "Rodízio: Qua a Sáb",
-    "horarios_texto": "18h - 22h (Sáb até 23h)"
+    "horarios_texto": "18h - 22h (Sáb até 23h)",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "tocomfome.food",
@@ -13028,7 +14022,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "17h - 23h (Sex até 0h; Sáb 12h - 0h; Dom 12h - 23h)"
+    "horarios_texto": "17h - 23h (Sex até 0h; Sáb 12h - 0h; Dom 12h - 23h)",
+    "latitude": -23.6503,
+    "longitude": -46.85337
   },
   {
     "id": "toatoa.sorveteria",
@@ -13059,7 +14055,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 23h"
+    "horarios_texto": "11h30 - 23h",
+    "latitude": -23.60797,
+    "longitude": -46.75766
   },
   {
     "id": "toki.sushi",
@@ -13090,7 +14088,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h / 19h - 23h (Sáb e Dom 12h - 23h)"
+    "horarios_texto": "12h - 15h / 19h - 23h (Sáb e Dom 12h - 23h)",
+    "latitude": -23.61198,
+    "longitude": -46.90513
   },
   {
     "id": "torsushioficial",
@@ -13121,7 +14121,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 15h / 19h - 23h (Sex e Sáb até 0h; Dom 12h - 23h)"
+    "horarios_texto": "12h - 15h / 19h - 23h (Sex e Sáb até 0h; Dom 12h - 23h)",
+    "latitude": -23.65763,
+    "longitude": -46.69721
   },
   {
     "id": "churrascariatordilho",
@@ -13152,7 +14154,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 23h"
+    "horarios_texto": "12h - 23h",
+    "latitude": -23.57558,
+    "longitude": -46.70696
   },
   {
     "id": "toshirosushiperdizes",
@@ -13182,7 +14186,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "11h30 - 15h / 19h - 23h (Sáb 12h - 16h / 19h - 23h)"
+    "horarios_texto": "11h30 - 15h / 19h - 23h (Sáb 12h - 16h / 19h - 23h)",
+    "latitude": -23.53207,
+    "longitude": -46.66571
   },
   {
     "id": "universo_do_brigadeiro",
@@ -13207,7 +14213,9 @@
       6
     ],
     "dias_texto": "Rodízio: Sáb",
-    "horarios_texto": "10h - 18h"
+    "horarios_texto": "10h - 18h",
+    "latitude": -23.6468,
+    "longitude": -46.64366
   },
   {
     "id": "varandasespetobar",
@@ -13238,7 +14246,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "18h - 23h30 (Sex e Sáb até 0h30; almoço Sáb e Dom 12h - 16h30)"
+    "horarios_texto": "18h - 23h30 (Sex e Sáb até 0h30; almoço Sáb e Dom 12h - 16h30)",
+    "latitude": -23.46398,
+    "longitude": -46.52614
   },
   {
     "id": "veiovenalpuboficial",
@@ -13266,7 +14276,9 @@
       6
     ],
     "dias_texto": "Qua a Sáb",
-    "horarios_texto": "17h15 - 0h (Qui até 1h; Sex e Sáb até 1h30)"
+    "horarios_texto": "17h15 - 0h (Qui até 1h; Sex e Sáb até 1h30)",
+    "latitude": -23.46001,
+    "longitude": -46.5057
   },
   {
     "id": "viapalazzopizzaria",
@@ -13296,7 +14308,9 @@
       6
     ],
     "dias_texto": "Rodízio: Ter a Dom",
-    "horarios_texto": "18h - 23h (Dom até 22h)"
+    "horarios_texto": "18h - 23h (Dom até 22h)",
+    "latitude": -23.55739,
+    "longitude": -46.65768
   },
   {
     "id": "viapalazzo",
@@ -13327,7 +14341,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "11h30 - 15h30"
+    "horarios_texto": "11h30 - 15h30",
+    "latitude": -23.56813,
+    "longitude": -46.64803
   },
   {
     "id": "villadopastelrodizio",
@@ -13357,7 +14373,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "12h - 22h30"
+    "horarios_texto": "12h - 22h30",
+    "latitude": -23.60678,
+    "longitude": -46.92429
   },
   {
     "id": "virgulinorestaurante",
@@ -13388,7 +14406,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex: 11h30–15h30 e 18h–22h; Sáb e Dom: 12h–22h"
+    "horarios_texto": "Seg a Sex: 11h30–15h30 e 18h–22h; Sáb e Dom: 12h–22h",
+    "latitude": -23.53843,
+    "longitude": -46.65148
   },
   {
     "id": "vacapollochancho",
@@ -13419,7 +14439,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom a Sex: 12h–22h; Sáb: 12h–23h"
+    "horarios_texto": "Dom a Sex: 12h–22h; Sáb: 12h–23h",
+    "latitude": -23.54582,
+    "longitude": -46.56617
   },
   {
     "id": "wabar_brasil",
@@ -13449,7 +14471,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "Seg a Qui: 17h30–0h; Sex e Sáb: 17h30–1h (até 4h)"
+    "horarios_texto": "Seg a Qui: 17h30–0h; Sex e Sáb: 17h30–1h (até 4h)",
+    "latitude": -23.5286,
+    "longitude": -46.63582
   },
   {
     "id": "yucatanoficial",
@@ -13480,7 +14504,9 @@
       6
     ],
     "dias_texto": "Ter a Dom (fechado às segundas)",
-    "horarios_texto": "Ter a Sex: 12h–15h e 18h–23h; Sáb: 12h–0h; Dom: 12h–22h"
+    "horarios_texto": "Ter a Sex: 12h–15h e 18h–23h; Sáb: 12h–0h; Dom: 12h–22h",
+    "latitude": -23.59404,
+    "longitude": -46.68355
   },
   {
     "id": "yumsushioficialsp",
@@ -13511,7 +14537,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Qui: 12h–15h e 19h–23h; Sex e Sáb: 12h–0h; Dom: 12h–23h"
+    "horarios_texto": "Seg a Qui: 12h–15h e 19h–23h; Sex e Sáb: 12h–0h; Dom: 12h–23h",
+    "latitude": -23.66299,
+    "longitude": -46.66204
   },
   {
     "id": "zanbaolodojuo",
@@ -13543,7 +14571,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom e Seg: 11h–22h; Ter e Qua: 11h–23h; Qui: 11h–23h30; Sex: 11h–0h; Sáb: 12h–1h"
+    "horarios_texto": "Dom e Seg: 11h–22h; Ter e Qua: 11h–23h; Qui: 11h–23h30; Sex: 11h–0h; Sáb: 12h–1h",
+    "latitude": -23.55092,
+    "longitude": -46.59716
   },
   {
     "id": "zao_sushi",
@@ -13574,7 +14604,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 12h-15h e 19h-23h; Sáb 12h-00h; Dom 12h-23h"
+    "horarios_texto": "Seg a Sex 12h-15h e 19h-23h; Sáb 12h-00h; Dom 12h-23h",
+    "latitude": -23.61289,
+    "longitude": -46.76334
   },
   {
     "id": "zaytunbrasil",
@@ -13628,7 +14660,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 134,00",
         "preco_min_por_pessoa": 134.0,
-        "preco_max_por_pessoa": 134.0
+        "preco_max_por_pessoa": 134.0,
+        "latitude": -23.5693,
+        "longitude": -46.64886
       },
       {
         "nome": "Vila Nova Conceição",
@@ -13651,9 +14685,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59313,
+        "longitude": -46.6765
       }
-    ]
+    ],
+    "latitude": -23.5693,
+    "longitude": -46.64886
   },
   {
     "id": "zioesfihaoficial",
@@ -13683,7 +14721,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "17h30 - 00h"
+    "horarios_texto": "17h30 - 00h",
+    "latitude": -23.56114,
+    "longitude": -46.59458
   },
   {
     "id": "itirikiliberdade",
@@ -13714,7 +14754,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 11h - 16h30; Sáb e Dom 11h - 17h30"
+    "horarios_texto": "Seg a Sex 11h - 16h30; Sáb e Dom 11h - 17h30",
+    "latitude": -23.55538,
+    "longitude": -46.6352
   },
   {
     "id": "espetariabraziloficial2",
@@ -13766,7 +14808,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 149,80 o casal sem refrigerante a R$ 177,80 o casal com refrigerante (ter a qui)",
         "preco_min_por_pessoa": 74.9,
-        "preco_max_por_pessoa": 88.9
+        "preco_max_por_pessoa": 88.9,
+        "latitude": -23.61665,
+        "longitude": -46.56233
       },
       {
         "nome": "São Bernardo do Campo (I)",
@@ -13788,9 +14832,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 118,90 a R$ 156,90 o casal (post mar/2025)",
         "preco_min_por_pessoa": 59.45,
-        "preco_max_por_pessoa": 78.45
+        "preco_max_por_pessoa": 78.45,
+        "latitude": -23.68525,
+        "longitude": -46.55793
       }
-    ]
+    ],
+    "latitude": -23.61665,
+    "longitude": -46.56233
   },
   {
     "id": "espetinhovacaloka",
@@ -13821,7 +14869,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 17h - 00h; Sáb 12h - 00h; Dom 12h - 23h"
+    "horarios_texto": "Seg a Sex 17h - 00h; Sáb 12h - 00h; Dom 12h - 23h",
+    "latitude": -23.57395,
+    "longitude": -46.63167
   },
   {
     "id": "taco_sp",
@@ -13851,7 +14901,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "Ter a Sex 17h - 00h; Sáb 12h - 00h; Dom 12h - 17h"
+    "horarios_texto": "Ter a Sex 17h - 00h; Sáb 12h - 00h; Dom 12h - 17h",
+    "latitude": -23.62602,
+    "longitude": -46.67205
   },
   {
     "id": "nossacasa.vilamadalenasp",
@@ -13879,7 +14931,9 @@
       6
     ],
     "dias_texto": "Qua a Sáb",
-    "horarios_texto": "Qua 22h - 04h; Qui 21h - 05h; Sex e Sáb 21h - 06h"
+    "horarios_texto": "Qua 22h - 04h; Qui 21h - 05h; Sex e Sáb 21h - 06h",
+    "latitude": -23.55879,
+    "longitude": -46.69085
   },
   {
     "id": "sr.parmegiano",
@@ -13909,7 +14963,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "Ter a Sáb até 22h; Dom 12h - 16h"
+    "horarios_texto": "Ter a Sáb até 22h; Dom 12h - 16h",
+    "latitude": -23.54892,
+    "longitude": -46.5595
   },
   {
     "id": "os.classicos.retro",
@@ -13932,7 +14988,9 @@
     "zona": "ABC",
     "dias": [],
     "dias_texto": null,
-    "horarios_texto": null
+    "horarios_texto": null,
+    "latitude": -23.637,
+    "longitude": -46.55868
   },
   {
     "id": "ranchoouroverdesp",
@@ -13958,7 +15016,9 @@
       6
     ],
     "dias_texto": "Sáb e Dom",
-    "horarios_texto": "10h - 18h"
+    "horarios_texto": "10h - 18h",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "divino46oficial",
@@ -13988,7 +15048,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "12h - 22h"
+    "horarios_texto": "12h - 22h",
+    "latitude": -23.18488,
+    "longitude": -46.89297
   },
   {
     "id": "belasmairipora",
@@ -14017,7 +15079,9 @@
       6
     ],
     "dias_texto": "Seg, Qui a Dom",
-    "horarios_texto": "09h - 17h"
+    "horarios_texto": "09h - 17h",
+    "latitude": -23.32099,
+    "longitude": -46.61069
   },
   {
     "id": "dultier",
@@ -14047,7 +15111,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "Seg e Sáb 10h - 16h; Ter a Sex 10h - 18h"
+    "horarios_texto": "Seg e Sáb 10h - 16h; Ter a Sex 10h - 18h",
+    "latitude": -23.59662,
+    "longitude": -46.66986
   },
   {
     "id": "thekoffiediner",
@@ -14078,7 +15144,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Dom 8h30 - 21h30; Seg a Sáb 9h30 - 21h30"
+    "horarios_texto": "Dom 8h30 - 21h30; Seg a Sáb 9h30 - 21h30",
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "resenhadopracinha",
@@ -14107,7 +15175,9 @@
       6
     ],
     "dias_texto": "Qua a Dom",
-    "horarios_texto": "a partir das 19h"
+    "horarios_texto": "a partir das 19h",
+    "latitude": -23.59196,
+    "longitude": -46.67977
   },
   {
     "id": "cocobambuoficial",
@@ -14161,7 +15231,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 69,90 a R$ 89,90 (buffet livre no almoço; seg–sex R$ 69,90, sáb/dom/feriados R$ 89,90 — valores variam por unidade)",
         "preco_min_por_pessoa": 69.9,
-        "preco_max_por_pessoa": 89.9
+        "preco_max_por_pessoa": 89.9,
+        "latitude": -3.72339,
+        "longitude": -38.48739
       },
       {
         "nome": "Shopping Eldorado",
@@ -14184,7 +15256,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Buffet livre no almoço R$ 89,90 (dias úteis) a R$ 99,90 (sáb/dom/feriados); buffet seg a sex 12h–15h, sáb/dom/fer 12h–16h",
         "preco_min_por_pessoa": 89.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.57243,
+        "longitude": -46.69593
       },
       {
         "nome": "JK Iguatemi",
@@ -14207,7 +15281,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Buffet livre no almoço R$ 89,90 (dias úteis) a R$ 99,90 (sáb/dom/feriados); buffet seg a sex 12h–15h, sáb/dom/fer 12h–16h",
         "preco_min_por_pessoa": 89.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.58488,
+        "longitude": -46.66988
       },
       {
         "nome": "Shopping Market Place",
@@ -14230,7 +15306,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Buffet livre no almoço R$ 79,90 (dias úteis) a R$ 99,90 (sáb/dom/feriados); buffet seg a sex 11h30–15h, sáb/dom/fer 11h30–16h",
         "preco_min_por_pessoa": 79.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.616,
+        "longitude": -46.69655
       },
       {
         "nome": "Anália Franco",
@@ -14253,7 +15331,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Buffet livre no almoço R$ 79,90 (dias úteis) a R$ 99,90 (sáb/dom/feriados); buffet seg a sex 11h30–15h, sáb/dom/fer 11h30–16h; crianças 2–10 anos R$ 49,90",
         "preco_min_por_pessoa": 79.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.54703,
+        "longitude": -46.55603
       },
       {
         "nome": "Osasco",
@@ -14276,7 +15356,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Buffet livre no almoço R$ 79,90 (seg a sex; feriados em dias úteis R$ 109,90); buffet só de seg a sex, 11h30–15h; fim de semana só à la carte",
         "preco_min_por_pessoa": 79.9,
-        "preco_max_por_pessoa": 109.9
+        "preco_max_por_pessoa": 109.9,
+        "latitude": -23.536,
+        "longitude": -46.77098
       },
       {
         "nome": "Pátio Paulista",
@@ -14299,7 +15381,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5704,
+        "longitude": -46.64362
       },
       {
         "nome": "Plaza Sul",
@@ -14322,7 +15406,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61995,
+        "longitude": -46.62715
       },
       {
         "nome": "São Bernardo – Golden Square",
@@ -14345,7 +15431,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.68348,
+        "longitude": -46.55793
       },
       {
         "nome": "Santo André",
@@ -14368,9 +15456,13 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.66708,
+        "longitude": -46.53579
       }
-    ]
+    ],
+    "latitude": null,
+    "longitude": null
   },
   {
     "id": "axadomediterraneo",
@@ -14400,7 +15492,9 @@
       6
     ],
     "dias_texto": "Ter a Dom",
-    "horarios_texto": "Ter a Qui 12h - 23h; Sex e Sáb 12h - 23h30; Dom 12h - 22h"
+    "horarios_texto": "Ter a Qui 12h - 23h; Sex e Sáb 12h - 23h30; Dom 12h - 22h",
+    "latitude": -23.56111,
+    "longitude": -46.69193
   },
   {
     "id": "berlin.costelaria",
@@ -14430,7 +15524,9 @@
       6
     ],
     "dias_texto": "Ter a Dom (fechado às segundas)",
-    "horarios_texto": "Ter a Sex: 17h–23h; Sáb: 12h–23h; Dom: 12h–17h"
+    "horarios_texto": "Ter a Sex: 17h–23h; Sáb: 12h–23h; Dom: 12h–17h",
+    "latitude": -23.64761,
+    "longitude": -46.54469
   },
   {
     "id": "reserva_cultural",
@@ -14461,7 +15557,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "12h - 22h"
+    "horarios_texto": "12h - 22h",
+    "latitude": -23.56521,
+    "longitude": -46.65089
   },
   {
     "id": "otradicionalissimo",
@@ -14492,7 +15590,9 @@
       6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sáb: 12h–20h; Dom: 14h–20h"
+    "horarios_texto": "Seg a Sáb: 12h–20h; Dom: 14h–20h",
+    "latitude": -23.65554,
+    "longitude": -46.65542
   },
   {
     "id": "boladossucos",
@@ -14522,7 +15622,9 @@
       6
     ],
     "dias_texto": "Seg a Sáb",
-    "horarios_texto": "Seg a Sex 8h - 20h; Sáb 11h - 17h"
+    "horarios_texto": "Seg a Sex 8h - 20h; Sáb 11h - 17h",
+    "latitude": -23.5796,
+    "longitude": -46.68513
   },
   {
     "id": "subwaybrasil",
@@ -14576,7 +15678,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56563,
+        "longitude": -46.65063
       },
       {
         "nome": "Pátio Paulista",
@@ -14599,7 +15703,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57044,
+        "longitude": -46.64366
       },
       {
         "nome": "Center 3 – Av. Paulista",
@@ -14622,7 +15728,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.55837,
+        "longitude": -46.65957
       },
       {
         "nome": "Shopping Metrô Tatuapé",
@@ -14645,7 +15753,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54179,
+        "longitude": -46.57658
       },
       {
         "nome": "Shopping Eldorado",
@@ -14668,7 +15778,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57243,
+        "longitude": -46.69593
       },
       {
         "nome": "Shopping Boulevard Tatuapé",
@@ -14691,7 +15803,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.53899,
+        "longitude": -46.57637
       },
       {
         "nome": "Liberdade – Tamandaré",
@@ -14714,7 +15828,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56513,
+        "longitude": -46.6358
       },
       {
         "nome": "Vila Mariana – Vergueiro",
@@ -14737,7 +15853,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.57946,
+        "longitude": -46.63995
       },
       {
         "nome": "Consolação – Maria Antônia",
@@ -14759,7 +15877,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54709,
+        "longitude": -46.64992
       },
       {
         "nome": "Cambuci – Lavapés",
@@ -14781,9 +15901,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56236,
+        "longitude": -46.62191
       }
-    ]
+    ],
+    "latitude": -23.56563,
+    "longitude": -46.65063
   },
   {
     "id": "outbackbrasil",
@@ -14837,7 +15961,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90–99,90",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.616,
+        "longitude": -46.69655
       },
       {
         "nome": "MorumbiShopping",
@@ -14860,7 +15986,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90 (refrigerante/Iced Tea) a R$ 99,90 (chopp Brahma), seg a sex (exceto feriados), 17h às 20h",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.62342,
+        "longitude": -46.69885
       },
       {
         "nome": "Shopping Anália Franco",
@@ -14883,7 +16011,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90 (refrigerante/Iced Tea) a R$ 99,90 (chopp Brahma), seg a sex (exceto feriados), 17h às 20h",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.5614,
+        "longitude": -46.56068
       },
       {
         "nome": "Center Norte",
@@ -14906,7 +16036,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90 (refrigerante/Iced Tea) a R$ 99,90 (chopp Brahma), seg a sex (exceto feriados), 17h às 20h",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.51626,
+        "longitude": -46.6177
       },
       {
         "nome": "Shopping Eldorado",
@@ -14929,7 +16061,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90 (refrigerante/Iced Tea) a R$ 99,90 (chopp Brahma), seg a sex (exceto feriados), 17h às 20h",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.57243,
+        "longitude": -46.69593
       },
       {
         "nome": "Moema",
@@ -14952,7 +16086,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90 (refrigerante/Iced Tea) a R$ 99,90 (chopp Brahma), seg a sex (exceto feriados), 17h às 20h",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.60997,
+        "longitude": -46.66549
       },
       {
         "nome": "Shopping Aricanduva",
@@ -14975,7 +16111,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90 (refrigerante/Iced Tea) a R$ 99,90 (chopp Brahma), seg a sex (exceto feriados), 17h às 20h",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.56537,
+        "longitude": -46.50324
       },
       {
         "nome": "Bourbon Pompeia",
@@ -14998,7 +16136,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90 (refrigerante/Iced Tea) a R$ 99,90 (chopp Brahma), seg a sex (exceto feriados), 17h às 20h",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Mooca Plaza",
@@ -15021,9 +16161,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 94,90 (refrigerante/Iced Tea) a R$ 99,90 (chopp Brahma), seg a sex (exceto feriados), 17h às 20h",
         "preco_min_por_pessoa": 94.9,
-        "preco_max_por_pessoa": 99.9
+        "preco_max_por_pessoa": 99.9,
+        "latitude": -23.57966,
+        "longitude": -46.59456
       }
-    ]
+    ],
+    "latitude": -23.616,
+    "longitude": -46.69655
   },
   {
     "id": "kfcbrasil",
@@ -15077,7 +16221,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.5614,
+        "longitude": -46.56068
       },
       {
         "nome": "Shopping Light",
@@ -15100,7 +16246,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54625,
+        "longitude": -46.63881
       },
       {
         "nome": "Center Norte",
@@ -15123,7 +16271,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.51626,
+        "longitude": -46.6177
       },
       {
         "nome": "Shopping Metrô Boulevard Tatuapé",
@@ -15146,7 +16296,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.53899,
+        "longitude": -46.57637
       },
       {
         "nome": "Shopping Cidade São Paulo",
@@ -15169,7 +16321,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56371,
+        "longitude": -46.65295
       },
       {
         "nome": "Central Plaza",
@@ -15192,7 +16346,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.59431,
+        "longitude": -46.58394
       },
       {
         "nome": "Shopping Top Center",
@@ -15215,7 +16371,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56563,
+        "longitude": -46.65063
       },
       {
         "nome": "Rua 25 de Março",
@@ -15238,7 +16396,9 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54233,
+        "longitude": -46.63247
       },
       {
         "nome": "Shopping Metrô Tatuapé",
@@ -15261,9 +16421,13 @@
         "tem_rodizio": "Não",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54179,
+        "longitude": -46.57658
       }
-    ]
+    ],
+    "latitude": -23.5614,
+    "longitude": -46.56068
   },
   {
     "id": "habibsoficial",
@@ -15317,7 +16481,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": -23.54114,
+        "longitude": -46.70008
       },
       {
         "nome": "Shopping Metrô Tatuapé",
@@ -15340,7 +16506,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54179,
+        "longitude": -46.57658
       },
       {
         "nome": "Santana",
@@ -15355,7 +16523,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": -23.49064,
+        "longitude": -46.61018
       },
       {
         "nome": "Vila Prudente",
@@ -15378,7 +16548,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": -23.58497,
+        "longitude": -46.58015
       },
       {
         "nome": "Tatuapé – Conde de Frontin",
@@ -15401,7 +16573,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": null,
+        "longitude": null
       },
       {
         "nome": "Tatuapé – Salim Farah Maluf",
@@ -15424,7 +16598,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": -23.58257,
+        "longitude": -46.57385
       },
       {
         "nome": "Mooca – Paes de Barros",
@@ -15447,7 +16623,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": -23.55791,
+        "longitude": -46.60013
       },
       {
         "nome": "Liberdade",
@@ -15462,7 +16640,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": -23.5618,
+        "longitude": -46.63884
       },
       {
         "nome": "República – Ipiranga",
@@ -15477,7 +16657,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": -23.54264,
+        "longitude": -46.64033
       },
       {
         "nome": "Sé – Largo Sete de Setembro",
@@ -15499,9 +16681,13 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
-        "preco_max_por_pessoa": 39.9
+        "preco_max_por_pessoa": 39.9,
+        "latitude": -23.55257,
+        "longitude": -46.63471
       }
-    ]
+    ],
+    "latitude": -23.54114,
+    "longitude": -46.70008
   },
   {
     "id": "sisenorbrasil",
@@ -15553,7 +16739,9 @@
         "tem_rodizio": "Sim",
         "rodizio_preco_texto": "Rodízio tex-mex à vontade (boca libre), preço não informado",
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.60258,
+        "longitude": -46.66514
       },
       {
         "nome": "Pinheiros",
@@ -15568,7 +16756,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56634,
+        "longitude": -46.68438
       },
       {
         "nome": "Itaim Bibi",
@@ -15583,7 +16773,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.58461,
+        "longitude": -46.67355
       },
       {
         "nome": "Higienópolis",
@@ -15598,7 +16790,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54471,
+        "longitude": -46.66142
       },
       {
         "nome": "Jardim Paulista",
@@ -15613,7 +16807,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.56168,
+        "longitude": -46.65842
       },
       {
         "nome": "Santana",
@@ -15628,7 +16824,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.50329,
+        "longitude": -46.63511
       },
       {
         "nome": "Morumbi",
@@ -15643,7 +16841,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.61668,
+        "longitude": -46.74057
       },
       {
         "nome": "Tatuapé",
@@ -15658,7 +16858,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.54891,
+        "longitude": -46.56692
       },
       {
         "nome": "Santo André",
@@ -15673,7 +16875,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.6475,
+        "longitude": -46.54046
       },
       {
         "nome": "São Bernardo do Campo",
@@ -15688,7 +16892,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.6889,
+        "longitude": -46.55997
       },
       {
         "nome": "São Caetano do Sul",
@@ -15703,7 +16909,9 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -23.62661,
+        "longitude": -46.57996
       },
       {
         "nome": "Campinas",
@@ -15718,8 +16926,12 @@
         "tem_rodizio": "Não informado",
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
-        "preco_max_por_pessoa": null
+        "preco_max_por_pessoa": null,
+        "latitude": -22.84974,
+        "longitude": -47.06156
       }
-    ]
+    ],
+    "latitude": -23.60258,
+    "longitude": -46.66514
   }
 ]
