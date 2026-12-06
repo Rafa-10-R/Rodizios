@@ -1,5 +1,5 @@
 /* Rodízio — app estático, sem backend, sem login.
-   Dados: data/restaurantes.json (299 restaurantes).
+   Dados: data/restaurantes.json (359 restaurantes).
    Avaliações: localStorage, chave "avaliacoes-restaurantes-v1".
    Sincronização (opcional): arquivo avaliacoes.json no repositório
    Rafa-10-R/Rodizios, via GitHub Contents API. O token (fine-grained,
@@ -22,6 +22,12 @@ var GITHUB_REPO = 'Rodizios';
 var GITHUB_BRANCH = 'main';
 var GITHUB_ARQUIVO = 'avaliacoes.json';
 var TIPOS = ['Pizzaria', 'Japonês', 'Churrascaria', 'Hamburgueria', 'Bar e boteco', 'Internacional', 'Árabe', 'Mexicano', 'Italiano', 'Lanchonete', 'Brasileiro', 'Café e doceria', 'Asiático', 'Frutos do mar', 'Outro'];
+/* Zonas: Norte/Sul/Leste/Oeste/Centro só para a capital; ABC e Grande SP
+   para a região metropolitana; Interior para as demais cidades de SP;
+   Outra UF para os demais estados. "Não informado" quando não há
+   bairro/cidade para classificar (redes sem unidade definida, delivery). */
+var ZONAS = ['Centro', 'Norte', 'Sul', 'Leste', 'Oeste', 'ABC', 'Grande SP', 'Interior', 'Outra UF'];
+var DIAS_SEMANA_CURTO = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 var FAIXAS = [
   { valor: '$', rotulo: '$ — até R$ 49,99' },
   { valor: '$$', rotulo: '$$ — R$ 50,00 a R$ 79,99' },
@@ -32,6 +38,7 @@ var FAIXAS = [
 ];
 
 var restaurantes = [];
+var abertoHoje = false; // filtro rápido: só restaurantes confirmados abertos hoje
 var avaliacoes = {}; // { id: { estrelas, comentario, data } }
 var apagadas = {}; // { id: "AAAA-MM-DD" } — lápides de exclusão (ver mesclarAvaliacoes)
 var modalId = null;
@@ -383,17 +390,27 @@ function precoExibicao(r) {
 
 function lerFiltros() {
   var tipos = Array.prototype.slice.call(document.querySelectorAll('#filtro-tipo input:checked')).map(function (el) { return el.value; });
+  var zonas = Array.prototype.slice.call(document.querySelectorAll('#filtro-zona input:checked')).map(function (el) { return el.value; });
   var precos = Array.prototype.slice.call(document.querySelectorAll('#filtro-preco input:checked')).map(function (el) { return el.value; });
   var av = document.querySelector('#filtro-avaliacao input:checked');
   return {
     busca: normalizar($('busca').value.trim()),
     tipos: tipos,
+    zonas: zonas,
     precos: precos,
     bairro: $('filtro-bairro').value,
     estado: $('filtro-estado').value,
     avaliacao: av ? av.value : '',
+    abertoHoje: abertoHoje,
     ordenacao: $('ordenacao').value
   };
+}
+
+/* "Aberto hoje": só entra quem tem o dia de hoje confirmado no campo
+   `dias` (0=dom … 6=sáb). Restaurante sem dias informados NÃO aparece
+   como aberto — dia desconhecido não é dia aberto. */
+function abertoNoDia(r, diaSemana) {
+  return Array.isArray(r.dias) && r.dias.indexOf(diaSemana) !== -1;
 }
 
 function filtrar() {
@@ -404,6 +421,11 @@ function filtrar() {
       if (alvo.indexOf(f.busca) === -1) return false;
     }
     if (f.tipos.length && f.tipos.indexOf(r.tipo) === -1) return false;
+    if (f.zonas.length) {
+      var zona = r.zona || 'Não informado';
+      if (f.zonas.indexOf(zona) === -1) return false;
+    }
+    if (f.abertoHoje && !abertoNoDia(r, new Date().getDay())) return false;
     if (f.precos.length) {
       var faixa = r.faixa_preco || '__sem__';
       if (f.precos.indexOf(faixa) === -1) return false;
@@ -449,10 +471,12 @@ function filtrosAtivosCount() {
   var f = lerFiltros();
   var n = 0;
   n += f.tipos.length;
+  n += f.zonas.length;
   n += f.precos.length;
   if (f.bairro) n++;
   if (f.estado) n++;
   if (f.avaliacao) n++;
+  if (f.abertoHoje) n++;
   return n;
 }
 
@@ -508,6 +532,11 @@ function renderizar() {
     var avaliacaoHtml = av.media == null
       ? '<span class="card-avaliacao sem">Sem avaliação</span>'
       : '<span class="card-avaliacao">' + escapar(estrelasTexto(av.media) + ' — ' + av.total + (av.total === 1 ? ' avaliação' : ' avaliações')) + '</span>';
+    var horariosHtml = '';
+    if (r.dias_texto || r.horarios_texto) {
+      var horariosTexto = (r.dias_texto || '') + (r.horarios_texto ? ' · ' + r.horarios_texto : '');
+      horariosHtml = '<p class="card-horarios">' + escapar(horariosTexto) + '</p>';
+    }
     var card = document.createElement('article');
     card.className = 'card';
     card.tabIndex = 0;
@@ -518,6 +547,7 @@ function renderizar() {
       '<p class="card-user">@' + escapar(r.username) + '</p>' +
       precoHtml +
       '<p class="card-local">' + escapar(localidade(r)) + '</p>' +
+      horariosHtml +
       '<p class="card-linha">' + rodizioHtml + ' · ' + avaliacaoHtml + '</p>';
     card.addEventListener('click', function () { abrirModal(r.id); });
     card.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirModal(r.id); } });
@@ -539,6 +569,23 @@ function montarFiltros() {
     label.innerHTML = '<input type="checkbox" value="' + escapar(t) + '"> ' + escapar(t) + ' (' + n + ')';
     tipoEl.appendChild(label);
   });
+
+  var contZona = {};
+  restaurantes.forEach(function (r) { var k = r.zona || 'Não informado'; contZona[k] = (contZona[k] || 0) + 1; });
+  var zonaEl = $('filtro-zona');
+  zonaEl.innerHTML = '';
+  ZONAS.forEach(function (z) {
+    var n = contZona[z] || 0;
+    if (!n) return;
+    var label = document.createElement('label');
+    label.innerHTML = '<input type="checkbox" value="' + escapar(z) + '"> ' + escapar(z) + ' (' + n + ')';
+    zonaEl.appendChild(label);
+  });
+  if (contZona['Não informado']) {
+    var labelZonaSem = document.createElement('label');
+    labelZonaSem.innerHTML = '<input type="checkbox" value="Não informado"> Não informado (' + contZona['Não informado'] + ')';
+    zonaEl.appendChild(labelZonaSem);
+  }
 
   var contPreco = {};
   restaurantes.forEach(function (r) { var k = r.faixa_preco || '__sem__'; contPreco[k] = (contPreco[k] || 0) + 1; });
@@ -597,13 +644,33 @@ function montarFiltros() {
 
 function limparFiltros() {
   $('busca').value = '';
-  document.querySelectorAll('#filtro-tipo input:checked, #filtro-preco input:checked').forEach(function (el) { el.checked = false; });
+  document.querySelectorAll('#filtro-tipo input:checked, #filtro-zona input:checked, #filtro-preco input:checked').forEach(function (el) { el.checked = false; });
   $('filtro-bairro').value = '';
   $('filtro-estado').value = '';
   var todas = document.querySelector('#filtro-avaliacao input[value=""]');
   if (todas) todas.checked = true;
   $('ordenacao').value = 'nome';
+  definirAbertoHoje(false);
   renderizar();
+}
+
+/* Liga/desliga o filtro "Aberto hoje" e atualiza o botão. */
+function definirAbertoHoje(valor) {
+  abertoHoje = !!valor;
+  var btn = $('btn-aberto-hoje');
+  if (btn) btn.setAttribute('aria-pressed', String(abertoHoje));
+}
+
+function alternarAbertoHoje() {
+  definirAbertoHoje(!abertoHoje);
+  renderizar();
+}
+
+function rotuloAbertoHoje() {
+  var btn = $('btn-aberto-hoje');
+  if (!btn) return;
+  var hoje = DIAS_SEMANA_CURTO[new Date().getDay()];
+  btn.textContent = 'Aberto hoje · ' + hoje;
 }
 
 /* ---------- Menu ⋮, chips e painel de filtros ---------- */
@@ -731,7 +798,8 @@ function abrirModal(id) {
     '<p><a href="' + escapar(r.instagram_url) + '" target="_blank" rel="noopener">@' + escapar(r.username) + '</a></p>' +
     '<p><strong>Tipo:</strong> ' + escapar(r.tipo) + '</p>' +
     '<p><strong>Endereço:</strong> ' + escapar(r.endereco || 'Não encontrado') + '</p>' +
-    '<p><strong>Bairro:</strong> ' + escapar(r.bairro || 'Não informado') + ' · <strong>Cidade:</strong> ' + escapar(r.cidade || 'Não informada') + ' · <strong>Estado:</strong> ' + escapar(r.estado || 'Não informado') + '</p>' +
+    '<p><strong>Bairro:</strong> ' + escapar(r.bairro || 'Não informado') + ' · <strong>Cidade:</strong> ' + escapar(r.cidade || 'Não informada') + ' · <strong>Estado:</strong> ' + escapar(r.estado || 'Não informado') + ' · <strong>Zona:</strong> ' + escapar(r.zona || 'Não informado') + '</p>' +
+    '<p><strong>Funcionamento:</strong> ' + escapar((r.dias_texto || 'Dias não informados') + (r.horarios_texto ? ' · ' + r.horarios_texto : '')) + '</p>' +
     '<p><strong>Rodízio:</strong> ' + escapar(r.tem_rodizio) + '</p>' +
     '<p><strong>Preço do rodízio:</strong> ' + escapar(r.rodizio_preco_texto || '—') + ' <span class="faixa">' + escapar(precoExibicao(r)) + '</span></p>' +
     '<p class="acoes-perfil"><a class="botao" href="' + escapar(r.instagram_url) + '" target="_blank" rel="noopener">Abrir no Instagram</a> ' +
@@ -934,7 +1002,7 @@ function carregarRestaurantes(forcar) {
       registrarAtualizacaoDados(ultimoModificado);
       if ($('total')) $('total').textContent = String(restaurantes.length);
       montarFiltros();
-      document.querySelectorAll('#filtro-tipo input, #filtro-preco input').forEach(function (el) {
+      document.querySelectorAll('#filtro-tipo input, #filtro-zona input, #filtro-preco input').forEach(function (el) {
         el.addEventListener('change', renderizar);
       });
       renderizar();
@@ -1004,6 +1072,10 @@ function iniciar() {
   $('filtro-avaliacao').addEventListener('change', renderizar);
   $('btn-limpar').addEventListener('click', limparFiltros);
   $('btn-limpar-2').addEventListener('click', limparFiltros);
+
+  // Filtro rápido "Aberto hoje" (só dias confirmados; sem dia, não entra).
+  rotuloAbertoHoje();
+  $('btn-aberto-hoje').addEventListener('click', alternarAbertoHoje);
   $('modal-fechar').addEventListener('click', fecharModal);
   $('modal').addEventListener('click', function (ev) { if (ev.target === $('modal')) fecharModal(); });
   document.addEventListener('keydown', function (ev) {

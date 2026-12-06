@@ -52,9 +52,10 @@
   </section>
 
   <div class="resumo">
-    <p id="contagem" role="status" aria-live="polite">299 restaurantes</p>
+    <p id="contagem" role="status" aria-live="polite">359 restaurantes</p>
     <div class="resumo-acoes">
       <button id="btn-atualizar" type="button" class="btn-atualizar" aria-label="Atualizar lista com a última versão publicada">↻ Atualizar lista</button>
+      <button id="btn-aberto-hoje" type="button" class="btn-aberto-hoje" aria-pressed="false">Aberto hoje</button>
       <button id="btn-filtros" type="button" class="btn-filtros" aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-filtros">Filtros <span id="badge-filtros" class="badge" hidden>0</span></button>
     </div>
   </div>
@@ -94,6 +95,10 @@
     <fieldset>
       <legend>Tipo de comida</legend>
       <div id="filtro-tipo" class="checkbox-list"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Zona</legend>
+      <div id="filtro-zona" class="checkbox-list"></div>
     </fieldset>
     <fieldset>
       <legend>Faixa de preço</legend>
