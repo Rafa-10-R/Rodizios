@@ -17,6 +17,12 @@ var SYNC_KEY = 'rodizio-github-sync';
    o servidor envia; senão, é a hora em que o app verificou a lista.
    Nunca é inventada uma "data da base" que não exista. */
 var ULTIMA_ATUALIZACAO_KEY = 'rodizio-ultima-atualizacao-dados';
+/* Filtros salvos: busca e filtros voltam como estavam depois de
+   deixar o app em segundo plano ou recarregar a página. A lista e as
+   avaliações têm suas próprias chaves/arquivos e não entram aqui. */
+var FILTROS_KEY = 'rodizio-filtros-v1';
+var filtrosTimer = null;
+var restauracaoPertoFeita = false; // "Perto de mim" só é pedido de novo 1x por visita
 var GITHUB_OWNER = 'Rafa-10-R';
 var GITHUB_REPO = 'Rodizios';
 var GITHUB_BRANCH = 'main';
@@ -417,6 +423,97 @@ function lerFiltros() {
     abertoAgora: abertoAgora,
     ordenacao: $('ordenacao').value
   };
+}
+
+/* ---------- Filtros persistentes (localStorage) ---------- */
+/* Salva busca, chips, filtros do painel, ordenação e os botões
+   "Aberto hoje" / "Aberto agora" / "Perto de mim" a cada mudança
+   (com debounce, para não gravar a cada tecla). A posição em si
+   nunca é salva: só o estado do botão, e a localização é pedida
+   de novo ao voltar (ver tentarRestaurarPertoDeMim). */
+
+function salvarFiltros() {
+  try {
+    var f = lerFiltros();
+    localStorage.setItem(FILTROS_KEY, JSON.stringify({
+      busca: $('busca').value,
+      tipos: f.tipos,
+      zonas: f.zonas,
+      precos: f.precos,
+      bairro: f.bairro,
+      estado: f.estado,
+      avaliacao: f.avaliacao,
+      ordenacao: f.ordenacao,
+      abertoHoje: abertoHoje,
+      abertoAgora: abertoAgora,
+      pertoDeMim: pertoDeMim,
+      painelFiltrosAberto: !$('painel-filtros').hidden
+    }));
+  } catch (e) { /* silencioso */ }
+}
+
+function agendarSalvarFiltros() {
+  if (filtrosTimer) clearTimeout(filtrosTimer);
+  filtrosTimer = setTimeout(salvarFiltros, 300);
+}
+
+function restaurarFiltros() {
+  var salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem(FILTROS_KEY) || 'null'); } catch (e) { salvo = null; }
+  if (!salvo || typeof salvo !== 'object') return;
+  if (typeof salvo.busca === 'string') $('busca').value = salvo.busca;
+  function marcar(raiz, valores, validos) {
+    var lista = Array.isArray(valores) ? valores : [];
+    document.querySelectorAll(raiz + ' input').forEach(function (el) {
+      el.checked = lista.indexOf(el.value) !== -1 && (!validos || validos.indexOf(el.value) !== -1);
+    });
+  }
+  marcar('#filtro-tipo', salvo.tipos, TIPOS);
+  marcar('#filtro-zona', salvo.zonas, ZONAS.concat(['Não informado']));
+  marcar('#filtro-preco', salvo.precos, FAIXAS.map(function (x) { return x.valor; }));
+  function selecionar(select, valor) {
+    if (typeof valor !== 'string' || !select) return;
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === valor) { select.value = valor; return; }
+    }
+  }
+  selecionar($('filtro-bairro'), salvo.bairro);
+  selecionar($('filtro-estado'), salvo.estado);
+  if (salvo.avaliacao === '' || salvo.avaliacao === 'sem' ||
+      ['1', '2', '3', '4', '5'].indexOf(salvo.avaliacao) !== -1) {
+    var radio = document.querySelector('#filtro-avaliacao input[value="' + salvo.avaliacao + '"]');
+    if (radio) radio.checked = true;
+  }
+  if (['nome', 'preco', 'avaliacao', 'distancia'].indexOf(salvo.ordenacao) !== -1) {
+    $('ordenacao').value = salvo.ordenacao;
+  }
+  definirAbertoHoje(!!salvo.abertoHoje);
+  definirAbertoAgora(!!salvo.abertoAgora);
+  // "Perto de mim": o botão volta ligado; a posição é pedida de novo
+  // em tentarRestaurarPertoDeMim (sem posição salva, nunca inventada).
+  if (salvo.pertoDeMim) definirPertoDeMim(true);
+  if (salvo.painelFiltrosAberto) abrirFiltros();
+}
+
+/* Pede a localização de novo quando o app volta com "Perto de mim"
+   ligado. Sem gesto do usuário o navegador pode bloquear (ou o
+   usuário pode negar): nesse caso o botão desliga e aparece a
+   mensagem de sempre, e os outros filtros continuam restaurados. */
+function tentarRestaurarPertoDeMim() {
+  if (restauracaoPertoFeita) return;
+  restauracaoPertoFeita = true;
+  if (!pertoDeMim) return;
+  if (!navigator.geolocation) { definirPertoDeMim(false); renderizar(); return; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+    esconderErroLocalizacao();
+    marcarBotaoPosicao();
+    renderizar();
+  }, function () {
+    definirPertoDeMim(false);
+    mostrarErroLocalizacao('Não consegui sua localização — verifique a permissão do navegador.');
+    renderizar();
+  }, { timeout: 10000 });
 }
 
 /* "Aberto hoje": só entra quem tem o dia de hoje confirmado no campo
@@ -1092,6 +1189,9 @@ function renderizar() {
     el.appendChild(card);
   });
   if (mapaAberto) atualizarMapa();
+  // Qualquer mudança que chega aqui (busca, chip, painel, botões)
+  // fica salva com debounce: ao voltar, os filtros estão como estavam.
+  agendarSalvarFiltros();
 }
 
 /* ---------- Filtros: montar opções ---------- */
@@ -1261,11 +1361,62 @@ function alternarPertoDeMim() {
     definirPertoDeMim(true);
     $('ordenacao').value = 'distancia';
     esconderErroLocalizacao();
+    marcarBotaoPosicao();
     renderizar();
   }, function () {
     if (btn) { btn.disabled = false; btn.textContent = 'Perto de mim'; }
     mostrarErroLocalizacao('Não consegui sua localização — verifique a permissão do navegador.');
   }, { timeout: 10000 });
+}
+
+/* ---------- "Minha posição" no mapa ---------- */
+/* Botão de reposicionar dentro do painel do mapa: pede a localização
+   (mesmo fluxo do "Perto de mim"), centra o mapa na posição do
+   usuário com zoom 15 e reordena os marcadores por distância.
+   Funciona mesmo quando o mapa foi aberto sem localização (aí ele
+   estava centrado na Sé). Sem permissão, mostra a mensagem no painel
+   do mapa e o mapa continua como estava. */
+
+function mostrarErroMapa(msg) {
+  var el = $('msg-mapa');
+  if (el) el.textContent = msg;
+}
+
+function marcarBotaoPosicao() {
+  var btn = $('btn-minha-posicao');
+  if (btn) btn.classList.toggle('ativo', !!posicaoUsuario);
+}
+
+function centralizarMinhaPosicao() {
+  var btn = $('btn-minha-posicao');
+  if (btn) btn.disabled = true;
+  carregarLeaflet().then(function (ok) {
+    if (!ok || !window.L) {
+      mostrarErroMapa('Não foi possível carregar o mapa sem internet. A lista continua funcionando.');
+      if (btn) btn.disabled = false;
+      return;
+    }
+    return carregarCluster();
+  }).then(function () {
+    if (!window.L) { if (btn) btn.disabled = false; return; }
+    if (!mapa) criarMapaSeNecessario([-23.5505, -46.6333], 11);
+    if (!navigator.geolocation) {
+      mostrarErroMapa('Este navegador não suporta geolocalização.');
+      if (btn) btn.disabled = false;
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+      esconderErroLocalizacao();
+      atualizarMapa(false); // reordena os marcadores por distância
+      mapa.setView([posicaoUsuario.latitude, posicaoUsuario.longitude], 15);
+      marcarBotaoPosicao();
+      if (btn) btn.disabled = false;
+    }, function () {
+      mostrarErroMapa('Não consegui sua localização — verifique a permissão do navegador.');
+      if (btn) btn.disabled = false;
+    }, { timeout: 10000 });
+  });
 }
 
 /* ---------- Mapa (Leaflet + OpenStreetMap) ---------- */
@@ -1897,7 +2048,11 @@ function carregarRestaurantes(forcar) {
       document.querySelectorAll('#filtro-tipo input, #filtro-zona input, #filtro-preco input').forEach(function (el) {
         el.addEventListener('change', renderizar);
       });
+      // Os filtros voltam como estavam (busca, painel, botões) antes
+      // da primeira renderização desta carga — inclusive no refresh.
+      restaurarFiltros();
       renderizar();
+      tentarRestaurarPertoDeMim();
       return restaurantes.length;
     });
 }
@@ -1905,6 +2060,9 @@ function carregarRestaurantes(forcar) {
 function atualizarLista() {
   var btn = $('btn-atualizar');
   var msg = $('msg-atualizacao');
+  // Grava os filtros agora (sem esperar o debounce): a recarga
+  // remonta os filtros e os restaura do que está salvo.
+  salvarFiltros();
   if (btn) { btn.disabled = true; btn.textContent = '↻ Atualizando…'; }
   if (msg) msg.textContent = 'Buscando a última lista publicada…';
   return carregarRestaurantes(true)
@@ -1978,6 +2136,7 @@ function iniciar() {
     if (mapaAberto) fecharMapa(); else abrirMapa();
   });
   $('btn-fechar-mapa').addEventListener('click', fecharMapa);
+  $('btn-minha-posicao').addEventListener('click', centralizarMinhaPosicao);
   $('modal-fechar').addEventListener('click', fecharModal);
   $('modal').addEventListener('click', function (ev) { if (ev.target === $('modal')) fecharModal(); });
   document.addEventListener('keydown', function (ev) {

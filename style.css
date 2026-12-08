@@ -227,6 +227,15 @@ legend { font-weight: 700; padding: 0 4px; }
 .mapa-wrap[hidden] { display: none; }
 .mapa-cabecalho { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .mapa-cabecalho h2 { margin: 0; font-size: 1.1rem; }
+.mapa-acoes { display: flex; gap: 8px; align-items: center; }
+.btn-minha-posicao {
+  min-width: 44px; min-height: 44px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--cartao); color: var(--verde);
+  border: 1px solid var(--borda); border-radius: 12px; cursor: pointer;
+}
+.btn-minha-posicao:disabled { opacity: 0.6; cursor: wait; }
+.btn-minha-posicao.ativo { background: var(--verde); border-color: var(--verde); color: #fff; }
 .mapa { height: 420px; border-radius: 12px; z-index: 1; }
 .unidades-lista { margin: 8px 0 16px; padding-left: 18px; }
 .unidades-lista li { margin-bottom: 12px; line-height: 1.45; }
