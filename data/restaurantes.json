@@ -610,8 +610,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "11h30–22h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.4085819,
+    "longitude": -46.8566581
   },
   {
     "id": "antenagrill",
@@ -773,7 +773,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5892914,
+    "longitude": -46.6824584
   },
   {
     "id": "asssbar_tatuape",
@@ -815,7 +817,7 @@
     "instagram_url": "https://www.instagram.com/churrascariaatlantica",
     "tipo": "Churrascaria",
     "endereco": "Av. Atlântica, 1354, Socorro, São Paulo - SP, CEP 04768-100",
-    "bairro": "Socorro",
+    "bairro": "Jardim Guarapiranga",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Sul",
@@ -1430,7 +1432,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5791808,
+    "longitude": -46.67498
   },
   {
     "id": "barecitobar",
@@ -1830,8 +1834,8 @@
         "rodizio_preco_texto": "R$ 99,90 (seg a sex) / R$ 109,90 (sáb) / R$ 119,90 (dom)",
         "preco_min_por_pessoa": 99.9,
         "preco_max_por_pessoa": 119.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5243751,
+        "longitude": -46.6029242
       }
     ],
     "latitude": -23.55335,
@@ -2200,8 +2204,8 @@
     "username": "crepe.esplendor",
     "instagram_url": "https://www.instagram.com/crepe.esplendor",
     "tipo": "Internacional",
-    "endereco": "Não encontrado",
-    "bairro": null,
+    "endereco": "Rua Alexandre de Hales, 180, Jardim Rosa Maria, São Paulo - SP, CEP 05547-070",
+    "bairro": "Jardim Rosa Maria",
     "cidade": null,
     "estado": null,
     "tem_rodizio": "Não",
@@ -2945,7 +2949,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5503611,
+    "longitude": -46.6461337
   },
   {
     "id": "cantinatabernadojulio",
@@ -3117,8 +3123,8 @@
     "username": "casaturcasp",
     "instagram_url": "https://www.instagram.com/casaturcasp",
     "tipo": "Árabe",
-    "endereco": "Santo Amaro – São Paulo – SP (salão físico; endereço exato não informado na bio)",
-    "bairro": "Santo Amaro",
+    "endereco": "Rua Alves Pontual, 467, Granja Julieta, São Paulo - SP, CEP 04722-000",
+    "bairro": "Granja Julieta",
     "cidade": "São Paulo",
     "estado": "SP",
     "tem_rodizio": "Não informado",
@@ -3141,8 +3147,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "Dom a Qui 11h–22h; Sex e Sáb 11h–23h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.6433839,
+    "longitude": -46.7013687
   },
   {
     "id": "celeirodafazenda",
@@ -3787,8 +3793,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "Seg 11h30–15h; Ter a Sáb 11h30–22h; Dom 11h30–17h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.5971662,
+    "longitude": -46.8404607
   },
   {
     "id": "churrascaria_estancia_sp",
@@ -3846,7 +3852,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5255139,
+    "longitude": -46.6015403
   },
   {
     "id": "churrascariagarzon33",
@@ -4870,8 +4878,8 @@
         "rodizio_preco_texto": "R$ 114,90 (preço do registro principal)",
         "preco_min_por_pessoa": 114.9,
         "preco_max_por_pessoa": 114.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5711244,
+        "longitude": -46.6414368
       },
       {
         "nome": "D'Brescia – Morumbi",
@@ -5724,8 +5732,8 @@
     "username": "dubaione_oficial",
     "instagram_url": "https://www.instagram.com/dubaione_oficial",
     "tipo": "Árabe",
-    "endereco": "Não encontrado",
-    "bairro": null,
+    "endereco": "Avenida Giovanni Gronchi, 5595, Box Galeria 1099 L0001, Vila Andrade, São Paulo - SP, CEP 05724-003",
+    "bairro": "Vila Andrade",
     "cidade": null,
     "estado": null,
     "tem_rodizio": "Não",
@@ -6010,7 +6018,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5629966,
+    "longitude": -46.5832082
   },
   {
     "id": "emporiodopasteloficial",
@@ -6386,8 +6396,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "11h - 23h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.5228288,
+    "longitude": -46.6006853
   },
   {
     "id": "famiglia.geraci",
@@ -6746,8 +6756,8 @@
       },
       {
         "nome": "Taboão",
-        "endereco": null,
-        "bairro": null,
+        "endereco": "Praça Nícola Vivilechio, 103, Jardim Bom Tempo, Taboão da Serra - SP",
+        "bairro": "Jardim Bom Tempo",
         "cidade": "Taboão da Serra",
         "estado": "SP",
         "zona": "Grande SP",
@@ -6882,8 +6892,8 @@
         "rodizio_preco_texto": "R$ 189,00 (preço do registro principal)",
         "preco_min_por_pessoa": 189.0,
         "preco_max_por_pessoa": 189.0,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.6234167,
+        "longitude": -46.6985436
       },
       {
         "nome": "Fogo de Chão – Center Norte",
@@ -6905,7 +6915,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6141971,
+    "longitude": -46.6592098
   },
   {
     "id": "forallsvilamariana",
@@ -7172,8 +7184,8 @@
     "username": "get_steakhouse",
     "instagram_url": "https://www.instagram.com/get_steakhouse",
     "tipo": "Internacional",
-    "endereco": "Não encontrado",
-    "bairro": "Vila Mariana",
+    "endereco": "Rua Luís Góis, 128, Mirandópolis, São Paulo - SP",
+    "bairro": "Mirandópolis",
     "cidade": "São Paulo",
     "estado": "SP",
     "tem_rodizio": "Não informado",
@@ -7196,8 +7208,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "17h - 00h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.603988,
+    "longitude": -46.6286677
   },
   {
     "id": "pizzariagrega",
@@ -7238,7 +7250,7 @@
     "instagram_url": "https://www.instagram.com/goldentiete",
     "tipo": "Pizzaria",
     "endereco": "R. Barão de Pombalinho, 60, Marginal Tietê, Lapa, São Paulo - SP",
-    "bairro": "Lapa",
+    "bairro": "Barra Funda",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Oeste",
@@ -7261,7 +7273,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5105036,
+    "longitude": -46.6884644
   },
   {
     "id": "goldenmorumbi",
@@ -7572,8 +7586,8 @@
         "rodizio_preco_texto": "R$ 29,90 (seg a qui) a R$ 39,90 (sex, sáb, dom e feriados)",
         "preco_min_por_pessoa": 29.9,
         "preco_max_por_pessoa": 39.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5326579,
+        "longitude": -46.5356201
       },
       {
         "nome": "Tatuapé – Salim Farah Maluf",
@@ -7833,7 +7847,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5938761,
+    "longitude": -46.6748977
   },
   {
     "id": "haruyamasushi",
@@ -8358,7 +8374,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5614602,
+    "longitude": -46.5601597
   },
   {
     "id": "jardan.sp",
@@ -8408,7 +8426,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5571546,
+    "longitude": -46.6606645
   },
   {
     "id": "jardineira_grill",
@@ -8440,7 +8460,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6005833,
+    "longitude": -46.6830763
   },
   {
     "id": "jatobahespetaria",
@@ -8582,8 +8604,8 @@
       },
       {
         "nome": "Jeronimo Burger West Plaza",
-        "endereco": "Av. Francisco Matarazzo, São Paulo - SP (Shopping West Plaza)",
-        "bairro": null,
+        "endereco": "Av. Francisco Matarazzo, s/n, Shopping West Plaza, Água Branca, São Paulo - SP",
+        "bairro": "Água Branca",
         "cidade": null,
         "estado": null,
         "zona": null,
@@ -8602,8 +8624,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5274288,
+        "longitude": -46.6747952
       },
       {
         "nome": "Jeronimo Burger Tatuapé",
@@ -9336,7 +9358,7 @@
     "username": "koburgerhamburgueria",
     "instagram_url": "https://www.instagram.com/koburgerhamburgueria",
     "tipo": "Hamburgueria",
-    "endereco": "Pinheiros, São Paulo - SP",
+    "endereco": "Rua Padre Garcia Velho, 83, Pinheiros, São Paulo - SP",
     "bairro": "Pinheiros",
     "cidade": "São Paulo",
     "estado": "SP",
@@ -9362,7 +9384,7 @@
     "unidades": [
       {
         "nome": "Koburger Pinheiros",
-        "endereco": "Pinheiros, São Paulo - SP",
+        "endereco": "Rua Padre Garcia Velho, 83, Pinheiros, São Paulo - SP",
         "bairro": "Pinheiros",
         "cidade": "São Paulo",
         "estado": "SP",
@@ -9381,8 +9403,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5623217,
+        "longitude": -46.693475
       },
       {
         "nome": "Koburger Vila Mariana",
@@ -9419,8 +9441,8 @@
         "longitude": -47.67409
       }
     ],
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.5623304,
+    "longitude": -46.6934321
   },
   {
     "id": "komebelavista",
@@ -9452,7 +9474,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5548677,
+    "longitude": -46.6548254
   },
   {
     "id": "konkaisushi",
@@ -9460,7 +9484,7 @@
     "username": "konkaisushi",
     "instagram_url": "https://www.instagram.com/konkaisushi",
     "tipo": "Japonês",
-    "endereco": "Av. João Dias, Jardim São Luís, São Paulo - SP",
+    "endereco": "Estrada de Itapecerica, 45, Jardim São Luís, São Paulo - SP",
     "bairro": "Jardim São Luís",
     "cidade": "São Paulo",
     "estado": "SP",
@@ -9592,8 +9616,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "Seg a Qui 12h–15h e 18h–23h; Sex 12h–15h e 18h–00h; Sáb e Dom 12h–00h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.5809954,
+    "longitude": -46.730873
   },
   {
     "id": "kyodotemaki",
@@ -9710,8 +9734,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5868287,
+        "longitude": -46.6069553
       }
     ],
     "avaliacao_media": null,
@@ -9823,8 +9847,8 @@
     "username": "lanchonetedacidade",
     "instagram_url": "https://www.instagram.com/lanchonetedacidade",
     "tipo": "Lanchonete",
-    "endereco": "Shopping Higienópolis, São Paulo - SP",
-    "bairro": null,
+    "endereco": "Avenida Higienópolis, 618, Shopping Pátio Higienópolis, Higienópolis, São Paulo - SP",
+    "bairro": "Higienópolis",
     "cidade": "São Paulo",
     "estado": "SP",
     "tem_rodizio": "Não",
@@ -9847,8 +9871,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "12h - 23h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.5421237,
+    "longitude": -46.6573929
   },
   {
     "id": "larvegan",
@@ -9955,9 +9979,9 @@
     "username": "lelisespetaria",
     "instagram_url": "https://www.instagram.com/lelisespetaria",
     "tipo": "Churrascaria",
-    "endereco": "Rua Candido Portinari, 53, São Paulo - SP",
+    "endereco": "Rua Candido Portinari, 53, Embu das Artes - SP",
     "bairro": null,
-    "cidade": "São Paulo",
+    "cidade": "Embu das Artes",
     "estado": "SP",
     "tem_rodizio": "Sim",
     "rodizio_preco_texto": "Rodízio de espetinhos R$ 59,90 (tradicional, 9 sabores) a R$ 89,90 (premium, 16 sabores), seg–sáb",
@@ -9967,7 +9991,7 @@
     "avaliacao_media": null,
     "total_avaliacoes": 0,
     "avaliacoes": [],
-    "zona": "Sul",
+    "zona": "Grande SP",
     "dias": [
       1,
       2,
@@ -10260,7 +10284,7 @@
     "instagram_url": "https://www.instagram.com/magicchickenaricanduva",
     "tipo": "Pizzaria",
     "endereco": "Av. Aricanduva, 500, Aricanduva, São Paulo - SP",
-    "bairro": "Aricanduva",
+    "bairro": "Vila Aricanduva",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Leste",
@@ -10283,7 +10307,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.53924,
+    "longitude": -46.545466
   },
   {
     "id": "maisburguinho",
@@ -10584,7 +10610,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5197083,
+    "longitude": -46.6186124
   },
   {
     "id": "marebarsp",
@@ -10937,7 +10965,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.64466,
+    "longitude": -46.70323
   },
   {
     "id": "mrcheneyoficial",
@@ -11336,8 +11366,8 @@
         "endereco": "R. João Mármore, 33, Alto da Mooca, São Paulo - SP",
         "estado": "SP",
         "horarios_texto": null,
-        "latitude": null,
-        "longitude": null,
+        "latitude": -23.5532754,
+        "longitude": -46.5855733,
         "nome": "Alto da Mooca",
         "preco_max_por_pessoa": null,
         "preco_min_por_pessoa": null,
@@ -11571,8 +11601,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5683614,
+        "longitude": -46.6921519
       },
       {
         "nome": "Butantã – Francisco Morato",
@@ -11839,7 +11869,7 @@
     "username": "nativasexpressbutanta",
     "instagram_url": "https://www.instagram.com/nativasexpressbutanta",
     "tipo": "Brasileiro",
-    "endereco": "Butantã, São Paulo - SP (delivery e retirada no balcão)",
+    "endereco": "Avenida Marechal Fiuza de Castro, 736, Jardim Pinheiros, São Paulo - SP, CEP 05596-000",
     "bairro": "Jardim Pinheiros",
     "cidade": "São Paulo",
     "estado": "SP",
@@ -11859,7 +11889,7 @@
     "unidades": [
       {
         "nome": "Nativas Express Butantã (delivery/retirada)",
-        "endereco": "Butantã, São Paulo - SP (delivery e retirada no balcão)",
+        "endereco": "Av. Marechal Fiuza de Castro, 736, Jardim Pinheiros, São Paulo - SP",
         "bairro": "Jardim Pinheiros",
         "cidade": "São Paulo",
         "estado": "SP",
@@ -12156,8 +12186,8 @@
         "rodizio_preco_texto": "R$ 198,90 (preço do registro principal)",
         "preco_min_por_pessoa": 198.9,
         "preco_max_por_pessoa": 198.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.589244,
+        "longitude": -46.6772807
       },
       {
         "nome": "NB Steak – Braz Leme",
@@ -12190,8 +12220,8 @@
         "rodizio_preco_texto": "R$ 198,90 (preço do registro principal)",
         "preco_min_por_pessoa": 198.9,
         "preco_max_por_pessoa": 198.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5702362,
+        "longitude": -46.6475554
       },
       {
         "bairro": "Pinheiros",
@@ -12221,7 +12251,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5702362,
+    "longitude": -46.6475554
   },
   {
     "id": "nestorpizzariagastro",
@@ -12452,7 +12484,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.57783,
+    "longitude": -46.7239
   },
   {
     "id": "nokyoski",
@@ -12785,7 +12819,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6244491,
+    "longitude": -46.6373248
   },
   {
     "id": "novilhodeprata",
@@ -12817,7 +12853,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5920598,
+    "longitude": -46.6200637
   },
   {
     "id": "nuevomexicobar",
@@ -13040,7 +13078,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5564562,
+    "longitude": -46.6583339
   },
   {
     "id": "otradicionalissimo",
@@ -13105,8 +13145,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "Seg a Sex 11h30–15h; 18h30–23h; Sáb e Dom 12h–23h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.611871,
+    "longitude": -46.868005
   },
   {
     "id": "oficinapizzabar",
@@ -13166,7 +13206,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.527236,
+    "longitude": -46.64501
   },
   {
     "id": "ogurusushibar",
@@ -13210,13 +13252,15 @@
         "rodizio_preco_texto": "Rodízio Oguru R$ 195,00; Rodízio Especial R$ 275,00; Rodízio executivo R$ 145,00 (preços do registro principal)",
         "preco_min_por_pessoa": 145.0,
         "preco_max_por_pessoa": 275.0,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.6215036,
+        "longitude": -46.6999189
       }
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.581577,
+    "longitude": -46.682401
   },
   {
     "id": "os.classicos.retro",
@@ -13373,7 +13417,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6094013,
+    "longitude": -46.6947869
   },
   {
     "id": "outbackbrasil",
@@ -13779,8 +13825,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.618136,
+        "longitude": -46.7951828
       },
       {
         "nome": "Padaria Belas Artes - Vida Nova",
@@ -14119,8 +14165,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "06h - 22h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.5200439,
+    "longitude": -46.6277636
   },
   {
     "id": "parmebr",
@@ -14214,7 +14260,7 @@
       },
       {
         "nome": "Barra da Tijuca",
-        "endereco": "Barra da Tijuca, Rio de Janeiro - RJ",
+        "endereco": "Av. Armando Lombardi, 155, Loja A, Barra da Tijuca, Rio de Janeiro - RJ",
         "bairro": "Barra da Tijuca",
         "cidade": "Rio de Janeiro",
         "estado": "RJ",
@@ -14226,8 +14272,8 @@
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
         "preco_max_por_pessoa": 49.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.0076503,
+        "longitude": -43.306092
       },
       {
         "nome": "Norte Shopping",
@@ -14298,7 +14344,7 @@
       },
       {
         "nome": "Campo Grande",
-        "endereco": "Campo Grande, Rio de Janeiro - RJ",
+        "endereco": "Estrada das Capoeiras, 658, Loja A, Campo Grande, Rio de Janeiro - RJ",
         "bairro": "Campo Grande",
         "cidade": "Rio de Janeiro",
         "estado": "RJ",
@@ -14310,8 +14356,8 @@
         "rodizio_preco_texto": "R$ 49,90 (rodízio de pizzas + buffet + refil + sorvete, em dias de promoção)",
         "preco_min_por_pessoa": 49.9,
         "preco_max_por_pessoa": 49.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -22.89025,
+        "longitude": -43.5595062
       },
       {
         "nome": "Recreio – Shopping Barra World",
@@ -14977,7 +15023,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.4996619,
+    "longitude": -46.6646019
   },
   {
     "id": "pitzburguerosasco",
@@ -15290,8 +15338,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5895308,
+        "longitude": -46.6723117
       }
     ],
     "latitude": -23.50024,
@@ -15336,7 +15384,7 @@
     "instagram_url": "https://www.instagram.com/pizzapaulista10oficial",
     "tipo": "Pizzaria",
     "endereco": "R. Serra de Juréa, 488, Tatuapé, São Paulo - SP",
-    "bairro": "Tatuapé",
+    "bairro": "Cidade Mãe do Céu",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Leste",
@@ -15358,7 +15406,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.548415,
+    "longitude": -46.571094
   },
   {
     "id": "baciodelnonno",
@@ -15539,7 +15589,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5709376,
+    "longitude": -46.6566778
   },
   {
     "id": "pizzariaflypiz",
@@ -15965,8 +16017,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5161747,
+        "longitude": -46.8554231
       }
     ],
     "latitude": -23.53728,
@@ -16037,8 +16089,8 @@
     "username": "pratocheiochurrascaria",
     "instagram_url": "https://www.instagram.com/pratocheiochurrascaria",
     "tipo": "Churrascaria",
-    "endereco": "Rod. Régis Bittencourt, km 280, Embu das Artes - SP",
-    "bairro": null,
+    "endereco": "Rua dos Bancários, 699, Jardim Embuema, Embu das Artes - SP",
+    "bairro": "Jardim Embuema",
     "cidade": "Embu das Artes",
     "estado": "SP",
     "tem_rodizio": "Sim",
@@ -16061,8 +16113,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "Seg a Qui 11h–22h30; Sex e Sáb 11h–23h; Dom 11h–17h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.646552,
+    "longitude": -46.842635
   },
   {
     "id": "quintaldoespeto",
@@ -16163,8 +16215,8 @@
         "rodizio_preco_texto": "R$ 79,90 (rodízio de espetos — preço do registro principal)",
         "preco_min_por_pessoa": 79.9,
         "preco_max_por_pessoa": 79.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.533064,
+        "longitude": -46.7182485
       },
       {
         "nome": "Quintal do Espeto – Tatuapé",
@@ -16490,7 +16542,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5432242,
+    "longitude": -46.631936
   },
   {
     "id": "ragazzooficial",
@@ -16728,8 +16782,8 @@
     ],
     "dias_texto": "Sáb e Dom",
     "horarios_texto": "10h - 18h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.27403,
+    "longitude": -46.60923
   },
   {
     "id": "recaantoo",
@@ -17112,7 +17166,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5053901,
+    "longitude": -46.6681677
   },
   {
     "id": "damaqueberrini",
@@ -17175,8 +17231,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "Seg a Sex 11h30–15h30 e 19h–21h45; Sáb e Dom 12h–16h e 19h–21h45",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.5671919,
+    "longitude": -46.650423
   },
   {
     "id": "fiorinogrill",
@@ -17463,8 +17519,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "Seg 11h30–15h30; Ter a Qui 11h30–15h30 / 18h30–23h; Sex e Sáb 11h30–15h30 / 18h30–00h; Dom 11h30–16h / 18h30–23h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.49622,
+    "longitude": -46.571976
   },
   {
     "id": "rotasantistabar",
@@ -17529,7 +17585,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.65812,
+    "longitude": -46.69216
   },
   {
     "id": "rascalrestaurante",
@@ -17573,8 +17631,8 @@
         "rodizio_preco_texto": "Buffet à vontade R$ 119,00 (R$ 129,00 aos domingos) — preço do registro principal",
         "preco_min_por_pessoa": 119.0,
         "preco_max_por_pessoa": 129.0,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5885124,
+        "longitude": -46.6807103
       },
       {
         "nome": "Ráscal – Conjunto Nacional",
@@ -17607,8 +17665,8 @@
         "rodizio_preco_texto": "Buffet à vontade R$ 119,00 (R$ 129,00 aos domingos) — preço do registro principal",
         "preco_min_por_pessoa": 119.0,
         "preco_max_por_pessoa": 129.0,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5908988,
+        "longitude": -46.689525
       },
       {
         "nome": "Ráscal – Iguatemi Faria Lima",
@@ -17624,8 +17682,8 @@
         "rodizio_preco_texto": "Buffet à vontade R$ 119,00 (R$ 129,00 aos domingos) — preço do registro principal",
         "preco_min_por_pessoa": 119.0,
         "preco_max_por_pessoa": 129.0,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5771992,
+        "longitude": -46.6880485
       }
     ],
     "avaliacao_media": null,
@@ -17712,7 +17770,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5729279,
+    "longitude": -46.5870786
   },
   {
     "id": "saltillomexicanoclassico",
@@ -17753,7 +17813,7 @@
     "instagram_url": "https://www.instagram.com/sampasushis",
     "tipo": "Japonês",
     "endereco": "Estr. de Itapecerica, 195 - Campo Limpo, São Paulo - SP",
-    "bairro": "Campo Limpo",
+    "bairro": "Vila das Belezas",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Sul",
@@ -17865,8 +17925,8 @@
     ],
     "dias_texto": "Seg a Sáb",
     "horarios_texto": "Seg 11h–22h; Ter a Sáb 10h–22h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.589806,
+    "longitude": -46.5766449
   },
   {
     "id": "santomarestaurante",
@@ -18404,7 +18464,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6250778,
+    "longitude": -46.6928491
   },
   {
     "id": "sr.parmegiano",
@@ -18444,8 +18506,8 @@
     "username": "stadiosburguer",
     "instagram_url": "https://www.instagram.com/stadiosburguer",
     "tipo": "Hamburgueria",
-    "endereco": "Morumbis, São Paulo-SP (endereço completo não informado na bio)",
-    "bairro": "Morumbis",
+    "endereco": "Avenida Jules Rimet, 200, Portão 4, Jardim Leonor, São Paulo - SP",
+    "bairro": "Jardim Leonor",
     "cidade": "São Paulo",
     "estado": "SP",
     "tem_rodizio": "Não",
@@ -18467,8 +18529,8 @@
     ],
     "dias_texto": "Ter a Dom",
     "horarios_texto": "12h - 20h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.59931,
+    "longitude": -46.71899
   },
   {
     "id": "starsteakhouse",
@@ -18816,7 +18878,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.555901,
+    "longitude": -46.634581
   },
   {
     "id": "sultaorestaurante_brigadeiro",
@@ -18846,7 +18910,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.56922,
+    "longitude": -46.65034
   },
   {
     "id": "superpizzapan",
@@ -18934,7 +19000,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5541073,
+    "longitude": -46.6342445
   },
   {
     "id": "ishii_sushi",
@@ -19437,8 +19505,8 @@
     "username": "tapiocadocleytinho",
     "instagram_url": "https://www.instagram.com/tapiocadocleytinho",
     "tipo": "Outro",
-    "endereco": "Grajaú, São Paulo - SP (apenas delivery)",
-    "bairro": "Grajaú",
+    "endereco": "Rua Okinawa, 72, Jardim Eliana, São Paulo - SP",
+    "bairro": "Jardim Eliana",
     "cidade": "São Paulo",
     "estado": "SP",
     "tem_rodizio": "Não",
@@ -19462,8 +19530,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "18h–23h40",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.753375,
+    "longitude": -46.667478
   },
   {
     "id": "tegrestaurante",
@@ -19741,7 +19809,7 @@
     "instagram_url": "https://www.instagram.com/ten.shidelivery",
     "tipo": "Japonês",
     "endereco": "Não encontrado",
-    "bairro": null,
+    "bairro": "Campo Limpo",
     "cidade": null,
     "estado": null,
     "tem_rodizio": "Não",
@@ -19789,8 +19857,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "Dom 8h30 - 21h30; Seg a Sáb 9h30 - 21h30",
-    "latitude": null,
-    "longitude": null
+    "latitude": -15.81563,
+    "longitude": -47.90243
   },
   {
     "id": "theozzyburger",
@@ -20270,7 +20338,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5603381,
+    "longitude": -46.6714168
   },
   {
     "id": "verttoni.ristorante",
@@ -20300,7 +20370,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.554063,
+    "longitude": -46.575034
   },
   {
     "id": "via_castelli",
@@ -20431,7 +20503,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5737033,
+    "longitude": -46.6958894
   },
   {
     "id": "villadopastelrodizio",
