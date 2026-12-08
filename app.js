@@ -44,8 +44,13 @@ var pertoDeMim = false; // "Perto de mim": ordena por distância da posição do
 var posicaoUsuario = null; // {latitude, longitude} — só na memória, nunca salvo nem enviado
 var mapa = null; // instância Leaflet (só existe com internet, carregada sob demanda)
 var camadaMarcadores = null;
+var camadaUsuario = null; // posição do usuário, fora do agrupamento
 var mapaAberto = false;
 var leafletCarregando = null;
+var clusterCarregando = null;
+var clusterDisponivel = false; // Leaflet.markercluster carregou do CDN
+var marcadoresMapa = []; // { marcador, id, unidade, lat, lon }
+var rotulosPermanentes = false; // nomes fixos nos marcadores quando o zoom >= 15
 var avaliacoes = {}; // { id: { estrelas, comentario, data } }
 var apagadas = {}; // { id: "AAAA-MM-DD" } — lápides de exclusão (ver mesclarAvaliacoes)
 var modalId = null;
@@ -1287,6 +1292,60 @@ function carregarLeaflet() {
   return leafletCarregando;
 }
 
+/* Agrupamento de marcadores (Leaflet.markercluster, CDN, sob demanda
+   junto com o Leaflet; NÃO entra no cache do service worker). Sem ele,
+   o mapa volta ao comportamento antigo: marcadores soltos com limite
+   de 200 pontos. */
+function carregarCluster() {
+  if (clusterDisponivel) return Promise.resolve(true);
+  if (window.L && window.L.markerClusterGroup) {
+    clusterDisponivel = true;
+    return Promise.resolve(true);
+  }
+  if (clusterCarregando) return clusterCarregando;
+  clusterCarregando = new Promise(function (resolve) {
+    var css1 = document.createElement('link');
+    css1.rel = 'stylesheet';
+    css1.href = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css';
+    document.head.appendChild(css1);
+    var css2 = document.createElement('link');
+    css2.rel = 'stylesheet';
+    css2.href = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css';
+    document.head.appendChild(css2);
+    var script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
+    script.onload = function () {
+      clusterDisponivel = !!(window.L && window.L.markerClusterGroup);
+      resolve(clusterDisponivel);
+    };
+    script.onerror = function () { resolve(false); };
+    document.head.appendChild(script);
+  });
+  return clusterCarregando;
+}
+
+/* Cria o mapa e suas camadas na primeira abertura. Com agrupamento,
+   todos os pontos cabem no mapa; sem ele, camada simples de 200. */
+function criarMapaSeNecessario(centro, zoom) {
+  if (mapa) return;
+  mapa = window.L.map('mapa').setView(centro, zoom);
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(mapa);
+  if (clusterDisponivel) {
+    camadaMarcadores = window.L.markerClusterGroup({
+      showCoverageOnHover: false,
+      maxClusterRadius: 60,
+      spiderfyOnMaxZoom: true
+    }).addTo(mapa);
+  } else {
+    camadaMarcadores = window.L.layerGroup().addTo(mapa);
+  }
+  camadaUsuario = window.L.layerGroup().addTo(mapa);
+  mapa.on('zoomend', atualizarRotulos);
+}
+
 function abrirMapa() {
   mapaAberto = true;
   $('mapa-wrap').hidden = false;
@@ -1297,17 +1356,13 @@ function abrirMapa() {
       if (msg) msg.textContent = 'Não foi possível carregar o mapa sem internet. A lista continua funcionando.';
       return;
     }
-    if (!mapa) {
-      var centro = posicaoUsuario
-        ? [posicaoUsuario.latitude, posicaoUsuario.longitude]
-        : [-23.5505, -46.6333]; // Sé, São Paulo
-      mapa = window.L.map('mapa').setView(centro, posicaoUsuario ? 13 : 11);
-      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(mapa);
-      camadaMarcadores = window.L.layerGroup().addTo(mapa);
-    }
+    return carregarCluster();
+  }).then(function () {
+    if (!window.L) return;
+    var centro = posicaoUsuario
+      ? [posicaoUsuario.latitude, posicaoUsuario.longitude]
+      : [-23.5505, -46.6333]; // Sé, São Paulo
+    criarMapaSeNecessario(centro, posicaoUsuario ? 13 : 11);
     atualizarMapa(true);
     setTimeout(function () { if (mapa) mapa.invalidateSize(); }, 100);
   });
@@ -1319,13 +1374,98 @@ function fecharMapa() {
   $('btn-mapa').setAttribute('aria-pressed', 'false');
 }
 
+/* Rótulo com o nome do restaurante em cada marcador. Sem zoom, o nome
+   aparece ao passar o dedo/mouse (tooltip) e no balão ao tocar. Com
+   zoom >= 15, o nome fica fixo no marcador. Só troca no cruzamento
+   do limite, para não recriar centenas de rótulos a cada zoom. */
+function aplicarRotulo(marcador, titulo) {
+  marcador.bindTooltip(titulo, {
+    direction: 'top',
+    offset: [0, -12],
+    permanent: rotulosPermanentes,
+    className: rotulosPermanentes ? 'rotulo-mapa' : ''
+  });
+}
+
+function atualizarRotulos() {
+  if (!mapa) return;
+  var quer = mapa.getZoom() >= 15;
+  if (quer === rotulosPermanentes) return;
+  rotulosPermanentes = quer;
+  marcadoresMapa.forEach(function (item) {
+    if (item.marcador.unbindTooltip) item.marcador.unbindTooltip();
+    aplicarRotulo(item.marcador, item.titulo);
+  });
+}
+
+function encontrarMarcador(id, unidade) {
+  for (var i = 0; i < marcadoresMapa.length; i++) {
+    var item = marcadoresMapa[i];
+    if (item.id === id && (item.unidade || null) === (unidade || null)) return item.marcador;
+  }
+  return null;
+}
+
+/* Cria um marcador com balão e rótulo e o registra para o "Ver no mapa". */
+function criarMarcador(pt, r) {
+  var titulo = pt.r.nome + (pt.unidade ? ' — ' + pt.unidade : '');
+  var marcador = window.L.marker([pt.lat, pt.lon], { title: titulo });
+  marcador.bindPopup('<strong>' + escapar(titulo) + '</strong><br>' + escapar(pt.r.tipo) +
+    (pt.d != null ? ' · ' + escapar(formatarDistancia(pt.d)) + ' daqui' : ''));
+  aplicarRotulo(marcador, titulo);
+  marcador.on('click', function () { abrirModal(pt.r.id); });
+  marcador.addTo(camadaMarcadores);
+  marcadoresMapa.push({ marcador: marcador, id: pt.r.id, unidade: pt.unidade || null, titulo: titulo, lat: pt.lat, lon: pt.lon });
+  return marcador;
+}
+
+/* Abre o mapa do app centrado num restaurante (do botão "Ver no mapa"
+   do detalhe): zoom 16 e balão do marcador aberto. Se o restaurante
+   estiver fora dos filtros atuais, o marcador é incluído mesmo assim. */
+function abrirMapaNoRestaurante(id, lat, lon, unidade) {
+  var r = encontrar(id);
+  if (!r || lat == null || lon == null) return;
+  fecharModal();
+  mapaAberto = true;
+  $('mapa-wrap').hidden = false;
+  $('btn-mapa').setAttribute('aria-pressed', 'true');
+  var msg = $('msg-mapa');
+  carregarLeaflet().then(function (ok) {
+    if (!ok || !window.L) {
+      if (msg) msg.textContent = 'Não foi possível carregar o mapa sem internet. A lista continua funcionando.';
+      return;
+    }
+    return carregarCluster();
+  }).then(function () {
+    if (!window.L) return;
+    criarMapaSeNecessario([lat, lon], 16);
+    atualizarMapa(false);
+    var marcador = encontrarMarcador(id, unidade);
+    if (!marcador) {
+      marcador = criarMarcador({ r: r, lat: lat, lon: lon, unidade: unidade || null, d: null }, r);
+    }
+    mapa.setView([lat, lon], 16);
+    setTimeout(function () { if (mapa) mapa.invalidateSize(); }, 100);
+    if (clusterDisponivel && camadaMarcadores.zoomToShowLayer) {
+      camadaMarcadores.zoomToShowLayer(marcador, function () { marcador.openPopup(); });
+    } else {
+      marcador.openPopup();
+    }
+    var wrap = $('mapa-wrap');
+    if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
 /* Plota os restaurantes da lista atual (respeita busca e filtros).
-   Um marcador por unidade com coordenadas; no máximo 200, os mais
-   próximos primeiro quando a localização está ativa. Tocar no marcador
-   abre o detalhe do restaurante. */
+   Um marcador por unidade com coordenadas. Com agrupamento, todos os
+   pontos aparecem; sem ele, no máximo 200, os mais próximos primeiro
+   quando a localização está ativa. Tocar no marcador abre o detalhe
+   do restaurante. */
 function atualizarMapa(ajustarVisao) {
   if (!mapa || !camadaMarcadores || typeof window.L === 'undefined') return;
   camadaMarcadores.clearLayers();
+  if (camadaUsuario) camadaUsuario.clearLayers();
+  marcadoresMapa = [];
   var lista = filtrar();
   var pontos = [];
   lista.forEach(function (r) {
@@ -1340,25 +1480,28 @@ function atualizarMapa(ajustarVisao) {
     pontos.sort(function (a, b) { return (a.d == null ? 1e9 : a.d) - (b.d == null ? 1e9 : b.d); });
   }
   var totalPontos = pontos.length;
-  pontos = pontos.slice(0, 200);
-  pontos.forEach(function (pt) {
-    var titulo = pt.r.nome + (pt.unidade ? ' — ' + pt.unidade : '');
-    var marcador = window.L.marker([pt.lat, pt.lon], { title: titulo });
-    marcador.bindPopup('<strong>' + escapar(titulo) + '</strong><br>' + escapar(pt.r.tipo) +
-      (pt.d != null ? ' · ' + escapar(formatarDistancia(pt.d)) + ' daqui' : ''));
-    marcador.on('click', function () { abrirModal(pt.r.id); });
-    marcador.addTo(camadaMarcadores);
-  });
-  if (posicaoUsuario) {
+  var cortados = 0;
+  if (!clusterDisponivel && pontos.length > 200) {
+    cortados = pontos.length - 200;
+    pontos = pontos.slice(0, 200);
+  }
+  pontos.forEach(function (pt) { criarMarcador(pt); });
+  if (posicaoUsuario && camadaUsuario) {
     window.L.circleMarker([posicaoUsuario.latitude, posicaoUsuario.longitude], {
       radius: 8, color: '#173D32', weight: 2, fillColor: '#E7A64B', fillOpacity: 0.9
-    }).addTo(camadaMarcadores).bindPopup('Você está aqui');
+    }).addTo(camadaUsuario).bindPopup('Você está aqui');
   }
   var msg = $('msg-mapa');
   if (msg) {
-    msg.textContent = totalPontos > 200
-      ? 'Mostrando os 200 mais próximos no mapa (de ' + totalPontos + ' pontos na lista). Refine os filtros para ver os demais.'
-      : (totalPontos === 0 ? 'Nenhum restaurante com localização na lista atual.' : '');
+    if (totalPontos === 0) {
+      msg.textContent = 'Nenhum restaurante com localização na lista atual.';
+    } else if (cortados > 0) {
+      msg.textContent = 'Mostrando os 200 mais próximos no mapa (de ' + totalPontos + ' pontos na lista). Refine os filtros para ver os demais.';
+    } else if (clusterDisponivel) {
+      msg.textContent = totalPontos + ' ponto' + (totalPontos === 1 ? '' : 's') + ' no mapa. Toque num grupo para aproximar.';
+    } else {
+      msg.textContent = '';
+    }
   }
   if (ajustarVisao && pontos.length) {
     var bounds = camadaMarcadores.getBounds();
@@ -1489,11 +1632,14 @@ function unidadesHtml(r) {
       ? 'Rodízio: Sim' + (u.rodizio_preco_texto ? ' — ' + u.rodizio_preco_texto : '')
       : 'Rodízio: ' + (u.tem_rodizio || 'Não informado');
     var mapsU = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(u.endereco || (u.nome + ' ' + (u.cidade || '')));
+    var verNoMapa = (u.latitude != null && u.longitude != null)
+      ? ' · <button type="button" class="link-mapa" data-ver-mapa data-lat="' + u.latitude + '" data-lon="' + u.longitude + '" data-unidade="' + escapar(u.nome || '') + '">Ver no mapa</button>'
+      : '';
     return '<li><strong>' + escapar(u.nome || 'Unidade') + '</strong><br>' +
       escapar(u.endereco || 'Endereço não informado') + '<br>' +
       escapar(local || 'Local não informado') + '<br>' +
       escapar(func) + '<br>' + escapar(rod) + ' · ' +
-      '<a href="' + escapar(mapsU) + '" target="_blank" rel="noopener">Ver no mapa</a></li>';
+      '<a href="' + escapar(mapsU) + '" target="_blank" rel="noopener">Google Maps</a>' + verNoMapa + '</li>';
   }).join('');
   return '<h3>Unidades (' + r.unidades.length + ')</h3><ul class="unidades-lista">' + itens + '</ul>';
 }
@@ -1534,7 +1680,10 @@ function abrirModal(id) {
     '<p><strong>Preço do rodízio:</strong> ' + escapar(r.rodizio_preco_texto || '—') + ' <span class="faixa">' + escapar(precoExibicao(r)) + '</span></p>' +
     unidadesHtml(r) +
     '<p class="acoes-perfil"><a class="botao" href="' + escapar(r.instagram_url) + '" target="_blank" rel="noopener">Abrir no Instagram</a> ' +
-    '<a class="botao" href="' + escapar(mapsUrl) + '" target="_blank" rel="noopener">Ver no Google Maps</a></p>' +
+    '<a class="botao" href="' + escapar(mapsUrl) + '" target="_blank" rel="noopener">Ver no Google Maps</a>' +
+    (coordenadasDe(r).length
+      ? ' <button type="button" class="botao" id="btn-ver-no-mapa">Ver no mapa</button>'
+      : '') + '</p>' +
     '<hr>' +
     '<section aria-label="Avaliação">' +
     '<h3>Sua avaliação</h3>' +
@@ -1558,6 +1707,18 @@ function abrirModal(id) {
   $('modal').hidden = false;
   document.body.classList.add('modal-aberto');
 
+  var btnVerMapa = $('btn-ver-no-mapa');
+  if (btnVerMapa) {
+    btnVerMapa.addEventListener('click', function () {
+      var p = coordenadasDe(r)[0];
+      if (p) abrirMapaNoRestaurante(r.id, p.latitude, p.longitude, null);
+    });
+  }
+  Array.prototype.slice.call(corpo.querySelectorAll('[data-ver-mapa]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      abrirMapaNoRestaurante(r.id, Number(btn.getAttribute('data-lat')), Number(btn.getAttribute('data-lon')), btn.getAttribute('data-unidade') || null);
+    });
+  });
   Array.prototype.slice.call(corpo.querySelectorAll('.estrela')).forEach(function (btn) {
     btn.addEventListener('click', function () {
       estrelasSelecionadas = Number(btn.getAttribute('data-n'));

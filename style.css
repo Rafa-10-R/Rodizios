@@ -295,3 +295,33 @@ body.modal-aberto, body.painel-aberto { overflow: hidden; }
   .modal { padding: 8px; }
   .modal-conteudo { padding: 16px; }
 }
+
+/* Mapa: rótulos com o nome do restaurante (só com zoom >= 15) e
+   botão "Ver no mapa" nas unidades do detalhe. */
+.leaflet-tooltip.rotulo-mapa {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--verde);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  box-shadow: 0 1px 6px rgba(23, 61, 50, 0.25);
+}
+.leaflet-tooltip.rotulo-mapa::before { display: none; }
+.link-mapa {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--verde);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Agrupamentos do mapa na paleta do app. */
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(23, 61, 50, 0.25); }
+.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: rgba(23, 61, 50, 0.85); color: #fff; }
+.marker-cluster-medium { background-color: rgba(231, 166, 75, 0.35); }
+.marker-cluster-medium div { background-color: rgba(231, 166, 75, 0.9); color: var(--verde); }

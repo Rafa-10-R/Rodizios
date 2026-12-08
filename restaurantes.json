@@ -935,7 +935,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5570069,
+    "longitude": -46.6351241
   },
   {
     "id": "quintaldavobr",
@@ -999,7 +1001,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5428641,
+    "longitude": -46.6455743
   },
   {
     "id": "bardobrenno_itaim",
@@ -1959,7 +1963,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.555275,
+    "longitude": -46.6570241
   },
   {
     "id": "botecoboavista",
@@ -2770,7 +2776,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5386099,
+    "longitude": -46.480552
   },
   {
     "id": "canamanianatural",
@@ -2869,7 +2877,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5580671,
+    "longitude": -46.6464686
   },
   {
     "id": "cantinaepizzariapiolin",
@@ -2901,7 +2911,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5510136,
+    "longitude": -46.6490556
   },
   {
     "id": "cantinalunadicapri",
@@ -2962,7 +2974,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5577766,
+    "longitude": -46.6460563
   },
   {
     "id": "cantinhodacecilia20",
@@ -2994,7 +3008,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5396911,
+    "longitude": -46.6504053
   },
   {
     "id": "carola.restobar",
@@ -3573,7 +3589,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5590669,
+    "longitude": -46.6338119
   },
   {
     "id": "chopptimesp",
@@ -3703,7 +3721,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5147899,
+    "longitude": -46.6320264
   },
   {
     "id": "churrascariabramare",
@@ -4391,8 +4411,8 @@
         "longitude": -46.653687
       }
     ],
-    "latitude": null,
-    "longitude": null
+    "latitude": -3.7237569,
+    "longitude": -38.4874985
   },
   {
     "id": "colherdepaubolosedoces",
@@ -4799,7 +4819,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5093566,
+    "longitude": -46.6778455
   },
   {
     "id": "dbresciachurrascaria",
@@ -5021,7 +5043,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5834727,
+    "longitude": -46.6853267
   },
   {
     "id": "dipaolobrasil",
@@ -5352,7 +5376,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5986767,
+    "longitude": -46.6630136
   },
   {
     "id": "domgaletosgrill_morumbi",
@@ -5754,7 +5780,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.4983676,
+    "longitude": -46.586041
   },
   {
     "id": "dultier",
@@ -6193,7 +6221,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5430459,
+    "longitude": -46.5584937
   },
   {
     "id": "espetinhomoema",
@@ -6818,8 +6848,8 @@
         "rodizio_preco_texto": "R$ 189,00 (preço do registro principal)",
         "preco_min_por_pessoa": 189.0,
         "preco_max_por_pessoa": 189.0,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.560522,
+        "longitude": -46.6626204
       },
       {
         "nome": "Fogo de Chão – Vila Olímpia",
@@ -6869,8 +6899,8 @@
         "rodizio_preco_texto": "R$ 189,00 (preço do registro principal)",
         "preco_min_por_pessoa": 189.0,
         "preco_max_por_pessoa": 189.0,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5158123,
+        "longitude": -46.618219
       }
     ],
     "avaliacao_media": null,
@@ -7100,7 +7130,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5272765,
+    "longitude": -46.576565
   },
   {
     "id": "geovanelepizzas",
@@ -7866,7 +7898,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5152689,
+    "longitude": -46.5865304
   },
   {
     "id": "hojirotatuape",
@@ -8068,7 +8102,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5222762,
+    "longitude": -46.5307372
   },
   {
     "id": "irohasushipirituba",
@@ -8366,8 +8402,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5582261,
+        "longitude": -46.6622773
       }
     ],
     "avaliacao_media": null,
@@ -8745,7 +8781,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6043548,
+    "longitude": -46.660537
   },
   {
     "id": "kaishiosasco",
@@ -9195,7 +9233,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5728407,
+    "longitude": -46.6562715
   },
   {
     "id": "kiyotasushibarmoema",
@@ -9226,7 +9266,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6136375,
+    "longitude": -46.6646051
   },
   {
     "id": "klabingastronomia",
@@ -10000,7 +10042,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6113293,
+    "longitude": -46.6647517
   },
   {
     "id": "casalovesp",
@@ -10603,7 +10647,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5962516,
+    "longitude": -46.6100612
   },
   {
     "id": "restaurantes.matsuya",
@@ -10655,8 +10701,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.6122859,
+        "longitude": -46.6181195
       },
       {
         "nome": "Matsuya – Mooca",
@@ -10730,8 +10776,8 @@
         "rodizio_preco_texto": null,
         "preco_min_por_pessoa": null,
         "preco_max_por_pessoa": null,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.6130183,
+        "longitude": -46.6653745
       },
       {
         "bairro": "Santana",
@@ -10761,7 +10807,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6129681,
+    "longitude": -46.6651155
   },
   {
     "id": "restaurantemomozinho",
@@ -11927,7 +11975,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6271241,
+    "longitude": -46.6377071
   },
   {
     "id": "naturaldasanas",
@@ -12043,7 +12093,9 @@
     ],
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5986658,
+    "longitude": -46.6094606
   },
   {
     "id": "nbsteak",
@@ -12366,7 +12418,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.583643,
+    "longitude": -46.5748873
   },
   {
     "id": "noiesushi_",
@@ -12430,7 +12484,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.6092249,
+    "longitude": -46.6643313
   },
   {
     "id": "nonnaspaola.interlagos",
@@ -12696,8 +12752,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "11h30 - 23h",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.5201365,
+    "longitude": -46.6131282
   },
   {
     "id": "novasalegrill_churrascaria",
@@ -12919,7 +12975,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5558009,
+    "longitude": -46.6571232
   },
   {
     "id": "opasquimbar",
@@ -13309,8 +13367,8 @@
         "rodizio_preco_texto": "R$ 192,00 (preço do registro principal)",
         "preco_min_por_pessoa": 192.0,
         "preco_max_por_pessoa": 192.0,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.6316602,
+        "longitude": -46.7375406
       }
     ],
     "avaliacao_media": null,
@@ -13894,7 +13952,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5562001,
+    "longitude": -46.6600643
   },
   {
     "id": "padaria.vitoriaregia",
@@ -13926,7 +13986,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5433954,
+    "longitude": -46.5588126
   },
   {
     "id": "palhocaburguer",
@@ -15541,7 +15603,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.4851953,
+    "longitude": -46.6160828
   },
   {
     "id": "pizzariaplaybrasil",
@@ -16048,8 +16112,8 @@
         "rodizio_preco_texto": "R$ 79,90 (rodízio de espetos — preço do registro principal)",
         "preco_min_por_pessoa": 79.9,
         "preco_max_por_pessoa": 79.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.6069904,
+        "longitude": -46.6679908
       },
       {
         "nome": "Quintal do Espeto – Vila Mariana",
@@ -16065,8 +16129,8 @@
         "rodizio_preco_texto": "R$ 79,90 (rodízio de espetos — preço do registro principal)",
         "preco_min_por_pessoa": 79.9,
         "preco_max_por_pessoa": 79.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.587165,
+        "longitude": -46.6438923
       },
       {
         "nome": "Quintal do Espeto – Perdizes",
@@ -16082,8 +16146,8 @@
         "rodizio_preco_texto": "R$ 79,90 (rodízio de espetos — preço do registro principal)",
         "preco_min_por_pessoa": 79.9,
         "preco_max_por_pessoa": 79.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.532158,
+        "longitude": -46.6849416
       },
       {
         "nome": "Quintal do Espeto – Alto da Lapa",
@@ -16116,8 +16180,8 @@
         "rodizio_preco_texto": "R$ 79,90 (rodízio de espetos — preço do registro principal)",
         "preco_min_por_pessoa": 79.9,
         "preco_max_por_pessoa": 79.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.5409283,
+        "longitude": -46.5531136
       },
       {
         "nome": "Quintal do Espeto – Santana",
@@ -16150,8 +16214,8 @@
         "rodizio_preco_texto": "R$ 79,90 (rodízio de espetos — preço do registro principal)",
         "preco_min_por_pessoa": 79.9,
         "preco_max_por_pessoa": 79.9,
-        "latitude": null,
-        "longitude": null
+        "latitude": -23.6343461,
+        "longitude": -46.6988696
       }
     ]
   },
@@ -17964,8 +18028,8 @@
     ],
     "dias_texto": "Todos os dias",
     "horarios_texto": "16h - 22h45 (Dom a Qui); 16h - 23h45 (Sex e Sáb)",
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.6135123,
+    "longitude": -46.6684446
   },
   {
     "id": "singanegarbi",
@@ -20268,7 +20332,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5426586,
+    "longitude": -46.6546291
   },
   {
     "id": "viapalazzopizzaria",
@@ -20429,7 +20495,9 @@
     "unidades": null,
     "avaliacao_media": null,
     "total_avaliacoes": 0,
-    "avaliacoes": []
+    "avaliacoes": [],
+    "latitude": -23.5145668,
+    "longitude": -46.6073804
   },
   {
     "id": "virgulinorestaurante",
