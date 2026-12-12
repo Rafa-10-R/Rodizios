@@ -1917,49 +1917,368 @@ function fecharModal() {
   modalId = null;
 }
 
-/* ---------- Exportar / importar ---------- */
+/* ---------- Exportar para Excel (.xlsx) ---------- */
+/* Gera a planilha no próprio navegador, sem biblioteca externa
+   (funciona offline): um .xlsx é um ZIP de XMLs (OpenXML). Aqui o
+   ZIP vai sem compressão e os textos como strings inline, formato
+   que Excel, Google Sheets e LibreOffice abrem normalmente.
+   Planilha "Restaurantes": uma linha por restaurante da lista
+   atual, com a avaliação do usuário. Planilha "Unidades": uma
+   linha por unidade dos restaurantes com mais de uma unidade. */
 
-function exportar() {
-  var blob = new Blob([JSON.stringify(avaliacoes, null, 2)], { type: 'application/json' });
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement('a');
-  a.href = url; a.download = 'avaliacoes-restaurantes.json';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+function escaparXml(texto) {
+  return String(texto)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-function importarArquivo(file) {
-  if (!file) return;
-  var leitor = new FileReader();
-  leitor.onload = function () {
-    try {
-      var dados = JSON.parse(leitor.result);
-      if (!dados || typeof dados !== 'object') throw new Error('formato inválido');
-      var importadas = 0, ignoradas = 0;
-      Object.keys(dados).forEach(function (id) {
-        var v = dados[id];
-        var existe = restaurantes.some(function (r) { return r.id === id; });
-        var estrelas = v && Number(v.estrelas);
-        if (existe && estrelas >= 1 && estrelas <= 5) {
-          avaliacoes[id] = {
-            estrelas: estrelas,
-            comentario: String(v.comentario || '').slice(0, 500),
-            data: String(v.data || hojeISO())
-          };
-          delete apagadas[id]; // importar é uma ação explícita: a nota volta
-          importadas++;
-        } else { ignoradas++; }
-      });
-      salvarAvaliacoes();
-      salvarApagadas();
-      renderizar();
-      if (obterToken()) agendarSync();
-      alert('Importação concluída: ' + importadas + ' avaliação(ões) importada(s)' + (ignoradas ? ', ' + ignoradas + ' ignorada(s) (restaurante não encontrado ou estrelas inválidas).' : '.') + (obterToken() ? ' Será sincronizada com o GitHub.' : ''));
-    } catch (e) {
-      alert('Não foi possível importar: arquivo JSON inválido.');
+function codificarUtf8(texto) {
+  var bytes = [];
+  for (var i = 0; i < texto.length; i++) {
+    var c = texto.codePointAt(i);
+    if (c > 0xFFFF) i++; // par substituto (emoji etc.)
+    if (c < 0x80) bytes.push(c);
+    else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+    else if (c < 0x10000) bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+    else bytes.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 0x3F), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+  }
+  return new Uint8Array(bytes);
+}
+
+var tabelaCrc32 = null;
+function crc32(bytes) {
+  if (!tabelaCrc32) {
+    tabelaCrc32 = [];
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      tabelaCrc32[n] = c >>> 0;
     }
-  };
-  leitor.readAsText(file);
+  }
+  var crc = 0xFFFFFFFF;
+  for (var i = 0; i < bytes.length; i++) {
+    crc = tabelaCrc32[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+/* ZIP mínimo, entradas sem compressão (método "stored"). */
+function montarZip(arquivos) {
+  var agora = new Date();
+  var horaDos = ((agora.getHours() & 31) << 11) | ((agora.getMinutes() & 63) << 5) |
+    (Math.floor(agora.getSeconds() / 2) & 31);
+  var dataDos = ((Math.max(0, agora.getFullYear() - 1980) & 127) << 9) |
+    (((agora.getMonth() + 1) & 15) << 5) | (agora.getDate() & 31);
+  var partes = [];
+  var central = [];
+  var deslocamento = 0;
+  arquivos.forEach(function (arq) {
+    var nome = codificarUtf8(arq.nome);
+    var crc = crc32(arq.dados);
+    var cab = new DataView(new ArrayBuffer(30));
+    cab.setUint32(0, 0x04034b50, true);
+    cab.setUint16(4, 20, true);
+    cab.setUint16(6, 0x0800, true); // nomes em UTF-8
+    cab.setUint16(8, 0, true); // sem compressão
+    cab.setUint16(10, horaDos, true);
+    cab.setUint16(12, dataDos, true);
+    cab.setUint32(14, crc, true);
+    cab.setUint32(18, arq.dados.length, true);
+    cab.setUint32(22, arq.dados.length, true);
+    cab.setUint16(26, nome.length, true);
+    partes.push(new Uint8Array(cab.buffer), nome, arq.dados);
+
+    var cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint16(12, horaDos, true);
+    cen.setUint16(14, dataDos, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, arq.dados.length, true);
+    cen.setUint32(24, arq.dados.length, true);
+    cen.setUint16(28, nome.length, true);
+    cen.setUint32(42, deslocamento, true);
+    central.push(new Uint8Array(cen.buffer), nome);
+    deslocamento += 30 + nome.length + arq.dados.length;
+  });
+  var tamanhoCentral = central.reduce(function (s, p) { return s + p.length; }, 0);
+  var fim = new DataView(new ArrayBuffer(22));
+  fim.setUint32(0, 0x06054b50, true);
+  fim.setUint16(8, arquivos.length, true);
+  fim.setUint16(10, arquivos.length, true);
+  fim.setUint32(12, tamanhoCentral, true);
+  fim.setUint32(16, deslocamento, true);
+  var todas = partes.concat(central, [new Uint8Array(fim.buffer)]);
+  var total = todas.reduce(function (s, p) { return s + p.length; }, 0);
+  var saida = new Uint8Array(total);
+  var pos = 0;
+  todas.forEach(function (p) { saida.set(p, pos); pos += p.length; });
+  return saida;
+}
+
+/* Estilos: 1 = cabeçalho (negrito branco sobre verde do app),
+   2 = moeda (R$), 3 = coordenada (6 casas decimais). */
+var ESTILOS_XLSX = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+  '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+  '<numFmts count="2">' +
+  '<numFmt numFmtId="164" formatCode="&quot;R$&quot; #,##0.00"/>' +
+  '<numFmt numFmtId="165" formatCode="0.000000"/>' +
+  '</numFmts>' +
+  '<fonts count="2">' +
+  '<font><sz val="11"/><name val="Calibri"/></font>' +
+  '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
+  '</fonts>' +
+  '<fills count="3">' +
+  '<fill><patternFill patternType="none"/></fill>' +
+  '<fill><patternFill patternType="gray125"/></fill>' +
+  '<fill><patternFill patternType="solid"><fgColor rgb="FF173D32"/><bgColor rgb="FF173D32"/></patternFill></fill>' +
+  '</fills>' +
+  '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+  '<cellXfs count="4">' +
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+  '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1">' +
+  '<alignment wrapText="1" vertical="center"/></xf>' +
+  '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+  '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+  '</cellXfs>' +
+  '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+  '</styleSheet>';
+
+function letraColuna(indice) { // 0 -> A, 26 -> AA
+  var letra = '';
+  var n = indice + 1;
+  while (n > 0) {
+    var resto = (n - 1) % 26;
+    letra = String.fromCharCode(65 + resto) + letra;
+    n = Math.floor((n - 1) / 26);
+  }
+  return letra;
+}
+
+/* Valor da célula: null/'' = vazia; número = número; objeto
+   {numero, estilo} = número formatado; texto = string inline. */
+function celulaXml(ref, valor) {
+  if (valor === null || valor === undefined || valor === '') return '';
+  if (typeof valor === 'object') {
+    return '<c r="' + ref + '" s="' + valor.estilo + '"><v>' + valor.numero + '</v></c>';
+  }
+  if (typeof valor === 'number') {
+    return '<c r="' + ref + '"><v>' + valor + '</v></c>';
+  }
+  return '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' +
+    escaparXml(valor) + '</t></is></c>';
+}
+
+function planilhaXml(colunas, linhas) {
+  var xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView workbookViewId="0">' +
+    '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' +
+    '<selection pane="bottomLeft" activeCell="A2" sqref="A2"/>' +
+    '</sheetView></sheetViews>' +
+    '<sheetFormatPr defaultRowHeight="15"/><cols>';
+  colunas.forEach(function (col, i) {
+    xml += '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' +
+      col.largura + '" customWidth="1"/>';
+  });
+  xml += '</cols><sheetData><row r="1" ht="30" customHeight="1">';
+  colunas.forEach(function (col, i) {
+    xml += '<c r="' + letraColuna(i) + '1" s="1" t="inlineStr"><is>' +
+      '<t xml:space="preserve">' + escaparXml(col.titulo) + '</t></is></c>';
+  });
+  xml += '</row>';
+  linhas.forEach(function (linha, li) {
+    var r = li + 2;
+    xml += '<row r="' + r + '">';
+    linha.forEach(function (valor, ci) {
+      xml += celulaXml(letraColuna(ci) + r, valor);
+    });
+    xml += '</row>';
+  });
+  xml += '</sheetData><autoFilter ref="A1:' + letraColuna(colunas.length - 1) +
+    (linhas.length + 1) + '"/></worksheet>';
+  return xml;
+}
+
+function textoPlanilha(valor) {
+  if (valor === null || valor === undefined) return null;
+  var t = String(valor).trim();
+  return t ? t : null;
+}
+
+function numeroPlanilha(valor, estilo) {
+  if (valor === null || valor === undefined || valor === '') return null;
+  var n = Number(valor);
+  if (!isFinite(n)) return null;
+  return estilo ? { numero: n, estilo: estilo } : n;
+}
+
+function gerarXlsxRestaurantes() {
+  var colunasRestaurantes = [
+    { titulo: 'Nome', largura: 38 },
+    { titulo: 'Instagram', largura: 24 },
+    { titulo: 'Link do Instagram', largura: 38 },
+    { titulo: 'Tipo', largura: 16 },
+    { titulo: 'Endereço', largura: 44 },
+    { titulo: 'Bairro', largura: 20 },
+    { titulo: 'Cidade', largura: 18 },
+    { titulo: 'Estado', largura: 8 },
+    { titulo: 'Zona', largura: 13 },
+    { titulo: 'Tem rodízio', largura: 13 },
+    { titulo: 'Preço do rodízio (texto)', largura: 44 },
+    { titulo: 'Preço mínimo por pessoa (R$)', largura: 17 },
+    { titulo: 'Preço máximo por pessoa (R$)', largura: 17 },
+    { titulo: 'Faixa de preço', largura: 13 },
+    { titulo: 'Dias de funcionamento', largura: 22 },
+    { titulo: 'Horários', largura: 44 },
+    { titulo: 'Latitude', largura: 15 },
+    { titulo: 'Longitude', largura: 15 },
+    { titulo: 'Nº de unidades', largura: 13 },
+    { titulo: 'Minha avaliação (estrelas)', largura: 16 },
+    { titulo: 'Meu comentário', largura: 44 }
+  ];
+  var colunasUnidades = [
+    { titulo: 'Restaurante', largura: 38 },
+    { titulo: 'Unidade', largura: 26 },
+    { titulo: 'Endereço', largura: 44 },
+    { titulo: 'Bairro', largura: 20 },
+    { titulo: 'Cidade', largura: 18 },
+    { titulo: 'Estado', largura: 8 },
+    { titulo: 'Zona', largura: 13 },
+    { titulo: 'Tem rodízio', largura: 13 },
+    { titulo: 'Preço do rodízio (texto)', largura: 36 },
+    { titulo: 'Preço mínimo por pessoa (R$)', largura: 17 },
+    { titulo: 'Preço máximo por pessoa (R$)', largura: 17 },
+    { titulo: 'Dias de funcionamento', largura: 22 },
+    { titulo: 'Horários', largura: 44 },
+    { titulo: 'Latitude', largura: 15 },
+    { titulo: 'Longitude', largura: 15 }
+  ];
+
+  var ordenados = restaurantes.slice().sort(function (a, b) {
+    return String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR');
+  });
+
+  var linhasRestaurantes = ordenados.map(function (r) {
+    var minha = avaliacoes[r.id] || null;
+    var unidades = (r.unidades && r.unidades.length) ? r.unidades : null;
+    return [
+      textoPlanilha(r.nome),
+      r.username ? '@' + r.username : null,
+      textoPlanilha(r.instagram_url),
+      textoPlanilha(r.tipo),
+      textoPlanilha(r.endereco),
+      textoPlanilha(r.bairro),
+      textoPlanilha(r.cidade),
+      textoPlanilha(r.estado),
+      textoPlanilha(r.zona),
+      textoPlanilha(r.tem_rodizio),
+      textoPlanilha(r.rodizio_preco_texto),
+      numeroPlanilha(r.preco_min_por_pessoa, 2),
+      numeroPlanilha(r.preco_max_por_pessoa, 2),
+      textoPlanilha(r.faixa_preco),
+      textoPlanilha(r.dias_texto),
+      textoPlanilha(r.horarios_texto),
+      numeroPlanilha(r.latitude, 3),
+      numeroPlanilha(r.longitude, 3),
+      unidades ? unidades.length : 1,
+      minha ? numeroPlanilha(minha.estrelas) : null,
+      minha ? textoPlanilha(minha.comentario) : null
+    ];
+  });
+
+  var linhasUnidades = [];
+  ordenados.forEach(function (r) {
+    if (!r.unidades || !r.unidades.length) return;
+    r.unidades.forEach(function (u) {
+      linhasUnidades.push([
+        textoPlanilha(r.nome),
+        textoPlanilha(u.nome),
+        textoPlanilha(u.endereco),
+        textoPlanilha(u.bairro),
+        textoPlanilha(u.cidade),
+        textoPlanilha(u.estado),
+        textoPlanilha(u.zona),
+        textoPlanilha(u.tem_rodizio),
+        textoPlanilha(u.rodizio_preco_texto),
+        numeroPlanilha(u.preco_min_por_pessoa, 2),
+        numeroPlanilha(u.preco_max_por_pessoa, 2),
+        textoPlanilha(u.dias_texto),
+        textoPlanilha(u.horarios_texto),
+        numeroPlanilha(u.latitude, 3),
+        numeroPlanilha(u.longitude, 3)
+      ]);
+    });
+  });
+
+  var tiposConteudo = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '</Types>';
+  var relsRaiz = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    '</Relationships>';
+  var pastaTrabalho = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets>' +
+    '<sheet name="Restaurantes" sheetId="1" r:id="rId1"/>' +
+    '<sheet name="Unidades" sheetId="2" r:id="rId2"/>' +
+    '</sheets></workbook>';
+  var relsPasta = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>';
+
+  return montarZip([
+    { nome: '[Content_Types].xml', dados: codificarUtf8(tiposConteudo) },
+    { nome: '_rels/.rels', dados: codificarUtf8(relsRaiz) },
+    { nome: 'xl/workbook.xml', dados: codificarUtf8(pastaTrabalho) },
+    { nome: 'xl/_rels/workbook.xml.rels', dados: codificarUtf8(relsPasta) },
+    { nome: 'xl/styles.xml', dados: codificarUtf8(ESTILOS_XLSX) },
+    { nome: 'xl/worksheets/sheet1.xml', dados: codificarUtf8(planilhaXml(colunasRestaurantes, linhasRestaurantes)) },
+    { nome: 'xl/worksheets/sheet2.xml', dados: codificarUtf8(planilhaXml(colunasUnidades, linhasUnidades)) }
+  ]);
+}
+
+function exportarExcel() {
+  if (!restaurantes.length) {
+    alert('A lista ainda não carregou. Aguarde alguns segundos e tente de novo.');
+    return;
+  }
+  var bytes = gerarXlsxRestaurantes();
+  var blob = new Blob([bytes], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  });
+  var url = URL.createObjectURL(blob);
+  var hoje = new Date();
+  var dataArquivo = hoje.getFullYear() + '-' +
+    String(hoje.getMonth() + 1).padStart(2, '0') + '-' +
+    String(hoje.getDate()).padStart(2, '0');
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'rodizio-restaurantes-' + dataArquivo + '.xlsx';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  var msg = $('msg-atualizacao');
+  if (msg) {
+    msg.textContent = 'Arquivo gerado com ' + restaurantes.length +
+      ' restaurantes (planilha Excel, com a aba Unidades).';
+    setTimeout(mostrarUltimaAtualizacao, 6000);
+  }
 }
 
 /* ---------- Atualizar lista (refresh) ---------- */
@@ -2148,8 +2467,7 @@ function iniciar() {
     else if (mapaAberto) fecharMapa();
     else fecharMenu();
   });
-  $('btn-exportar').addEventListener('click', function () { fecharMenu(); exportar(); });
-  $('btn-importar').addEventListener('click', function () { fecharMenu(); $('input-importar').click(); });
+  $('btn-exportar-excel').addEventListener('click', function () { fecharMenu(); exportarExcel(); });
 
   // Sincronização com o GitHub (menu ⋮).
   mostrarStatusSyncInicial();
@@ -2159,10 +2477,6 @@ function iniciar() {
   $('btn-remover-token').addEventListener('click', removerToken);
   $('btn-fechar-sync').addEventListener('click', fecharPainelSync);
   $('overlay-sync').addEventListener('click', fecharPainelSync);
-  $('input-importar').addEventListener('change', function () {
-    importarArquivo(this.files && this.files[0]);
-    this.value = '';
-  });
 
   // Menu ⋮ do cabeçalho.
   $('btn-menu').addEventListener('click', function (ev) { ev.stopPropagation(); alternarMenu(); });
