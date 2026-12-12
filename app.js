@@ -2430,6 +2430,12 @@ function atualizarLista() {
   // Grava os filtros agora (sem esperar o debounce): a recarga
   // remonta os filtros e os restaura do que está salvo.
   salvarFiltros();
+  // "Atualizar lista" também procura versão nova do CÓDIGO: se houver
+  // service worker novo, ele ativa na hora e a página recarrega uma
+  // vez (listener de controllerchange no index.html).
+  if (typeof window.__rodizioVerificarAtualizacaoApp === 'function') {
+    window.__rodizioVerificarAtualizacaoApp();
+  }
   if (btn) { btn.disabled = true; btn.textContent = '↻ Atualizando…'; }
   if (msg) msg.textContent = 'Buscando a última lista publicada…';
   return carregarRestaurantes(true)

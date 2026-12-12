@@ -50,7 +50,7 @@
   </section>
 
   <div class="resumo">
-    <p id="contagem" role="status" aria-live="polite">359 restaurantes</p>
+    <p id="contagem" role="status" aria-live="polite">Carregando restaurantes…</p>
     <div class="resumo-acoes">
       <button id="btn-atualizar" type="button" class="btn-atualizar" aria-label="Atualizar lista com a última versão publicada">↻ Atualizar lista</button>
       <button id="btn-aberto-agora" type="button" class="btn-aberto-agora" aria-pressed="false">Aberto agora</button>
@@ -63,11 +63,11 @@
   <p id="msg-atualizacao" class="nota-atualizacao" role="status">Atualiza com a última lista publicada. Novos restaurantes do Instagram entram na checagem semanal.</p>
 
   <div class="chips" role="group" aria-label="Categorias em destaque">
-    <button type="button" class="chip" data-tipo="" aria-pressed="true">Todos <span class="chip-contagem" data-contagem="todos">299</span></button>
-    <button type="button" class="chip" data-tipo="Churrascaria" aria-pressed="false">Churrascaria <span class="chip-contagem" data-contagem="Churrascaria">34</span></button>
-    <button type="button" class="chip" data-tipo="Japonês" aria-pressed="false">Japonês <span class="chip-contagem" data-contagem="Japonês">37</span></button>
-    <button type="button" class="chip" data-tipo="Pizzaria" aria-pressed="false">Pizzaria <span class="chip-contagem" data-contagem="Pizzaria">46</span></button>
-    <button type="button" class="chip" data-tipo="Hamburgueria" aria-pressed="false">Hamburgueria <span class="chip-contagem" data-contagem="Hamburgueria">33</span></button>
+    <button type="button" class="chip" data-tipo="" aria-pressed="true">Todos <span class="chip-contagem" data-contagem="todos"></span></button>
+    <button type="button" class="chip" data-tipo="Churrascaria" aria-pressed="false">Churrascaria <span class="chip-contagem" data-contagem="Churrascaria"></span></button>
+    <button type="button" class="chip" data-tipo="Japonês" aria-pressed="false">Japonês <span class="chip-contagem" data-contagem="Japonês"></span></button>
+    <button type="button" class="chip" data-tipo="Pizzaria" aria-pressed="false">Pizzaria <span class="chip-contagem" data-contagem="Pizzaria"></span></button>
+    <button type="button" class="chip" data-tipo="Hamburgueria" aria-pressed="false">Hamburgueria <span class="chip-contagem" data-contagem="Hamburgueria"></span></button>
   </div>
 
   <div class="ordenar-linha">
@@ -203,9 +203,43 @@
 
 <script src="app.js"></script>
 <script>
+  /* Atualização automática do app: quando um service worker novo
+     assume o controle (push de código novo), a página recarrega UMA
+     vez para rodar o código novo — sem o usuário precisar fechar o
+     app. Na primeira instalação não recarrega. Os filtros persistem
+     no localStorage, então nada se perde no reload. */
   if ('serviceWorker' in navigator) {
+    var tinhaController = !!navigator.serviceWorker.controller;
+    var recarregandoPorAtualizacao = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!tinhaController) { tinhaController = true; return; } // 1ª instalação
+      if (recarregandoPorAtualizacao) return;
+      try {
+        var ultimo = Number(sessionStorage.getItem('rodizio-sw-recarregou-em') || 0);
+        if (ultimo && Date.now() - ultimo < 60000) return; // trava anti-loop
+        sessionStorage.setItem('rodizio-sw-recarregou-em', String(Date.now()));
+      } catch (e) { /* sem sessionStorage, vale a trava em memória */ }
+      recarregandoPorAtualizacao = true;
+      if (typeof salvarFiltros === 'function') { try { salvarFiltros(); } catch (e) {} }
+      window.location.reload();
+    });
+    var registroSW = null;
+    window.__rodizioVerificarAtualizacaoApp = function () {
+      if (!registroSW) return Promise.resolve(false);
+      return registroSW.update().then(function () { return true; })
+        .catch(function () { return false; });
+    };
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () { /* silencioso */ });
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        registroSW = reg;
+        return reg.update(); // não espera o ciclo de 24h do navegador
+      }).catch(function () { /* silencioso */ });
+    });
+    // App voltando do segundo plano: procura versão nova do código.
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') {
+        window.__rodizioVerificarAtualizacaoApp();
+      }
     });
   }
 </script>

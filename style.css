@@ -94,7 +94,7 @@ body {
    agrupados logo abaixo (2 linhas no celular, sem esconder nada). */
 .resumo { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 2px 0 4px; }
 .resumo-acoes { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-#contagem { margin: 0; font-weight: 600; font-size: 0.95rem; }
+#contagem { margin: 0; font-weight: 600; font-size: 0.95rem; min-height: 1.25em; line-height: 1.25; }
 .btn-atualizar, .btn-aberto-agora, .btn-rodizio-confirmado, .btn-perto, .btn-mapa, .btn-filtros {
   min-height: 38px; padding: 7px 11px; font: inherit; font-size: 0.9rem; font-weight: 600;
   border-radius: 999px; border: 1px solid var(--borda); background: var(--cartao); color: var(--verde);
@@ -104,11 +104,11 @@ body {
 .btn-aberto-agora[aria-pressed="true"], .btn-rodizio-confirmado[aria-pressed="true"], .btn-perto[aria-pressed="true"], .btn-mapa[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
 .btn-perto:disabled, .btn-mapa:disabled { opacity: 0.6; cursor: wait; }
 .nota-atualizacao { margin: 0 0 8px; font-size: 0.8rem; color: var(--muted); }
-.btn-filtros { border-color: var(--verde); background: var(--verde); color: var(--botao-texto); }
+.btn-filtros { border-color: var(--verde); background: var(--verde); color: var(--botao-texto); gap: 8px; }
 .badge {
   background: var(--ambar); color: var(--texto); border-radius: 999px;
   min-width: 20px; height: 20px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center;
-  font-size: 0.78rem; font-weight: 700;
+  font-size: 0.78rem; font-weight: 700; margin-left: 2px; flex: 0 0 auto;
 }
 .badge[hidden] { display: none; }
 
