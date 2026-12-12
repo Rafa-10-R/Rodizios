@@ -1025,13 +1025,15 @@ function textoBusca(r) {
   return normalizar(base);
 }
 
-function filtrar() {
-  var f = lerFiltros();
-  var lista = restaurantes.filter(function (r) {
+/* Um restaurante passa nos filtros ativos? Com ignorarTipo, o filtro
+   de tipo fica fora da conta — é assim que as contagens dos chips são
+   facetadas: cada chip mostra quantos daquele tipo passariam nos
+   OUTROS filtros, e "Todos" mostra esse total. */
+function passaFiltros(r, f, ignorarTipo) {
     if (f.busca) {
       if (textoBusca(r).indexOf(f.busca) === -1) return false;
     }
-    if (f.tipos.length && f.tipos.indexOf(r.tipo) === -1) return false;
+    if (!ignorarTipo && f.tipos.length && f.tipos.indexOf(r.tipo) === -1) return false;
     if (f.zonas.length) {
       var zona = r.zona || 'Não informado';
       if (f.zonas.indexOf(zona) === -1) return false;
@@ -1061,7 +1063,11 @@ function filtrar() {
       if (faixaAv !== f.avaliacao) return false;
     }
     return true;
-  });
+}
+
+function filtrar() {
+  var f = lerFiltros();
+  var lista = restaurantes.filter(function (r) { return passaFiltros(r, f, false); });
 
   if (f.ordenacao === 'nome') {
     lista.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
@@ -1132,10 +1138,27 @@ function atualizarBadge() {
 
 function atualizarChips() {
   var f = lerFiltros();
+  // Contagens facetadas: os números dos chips conversam com os filtros
+  // ativos (busca, Rodízio confirmado, Aberto agora, dias, Zona, preço,
+  // avaliação, bairro/estado). Só o próprio tipo fica fora da conta,
+  // para dar para ver o que se ganha ao trocar de chip. "Todos" é o
+  // total com os outros filtros aplicados. Chip com 0 continua
+  // visível, só esmaecido.
+  var contTipo = {};
+  var total = 0;
+  restaurantes.forEach(function (r) {
+    if (!passaFiltros(r, f, true)) return;
+    total++;
+    contTipo[r.tipo] = (contTipo[r.tipo] || 0) + 1;
+  });
   document.querySelectorAll('.chip').forEach(function (chip) {
     var tipo = chip.getAttribute('data-tipo');
     var ativo = tipo === '' ? f.tipos.length === 0 : (f.tipos.length === 1 && f.tipos[0] === tipo);
     chip.setAttribute('aria-pressed', String(ativo));
+    var n = tipo === '' ? total : (contTipo[tipo] || 0);
+    var span = chip.querySelector('.chip-contagem');
+    if (span) span.textContent = String(n);
+    chip.classList.toggle('chip-zero', n === 0 && !ativo);
   });
 }
 

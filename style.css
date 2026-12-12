@@ -124,6 +124,7 @@ body {
 }
 .chip[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 600; }
 .chip-contagem { opacity: 0.75; font-size: 0.85rem; margin-left: 2px; }
+.chip-zero { opacity: 0.45; }
 
 /* Ordenação discreta */
 .ordenar-linha { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
