@@ -33,7 +33,6 @@ var TIPOS = ['Pizzaria', 'Japonês', 'Churrascaria', 'Hamburgueria', 'Bar e bote
    Outra UF para os demais estados. "Não informado" quando não há
    bairro/cidade para classificar (redes sem unidade definida, delivery). */
 var ZONAS = ['Centro', 'Norte', 'Sul', 'Leste', 'Oeste', 'ABC', 'Grande SP', 'Interior', 'Outra UF'];
-var DIAS_SEMANA_CURTO = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 var FAIXAS = [
   { valor: '$', rotulo: '$ — até R$ 49,99' },
   { valor: '$$', rotulo: '$$ — R$ 50,00 a R$ 79,99' },
@@ -44,7 +43,7 @@ var FAIXAS = [
 ];
 
 var restaurantes = [];
-var abertoHoje = false; // filtro rápido: só restaurantes confirmados abertos hoje
+var rodizioConfirmado = false; // filtro rápido: só tem_rodizio = "Sim"
 var abertoAgora = false; // filtro rápido: só restaurantes confirmados abertos neste instante
 var pertoDeMim = false; // "Perto de mim": ordena por distância da posição do usuário
 var posicaoUsuario = null; // {latitude, longitude} — só na memória, nunca salvo nem enviado
@@ -410,24 +409,28 @@ function lerFiltros() {
   var tipos = Array.prototype.slice.call(document.querySelectorAll('#filtro-tipo input:checked')).map(function (el) { return el.value; });
   var zonas = Array.prototype.slice.call(document.querySelectorAll('#filtro-zona input:checked')).map(function (el) { return el.value; });
   var precos = Array.prototype.slice.call(document.querySelectorAll('#filtro-preco input:checked')).map(function (el) { return el.value; });
+  // "Aberto em:" — dias marcados no painel (0=dom … 6=sáb).
+  var dias = Array.prototype.slice.call(document.querySelectorAll('#filtro-dias input:checked')).map(function (el) { return Number(el.value); });
   var av = document.querySelector('#filtro-avaliacao input:checked');
   return {
     busca: normalizar($('busca').value.trim()),
     tipos: tipos,
     zonas: zonas,
     precos: precos,
+    dias: dias,
     bairro: $('filtro-bairro').value,
     estado: $('filtro-estado').value,
     avaliacao: av ? av.value : '',
-    abertoHoje: abertoHoje,
+    rodizioConfirmado: rodizioConfirmado,
     abertoAgora: abertoAgora,
     ordenacao: $('ordenacao').value
   };
 }
 
 /* ---------- Filtros persistentes (localStorage) ---------- */
-/* Salva busca, chips, filtros do painel, ordenação e os botões
-   "Aberto hoje" / "Aberto agora" / "Perto de mim" a cada mudança
+/* Salva busca, chips, filtros do painel (incl. dias de "Aberto em:"),
+   ordenação e os botões "Rodízio confirmado" / "Aberto agora" /
+   "Perto de mim" a cada mudança
    (com debounce, para não gravar a cada tecla). A posição em si
    nunca é salva: só o estado do botão, e a localização é pedida
    de novo ao voltar (ver tentarRestaurarPertoDeMim). */
@@ -440,11 +443,12 @@ function salvarFiltros() {
       tipos: f.tipos,
       zonas: f.zonas,
       precos: f.precos,
+      dias: f.dias,
       bairro: f.bairro,
       estado: f.estado,
       avaliacao: f.avaliacao,
       ordenacao: f.ordenacao,
-      abertoHoje: abertoHoje,
+      rodizioConfirmado: rodizioConfirmado,
       abertoAgora: abertoAgora,
       pertoDeMim: pertoDeMim,
       painelFiltrosAberto: !$('painel-filtros').hidden
@@ -471,6 +475,12 @@ function restaurarFiltros() {
   marcar('#filtro-tipo', salvo.tipos, TIPOS);
   marcar('#filtro-zona', salvo.zonas, ZONAS.concat(['Não informado']));
   marcar('#filtro-preco', salvo.precos, FAIXAS.map(function (x) { return x.valor; }));
+  // Dias de "Aberto em:". Migração do estado antigo: quem tinha o
+  // botão "Aberto hoje" ligado volta com o dia de hoje marcado.
+  var diasSalvos = Array.isArray(salvo.dias)
+    ? salvo.dias.filter(function (d) { return [0, 1, 2, 3, 4, 5, 6].indexOf(d) !== -1; }).map(String)
+    : (salvo.abertoHoje ? [String(new Date().getDay())] : []);
+  marcar('#filtro-dias', diasSalvos, ['0', '1', '2', '3', '4', '5', '6']);
   function selecionar(select, valor) {
     if (typeof valor !== 'string' || !select) return;
     for (var i = 0; i < select.options.length; i++) {
@@ -487,7 +497,7 @@ function restaurarFiltros() {
   if (['nome', 'preco', 'avaliacao', 'distancia'].indexOf(salvo.ordenacao) !== -1) {
     $('ordenacao').value = salvo.ordenacao;
   }
-  definirAbertoHoje(!!salvo.abertoHoje);
+  definirRodizioConfirmado(!!salvo.rodizioConfirmado);
   definirAbertoAgora(!!salvo.abertoAgora);
   // "Perto de mim": o botão volta ligado; a posição é pedida de novo
   // em tentarRestaurarPertoDeMim (sem posição salva, nunca inventada).
@@ -516,10 +526,11 @@ function tentarRestaurarPertoDeMim() {
   }, { timeout: 10000 });
 }
 
-/* "Aberto hoje": só entra quem tem o dia de hoje confirmado no campo
-   `dias` (0=dom … 6=sáb). Restaurante sem dias informados NÃO aparece
-   como aberto — dia desconhecido não é dia aberto. Restaurante com
-   várias unidades entra se QUALQUER unidade abrir hoje. */
+/* "Aberto em:" (painel +Filtros): só entra quem tem o dia confirmado
+   no campo `dias` (0=dom … 6=sáb) em QUALQUER um dos dias marcados.
+   Restaurante sem dias informados NÃO aparece como aberto — dia
+   desconhecido não é dia aberto. Restaurante com várias unidades
+   entra se QUALQUER unidade abrir no dia. */
 function abertoNoDia(r, diaSemana) {
   if (Array.isArray(r.dias) && r.dias.indexOf(diaSemana) !== -1) return true;
   if (Array.isArray(r.unidades)) {
@@ -540,7 +551,7 @@ function abertoNoDia(r, diaSemana) {
    intervalos por dia da semana, sem inventar nada: sem horário ou
    com texto que não dá para transformar em ao menos um intervalo, o
    restaurante NÃO aparece como aberto agora — continua na lista
-   normal e em "Aberto hoje", só não entra em "Aberto agora".
+   normal e em "Aberto em:", só não entra em "Aberto agora".
    Rótulo do botão é estático ("Aberto agora", sem a hora): a hora
    viva no rótulo exigiria um relógio e complicaria os testes. */
 
@@ -1025,7 +1036,9 @@ function filtrar() {
       var zona = r.zona || 'Não informado';
       if (f.zonas.indexOf(zona) === -1) return false;
     }
-    if (f.abertoHoje && !abertoNoDia(r, new Date().getDay())) return false;
+    // "Aberto em:": aberto em qualquer um dos dias marcados.
+    if (f.dias.length && !f.dias.some(function (d) { return abertoNoDia(r, d); })) return false;
+    if (f.rodizioConfirmado && r.tem_rodizio !== 'Sim') return false;
     // "Aberto agora": só quem tem abertura confirmada neste instante
     // (dias + horário parseado). Sem horário, não entra — nunca é
     // adivinhado que está aberto.
@@ -1080,16 +1093,26 @@ function filtrar() {
   return lista;
 }
 
-function filtrosAtivosCount() {
+/* Filtros do painel +Filtros (é o que o badge conta; os dias de
+   "Aberto em:" contam como um filtro só). */
+function filtrosPainelCount() {
   var f = lerFiltros();
   var n = 0;
   n += f.tipos.length;
   n += f.zonas.length;
   n += f.precos.length;
+  if (f.dias.length) n++;
   if (f.bairro) n++;
   if (f.estado) n++;
   if (f.avaliacao) n++;
-  if (f.abertoHoje) n++;
+  return n;
+}
+
+/* Todos os filtros ativos, incluindo os botões da tela inicial. */
+function filtrosAtivosCount() {
+  var f = lerFiltros();
+  var n = filtrosPainelCount();
+  if (f.rodizioConfirmado) n++;
   if (f.abertoAgora) n++;
   if (pertoDeMim) n++;
   return n;
@@ -1102,7 +1125,7 @@ function formatarPreco(valor) {
 function atualizarBadge() {
   var badge = $('badge-filtros');
   if (!badge) return;
-  var n = filtrosAtivosCount();
+  var n = filtrosPainelCount();
   badge.hidden = n === 0;
   badge.textContent = String(n);
 }
@@ -1283,27 +1306,36 @@ function montarFiltros() {
 
 function limparFiltros() {
   $('busca').value = '';
-  document.querySelectorAll('#filtro-tipo input:checked, #filtro-zona input:checked, #filtro-preco input:checked').forEach(function (el) { el.checked = false; });
+  document.querySelectorAll('#filtro-tipo input:checked, #filtro-zona input:checked, #filtro-preco input:checked, #filtro-dias input:checked').forEach(function (el) { el.checked = false; });
   $('filtro-bairro').value = '';
   $('filtro-estado').value = '';
   var todas = document.querySelector('#filtro-avaliacao input[value=""]');
   if (todas) todas.checked = true;
   $('ordenacao').value = 'nome';
-  definirAbertoHoje(false);
+  definirRodizioConfirmado(false);
   definirAbertoAgora(false);
   definirPertoDeMim(false);
   renderizar();
 }
 
-/* Liga/desliga o filtro "Aberto hoje" e atualiza o botão. */
-function definirAbertoHoje(valor) {
-  abertoHoje = !!valor;
-  var btn = $('btn-aberto-hoje');
-  if (btn) btn.setAttribute('aria-pressed', String(abertoHoje));
+/* Liga/desliga o filtro "Rodízio confirmado" e atualiza o botão. */
+function definirRodizioConfirmado(valor) {
+  rodizioConfirmado = !!valor;
+  var btn = $('btn-rodizio-confirmado');
+  if (btn) btn.setAttribute('aria-pressed', String(rodizioConfirmado));
 }
 
-function alternarAbertoHoje() {
-  definirAbertoHoje(!abertoHoje);
+function alternarRodizioConfirmado() {
+  definirRodizioConfirmado(!rodizioConfirmado);
+  renderizar();
+}
+
+/* Atalho "Hoje" do painel: marca só o dia atual em "Aberto em:". */
+function marcarDiaHoje() {
+  var hoje = String(new Date().getDay());
+  document.querySelectorAll('#filtro-dias input').forEach(function (el) {
+    el.checked = el.value === hoje;
+  });
   renderizar();
 }
 
@@ -1317,13 +1349,6 @@ function definirAbertoAgora(valor) {
 function alternarAbertoAgora() {
   definirAbertoAgora(!abertoAgora);
   renderizar();
-}
-
-function rotuloAbertoHoje() {
-  var btn = $('btn-aberto-hoje');
-  if (!btn) return;
-  var hoje = DIAS_SEMANA_CURTO[new Date().getDay()];
-  btn.textContent = 'Aberto hoje · ' + hoje;
 }
 
 /* ---------- "Perto de mim" (geolocalização) ---------- */
@@ -2442,9 +2467,14 @@ function iniciar() {
   $('btn-limpar').addEventListener('click', limparFiltros);
   $('btn-limpar-2').addEventListener('click', limparFiltros);
 
-  // Filtro rápido "Aberto hoje" (só dias confirmados; sem dia, não entra).
-  rotuloAbertoHoje();
-  $('btn-aberto-hoje').addEventListener('click', alternarAbertoHoje);
+  // Filtro rápido "Rodízio confirmado" (só tem_rodizio = "Sim").
+  $('btn-rodizio-confirmado').addEventListener('click', alternarRodizioConfirmado);
+
+  // "Aberto em:" no painel +Filtros (dias marcados + atalho "Hoje").
+  document.querySelectorAll('#filtro-dias input').forEach(function (el) {
+    el.addEventListener('change', renderizar);
+  });
+  $('btn-dia-hoje').addEventListener('click', marcarDiaHoje);
 
   // Filtro rápido "Aberto agora" (dias + horário parseado; sem horário, não entra).
   $('btn-aberto-agora').addEventListener('click', alternarAbertoAgora);

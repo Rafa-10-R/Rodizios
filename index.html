@@ -53,11 +53,11 @@
     <p id="contagem" role="status" aria-live="polite">359 restaurantes</p>
     <div class="resumo-acoes">
       <button id="btn-atualizar" type="button" class="btn-atualizar" aria-label="Atualizar lista com a última versão publicada">↻ Atualizar lista</button>
-      <button id="btn-aberto-hoje" type="button" class="btn-aberto-hoje" aria-pressed="false">Aberto hoje</button>
       <button id="btn-aberto-agora" type="button" class="btn-aberto-agora" aria-pressed="false">Aberto agora</button>
+      <button id="btn-rodizio-confirmado" type="button" class="btn-rodizio-confirmado" aria-pressed="false">Rodízio confirmado</button>
       <button id="btn-perto" type="button" class="btn-perto" aria-pressed="false">Perto de mim</button>
       <button id="btn-mapa" type="button" class="btn-mapa" aria-pressed="false">Mapa</button>
-      <button id="btn-filtros" type="button" class="btn-filtros" aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-filtros">Filtros <span id="badge-filtros" class="badge" hidden>0</span></button>
+      <button id="btn-filtros" type="button" class="btn-filtros" aria-haspopup="dialog" aria-expanded="false" aria-controls="painel-filtros">+Filtros <span id="badge-filtros" class="badge" hidden>0</span></button>
     </div>
   </div>
   <p id="msg-atualizacao" class="nota-atualizacao" role="status">Atualiza com a última lista publicada. Novos restaurantes do Instagram entram na checagem semanal.</p>
@@ -103,10 +103,24 @@
 <div id="overlay-filtros" class="overlay" hidden></div>
 <section id="painel-filtros" class="painel-filtros" role="dialog" aria-modal="true" aria-labelledby="titulo-filtros" hidden>
   <div class="painel-cabecalho">
-    <h2 id="titulo-filtros">Filtros</h2>
+    <h2 id="titulo-filtros">+Filtros</h2>
     <button id="btn-fechar-filtros" type="button" class="btn-fechar" aria-label="Fechar filtros">×</button>
   </div>
   <div class="filtros-grid">
+    <fieldset>
+      <legend>Aberto em:</legend>
+      <div id="filtro-dias" class="dias-semana">
+        <label><input type="checkbox" value="0"> Dom</label>
+        <label><input type="checkbox" value="1"> Seg</label>
+        <label><input type="checkbox" value="2"> Ter</label>
+        <label><input type="checkbox" value="3"> Qua</label>
+        <label><input type="checkbox" value="4"> Qui</label>
+        <label><input type="checkbox" value="5"> Sex</label>
+        <label><input type="checkbox" value="6"> Sáb</label>
+        <button id="btn-dia-hoje" type="button" class="btn-dia-hoje">Hoje</button>
+      </div>
+      <p class="legenda">Mostra quem abre em qualquer um dos dias marcados. Dia não informado não conta como aberto.</p>
+    </fieldset>
     <fieldset>
       <legend>Tipo de comida</legend>
       <div id="filtro-tipo" class="checkbox-list"></div>
