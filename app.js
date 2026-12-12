@@ -45,7 +45,8 @@ var FAIXAS = [
 var restaurantes = [];
 var rodizioConfirmado = false; // filtro rápido: só tem_rodizio = "Sim"
 var abertoAgora = false; // filtro rápido: só restaurantes confirmados abertos neste instante
-var pertoDeMim = false; // "Perto de mim": ordena por distância da posição do usuário
+var pertoDeMim = false; // "Perto de mim": só restaurantes a até RAIO_PERTO_KM da posição, ordenados por distância
+var RAIO_PERTO_KM = 5; // raio do filtro "Perto de mim" (km, linha reta)
 var posicaoUsuario = null; // {latitude, longitude} — só na memória, nunca salvo nem enviado
 var mapa = null; // instância Leaflet (só existe com internet, carregada sob demanda)
 var camadaMarcadores = null;
@@ -1041,6 +1042,15 @@ function passaFiltros(r, f, ignorarTipo) {
     // "Aberto em:": aberto em qualquer um dos dias marcados.
     if (f.dias.length && !f.dias.some(function (d) { return abertoNoDia(r, d); })) return false;
     if (f.rodizioConfirmado && r.tem_rodizio !== 'Sim') return false;
+    // "Perto de mim": só quem tem unidade a até RAIO_PERTO_KM da
+    // posição atual. Sem coordenadas, a distância não dá para
+    // confirmar e o restaurante fica fora enquanto o filtro estiver
+    // ligado. Sem posição ainda (restaurando), não filtra — a lista
+    // não some enquanto a localização não chega.
+    if (pertoDeMim && posicaoUsuario) {
+      var distPerto = distanciaDe(r);
+      if (distPerto == null || distPerto > RAIO_PERTO_KM) return false;
+    }
     // "Aberto agora": só quem tem abertura confirmada neste instante
     // (dias + horário parseado). Sem horário, não entra — nunca é
     // adivinhado que está aberto.
@@ -1382,7 +1392,11 @@ function alternarAbertoAgora() {
 function definirPertoDeMim(valor) {
   pertoDeMim = !!valor;
   var btn = $('btn-perto');
-  if (btn) btn.setAttribute('aria-pressed', String(pertoDeMim));
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(pertoDeMim));
+    // Ligado, o próprio botão diz o raio do filtro.
+    btn.textContent = pertoDeMim ? 'Perto de mim · até 5 km' : 'Perto de mim';
+  }
 }
 
 function mostrarErroLocalizacao(msg) {
@@ -1456,7 +1470,9 @@ function centralizarMinhaPosicao() {
     navigator.geolocation.getCurrentPosition(function (pos) {
       posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
       esconderErroLocalizacao();
-      atualizarMapa(false); // reordena os marcadores por distância
+      // Re-renderiza: com "Perto de mim" ligado, o raio de 5 km passa
+      // a valer ao redor da nova posição (lista e marcadores juntos).
+      renderizar();
       mapa.setView([posicaoUsuario.latitude, posicaoUsuario.longitude], 15);
       marcarBotaoPosicao();
       if (btn) btn.disabled = false;
