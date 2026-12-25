@@ -209,7 +209,35 @@ legend { font-weight: 700; padding: 0 4px; }
   padding: 16px; cursor: pointer;
 }
 .card:hover, .card:focus-visible { border-color: var(--verde); box-shadow: 0 2px 12px rgba(23, 61, 50, 0.1); }
+.card-cabecalho { display: flex; gap: 12px; align-items: flex-start; }
+.card-titulo { flex: 1 1 auto; min-width: 0; }
+.card-foto {
+  position: relative; flex: 0 0 auto; width: 60px; height: 60px;
+  border-radius: 50%; overflow: hidden; background: var(--verde);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.card-foto img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.card-iniciais { color: var(--ambar); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.02em; }
 .card-topo { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+.card-destaque {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+  margin: 10px 0 2px; font-size: 1.12rem; font-weight: 700; color: var(--verde);
+}
+.card-destaque .por-pessoa { color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+.destaque-preco.sem { color: var(--muted); font-size: 1rem; }
+.destaque-nota { color: #B97A1E; font-size: 1.02rem; }
+.destaque-distancia { color: var(--verde); font-size: 1.02rem; }
+.destaque-sep { color: var(--borda); font-weight: 400; }
+.card-preco-detalhe { margin: 2px 0; color: var(--muted); font-size: 0.9rem; }
+.card-preco-detalhe .faixa { margin-left: 6px; }
+.selo-confirmado {
+  background: #fdf3e0; color: #8a5a12; border-radius: 999px;
+  padding: 3px 10px; font-weight: 600; font-size: 0.85rem;
+}
+.dica-gps { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); }
+.dica-gps[hidden] { display: none; }
 .card h2 { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
 .tag {
   flex: 0 0 auto; background: var(--fundo); border: 1px solid var(--borda);

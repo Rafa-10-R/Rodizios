@@ -48,6 +48,8 @@ var abertoAgora = false; // filtro rápido: só restaurantes confirmados abertos
 var pertoDeMim = false; // "Perto de mim": só restaurantes a até RAIO_PERTO_KM da posição, ordenados por distância
 var RAIO_PERTO_KM = 5; // raio do filtro "Perto de mim" (km, linha reta)
 var posicaoUsuario = null; // {latitude, longitude} — só na memória, nunca salvo nem enviado
+var gpsWatchId = null; // watchPosition ativo (pausado com o app em segundo plano)
+var gpsUltimoRender = 0; // última atualização da lista por movimento do GPS
 var mapa = null; // instância Leaflet (só existe com internet, carregada sob demanda)
 var camadaMarcadores = null;
 var camadaUsuario = null; // posição do usuário, fora do agrupamento
@@ -394,6 +396,17 @@ function escapar(texto) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+/* Iniciais para o avatar de fallback quando não há foto (ou a foto
+   do Instagram expirou): primeira letra das duas primeiras palavras. */
+function iniciaisDe(nome) {
+  var palavras = String(nome || '').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/)
+    .filter(function (p) { return p; });
+  if (!palavras.length) return '?';
+  var ini = palavras[0].charAt(0);
+  if (palavras.length > 1) ini += palavras[1].charAt(0);
+  return ini.toUpperCase();
+}
+
 function localidade(r) {
   var partes = [r.bairro, r.cidade, r.estado].filter(function (x) { return x; });
   return partes.length ? partes.join(' · ') : 'Local não informado';
@@ -514,17 +527,75 @@ function tentarRestaurarPertoDeMim() {
   if (restauracaoPertoFeita) return;
   restauracaoPertoFeita = true;
   if (!pertoDeMim) return;
+  if (posicaoUsuario) { renderizar(); return; }
   if (!navigator.geolocation) { definirPertoDeMim(false); renderizar(); return; }
   navigator.geolocation.getCurrentPosition(function (pos) {
-    posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+    registrarPosicao(pos);
     esconderErroLocalizacao();
-    marcarBotaoPosicao();
     renderizar();
   }, function () {
     definirPertoDeMim(false);
     mostrarErroLocalizacao('Não consegui sua localização — verifique a permissão do navegador.');
     renderizar();
-  }, { timeout: 10000 });
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+}
+
+/* GPS automático (pedido do Rafa, 24/12/2026): ao abrir o app, pede
+   a localização para a distância aparecer em cada card e o mapa já
+   abrir na posição dele — sem precisar tocar em "Perto de mim", que
+   continua sendo só o filtro de 5 km. A posição fica só na memória,
+   nunca é salva nem enviada. Sem permissão, nada trava: os cards
+   ficam sem distância e aparece uma dica discreta de como ativar. */
+function registrarPosicao(pos) {
+  posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+  var dica = $('dica-gps');
+  if (dica) dica.hidden = true;
+  marcarBotaoPosicao();
+}
+
+function mostrarDicaGps() {
+  var dica = $('dica-gps');
+  if (dica && !posicaoUsuario) dica.hidden = false;
+}
+
+function iniciarGpsAutomatico() {
+  if (!navigator.geolocation) { mostrarDicaGps(); return; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    registrarPosicao(pos);
+    if (restaurantes.length) renderizar();
+    acompanharPosicao();
+  }, function (err) {
+    // Negado/indisponível: sem erro na tela, só a dica discreta.
+    if (err && err.code === 1) mostrarDicaGps();
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+}
+
+/* Acompanha o deslocamento com parcimônia: só re-renderiza se a
+   posição mudou mais de ~100 m e pelo menos 30 s desde a última vez.
+   Pausa com o app em segundo plano para não gastar bateria. */
+function acompanharPosicao() {
+  if (!navigator.geolocation || gpsWatchId != null) return;
+  if (document.visibilityState && document.visibilityState !== 'visible') return;
+  gpsWatchId = navigator.geolocation.watchPosition(function (pos) {
+    var anterior = posicaoUsuario;
+    registrarPosicao(pos);
+    if (!restaurantes.length) return;
+    var agora = Date.now();
+    var moveu = !anterior || haversineKm(anterior.latitude, anterior.longitude,
+      posicaoUsuario.latitude, posicaoUsuario.longitude) > 0.1;
+    if (moveu && agora - gpsUltimoRender > 30000) {
+      gpsUltimoRender = agora;
+      renderizar();
+    }
+  }, function () { /* silencioso: mantém a última posição conhecida */ },
+  { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 });
+}
+
+function pausarGps() {
+  if (gpsWatchId != null && navigator.geolocation) {
+    navigator.geolocation.clearWatch(gpsWatchId);
+    gpsWatchId = null;
+  }
 }
 
 /* "Aberto em:" (painel +Filtros): só entra quem tem o dia confirmado
@@ -1188,21 +1259,50 @@ function renderizar() {
   el.innerHTML = '';
   lista.forEach(function (r) {
     var av = avaliacaoDe(r);
-    var precoHtml;
+    // Foto de perfil do Instagram com fallback de iniciais: as
+    // iniciais ficam atrás da imagem; se a URL expirar/falhar, a
+    // imagem sai e as iniciais aparecem (cores do app).
+    var fotoHtml = '<span class="card-foto" aria-hidden="true"><span class="card-iniciais">' +
+      escapar(iniciaisDe(r.nome)) + '</span>' +
+      (r.foto_url
+        ? '<img src="' + escapar(r.foto_url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+        : '') +
+      '</span>';
+    // Linha de destaque: preço, nota e distância grandes e legíveis.
+    var destaquePartes = [];
     if (r.preco_min_por_pessoa != null) {
-      var precoTexto = r.rodizio_preco_texto ? escapar(r.rodizio_preco_texto) : formatarPreco(r.preco_min_por_pessoa);
-      precoHtml = '<p class="card-preco"><strong>' + precoTexto + '</strong>' +
-        (r.rodizio_preco_texto ? '' : ' <span class="por-pessoa">/ pessoa</span>') +
-        (r.faixa_preco ? ' <span class="faixa" title="Faixa de preço">' + escapar(r.faixa_preco) + '</span>' : '') + '</p>';
+      var precoCurto = formatarPreco(r.preco_min_por_pessoa);
+      if (r.preco_max_por_pessoa != null && r.preco_max_por_pessoa > r.preco_min_por_pessoa) {
+        precoCurto += '–' + formatarPreco(r.preco_max_por_pessoa);
+      }
+      destaquePartes.push('<span class="destaque-preco">' + escapar(precoCurto) +
+        '<span class="por-pessoa"> /pessoa</span></span>');
     } else {
-      precoHtml = '<p class="card-preco sem">Preço não informado</p>';
+      destaquePartes.push('<span class="destaque-preco sem">Sem preço</span>');
     }
+    if (av.media != null) {
+      destaquePartes.push('<span class="destaque-nota">' +
+        escapar(estrelasTexto(av.media) + ' (' + av.total + ')') + '</span>');
+    }
+    var dist = distanciaDe(r);
+    if (dist != null) {
+      destaquePartes.push('<span class="destaque-distancia">' +
+        escapar(formatarDistancia(dist)) + ' daqui</span>');
+    }
+    var destaqueHtml = '<p class="card-destaque">' + destaquePartes.join('<span class="destaque-sep">·</span>') + '</p>';
+    var precoDetalheHtml = r.rodizio_preco_texto
+      ? '<p class="card-preco-detalhe">' + escapar(r.rodizio_preco_texto) +
+        (r.faixa_preco ? ' <span class="faixa" title="Faixa de preço">' + escapar(r.faixa_preco) + '</span>' : '') + '</p>'
+      : '';
     var rodizioHtml = r.tem_rodizio === 'Sim'
       ? '<span class="selo-rodizio">Rodízio confirmado</span>'
       : '<span class="rodizio-neutro">' + escapar(r.tem_rodizio === 'Não' ? 'Sem rodízio' : 'Rodízio não informado') + '</span>';
+    var confirmadoHtml = r.confirmado_dez_2026
+      ? '<span class="selo-confirmado">✓ Confirmado em dez/2026</span>'
+      : '';
     var avaliacaoHtml = av.media == null
       ? '<span class="card-avaliacao sem">Sem avaliação</span>'
-      : '<span class="card-avaliacao">' + escapar(estrelasTexto(av.media) + ' — ' + av.total + (av.total === 1 ? ' avaliação' : ' avaliações')) + '</span>';
+      : '';
     var horariosHtml = '';
     if (r.dias_texto || r.horarios_texto) {
       var horariosTexto = (r.dias_texto || '') + (r.horarios_texto ? ' · ' + r.horarios_texto : '');
@@ -1211,11 +1311,6 @@ function renderizar() {
     var unidadesHtml = '';
     if (Array.isArray(r.unidades) && r.unidades.length > 1) {
       unidadesHtml = '<p class="card-unidades">' + r.unidades.length + ' unidades</p>';
-    }
-    var distanciaHtml = '';
-    if (pertoDeMim) {
-      var dist = distanciaDe(r);
-      if (dist != null) distanciaHtml = '<p class="card-distancia">' + escapar(formatarDistancia(dist)) + ' daqui</p>';
     }
     // No modo "Aberto agora", o cartão mostra até quando está aberto.
     var fechaHtml = '';
@@ -1231,15 +1326,16 @@ function renderizar() {
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', r.nome + ', ' + r.tipo);
     card.innerHTML =
-      '<div class="card-topo"><h2>' + escapar(r.nome) + '</h2><span class="tag">' + escapar(r.tipo) + '</span></div>' +
-      '<p class="card-user">@' + escapar(r.username) + '</p>' +
-      precoHtml +
+      '<div class="card-cabecalho">' + fotoHtml +
+      '<div class="card-titulo"><div class="card-topo"><h2>' + escapar(r.nome) + '</h2><span class="tag">' + escapar(r.tipo) + '</span></div>' +
+      '<p class="card-user">@' + escapar(r.username) + '</p></div></div>' +
+      destaqueHtml +
+      precoDetalheHtml +
       '<p class="card-local">' + escapar(localidade(r)) + '</p>' +
       unidadesHtml +
-      distanciaHtml +
       horariosHtml +
       fechaHtml +
-      '<p class="card-linha">' + rodizioHtml + ' · ' + avaliacaoHtml + '</p>';
+      '<p class="card-linha">' + rodizioHtml + confirmadoHtml + avaliacaoHtml + '</p>';
     card.addEventListener('click', function () { abrirModal(r.id); });
     card.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirModal(r.id); } });
     el.appendChild(card);
@@ -1411,6 +1507,15 @@ function esconderErroLocalizacao() {
 
 function alternarPertoDeMim() {
   if (pertoDeMim) { definirPertoDeMim(false); renderizar(); return; }
+  // Com o GPS automático já tendo a posição, o filtro liga na hora.
+  if (posicaoUsuario) {
+    definirPertoDeMim(true);
+    $('ordenacao').value = 'distancia';
+    esconderErroLocalizacao();
+    renderizar();
+    iniciarGpsAutomatico(); // refresca a posição em segundo plano
+    return;
+  }
   if (!navigator.geolocation) {
     mostrarErroLocalizacao('Este navegador não suporta geolocalização.');
     return;
@@ -1418,17 +1523,18 @@ function alternarPertoDeMim() {
   var btn = $('btn-perto');
   if (btn) { btn.disabled = true; btn.textContent = 'Buscando localização…'; }
   navigator.geolocation.getCurrentPosition(function (pos) {
-    posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+    registrarPosicao(pos);
     if (btn) { btn.disabled = false; btn.textContent = 'Perto de mim'; }
     definirPertoDeMim(true);
     $('ordenacao').value = 'distancia';
     esconderErroLocalizacao();
-    marcarBotaoPosicao();
     renderizar();
+    acompanharPosicao();
   }, function () {
     if (btn) { btn.disabled = false; btn.textContent = 'Perto de mim'; }
     mostrarErroLocalizacao('Não consegui sua localização — verifique a permissão do navegador.');
-  }, { timeout: 10000 });
+    mostrarDicaGps();
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
 }
 
 /* ---------- "Minha posição" no mapa ---------- */
@@ -1468,7 +1574,7 @@ function centralizarMinhaPosicao() {
       return;
     }
     navigator.geolocation.getCurrentPosition(function (pos) {
-      posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+      registrarPosicao(pos);
       esconderErroLocalizacao();
       // Re-renderiza: com "Perto de mim" ligado, o raio de 5 km passa
       // a valer ao redor da nova posição (lista e marcadores juntos).
@@ -1578,7 +1684,16 @@ function abrirMapa() {
       ? [posicaoUsuario.latitude, posicaoUsuario.longitude]
       : [-23.5505, -46.6333]; // Sé, São Paulo
     criarMapaSeNecessario(centro, posicaoUsuario ? 13 : 11);
-    atualizarMapa(true);
+    if (posicaoUsuario) {
+      // Com GPS, o mapa abre centrado na posição do usuário (com o
+      // marcador "Você está aqui"), sem enquadrar a lista inteira.
+      atualizarMapa(false);
+      mapa.setView(centro, 13);
+      marcarBotaoPosicao();
+    } else {
+      atualizarMapa(true);
+      iniciarGpsAutomatico(); // tenta obter a posição para os cards/mapa
+    }
     setTimeout(function () { if (mapa) mapa.invalidateSize(); }, 100);
   });
 }
@@ -2577,6 +2692,16 @@ function iniciar() {
   $('btn-verificar-novos').addEventListener('click', abrirPainelNovos);
   $('btn-fechar-novos').addEventListener('click', fecharPainelNovos);
   $('overlay-novos').addEventListener('click', fecharPainelNovos);
+
+  // GPS automático: distância nos cards e mapa na posição do usuário.
+  iniciarGpsAutomatico();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      if (posicaoUsuario) acompanharPosicao();
+    } else {
+      pausarGps();
+    }
+  });
 
   carregarRestaurantes(false)
     .then(function () {
