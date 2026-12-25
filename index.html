@@ -29,12 +29,6 @@
       <button id="btn-menu" type="button" class="btn-menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-avaliacoes">⋮</button>
       <div id="menu-avaliacoes" class="menu" role="menu" aria-label="Opções" hidden>
         <button id="btn-exportar-excel" type="button" role="menuitem">Exportar para Excel</button>
-        <hr class="menu-divisor">
-        <button id="btn-sincronizar" type="button" role="menuitem">Sincronizar com GitHub</button>
-        <button id="btn-config-sync" type="button" role="menuitem">Configurar sincronização</button>
-        <hr class="menu-divisor">
-        <button id="btn-verificar-novos" type="button" role="menuitem">Verificar novos do Instagram</button>
-        <p id="status-sync" class="menu-status" role="status">Não sincronizado</p>
       </div>
     </div>
   </div>
@@ -74,10 +68,10 @@
   <div class="ordenar-linha">
     <label for="ordenacao">Ordenar por</label>
     <select id="ordenacao">
+      <option value="distancia" selected>Distância: mais perto primeiro</option>
       <option value="nome">Nome A–Z</option>
       <option value="preco">Preço: do mais barato ao mais caro</option>
       <option value="avaliacao">Avaliação: maior primeiro</option>
-      <option value="distancia">Distância: mais perto primeiro</option>
     </select>
   </div>
 
@@ -96,7 +90,14 @@
 
   <p id="erro" class="erro" hidden></p>
 
-  <section id="lista" class="lista" aria-live="polite"></section>
+  <section id="lista" class="lista" aria-live="polite">
+    <div class="localizando" role="status" aria-label="Localizando você">
+      <p class="localizando-texto">Localizando você…</p>
+      <div class="esqueleto" aria-hidden="true"></div>
+      <div class="esqueleto" aria-hidden="true"></div>
+      <div class="esqueleto" aria-hidden="true"></div>
+    </div>
+  </section>
 
   <p id="vazio" class="vazio" hidden>Nenhum restaurante encontrado com esses filtros. <button id="btn-limpar-2" type="button">Limpar filtros</button></p>
 </main>
@@ -163,36 +164,6 @@
     <p id="contagem-painel" role="status" aria-live="polite"></p>
     <button id="btn-aplicar" type="button" class="btn-primario">Aplicar</button>
   </div>
-</section>
-
-<div id="overlay-sync" class="overlay" hidden></div>
-<section id="painel-sync" class="painel-sync" role="dialog" aria-modal="true" aria-labelledby="titulo-sync" hidden>
-  <div class="painel-cabecalho">
-    <h2 id="titulo-sync">Sincronizar com o GitHub</h2>
-    <button id="btn-fechar-sync" type="button" class="btn-fechar" aria-label="Fechar sincronização">×</button>
-  </div>
-  <p>Suas avaliações ficam salvas no arquivo <code>avaliacoes.json</code> do repositório Rodizios. O arquivo é público, como o repositório. O token fica só neste aparelho.</p>
-  <label for="input-token">Token do GitHub</label>
-  <input id="input-token" type="password" autocomplete="off" placeholder="github_pat_..." inputmode="text">
-  <p class="legenda"><a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">Criar token no GitHub</a> — token fine-grained, só no repositório Rodizios, permissão Contents: leitura e escrita. Copie o token e cole aqui (ele só aparece uma vez no GitHub).</p>
-  <p id="token-salvo" class="token-salvo" hidden></p>
-  <p id="msg-sync" class="msg-sync" role="status"></p>
-  <div class="sync-acoes">
-    <button id="btn-salvar-token" type="button" class="btn-primario">Salvar token e sincronizar</button>
-    <button id="btn-remover-token" type="button" class="btn-secundario">Remover token</button>
-  </div>
-</section>
-
-<div id="overlay-novos" class="overlay" hidden></div>
-<section id="painel-novos" class="painel-sync" role="dialog" aria-modal="true" aria-labelledby="titulo-novos" hidden>
-  <div class="painel-cabecalho">
-    <h2 id="titulo-novos">Novos restaurantes do Instagram</h2>
-    <button id="btn-fechar-novos" type="button" class="btn-fechar" aria-label="Fechar">×</button>
-  </div>
-  <p>Este botão não busca o Instagram direto do celular: a conta é privada e o navegador não permite essa consulta.</p>
-  <p>A checagem é feita pela Muse <strong>uma vez por semana</strong>: ela compara quem você segue no Instagram com a lista do app e acrescenta os restaurantes novos, sem duplicar nenhum.</p>
-  <p>Para pedir uma checagem fora da agenda, fale com a Muse no chat: <strong>“Atualizar restaurantes do Instagram”</strong>.</p>
-  <p class="legenda">Atualiza com a última lista publicada. Novos restaurantes do Instagram entram na checagem semanal.</p>
 </section>
 
 <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-nome">

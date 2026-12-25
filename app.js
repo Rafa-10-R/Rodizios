@@ -1,17 +1,10 @@
 /* Rodízio — app estático, sem backend, sem login.
-   Dados: data/restaurantes.json (352 restaurantes).
-   Avaliações: localStorage, chave "avaliacoes-restaurantes-v1".
-   Sincronização (opcional): arquivo avaliacoes.json no repositório
-   Rafa-10-R/Rodizios, via GitHub Contents API. O token (fine-grained,
-   Contents: Read and write só no repositório Rodizios) fica SÓ no
-   navegador do usuário, na chave "rodizio-github-token" — nunca vai
-   para o código, para o repositório nem para os logs. */
+   Dados: data/restaurantes.json.
+   Avaliações: localStorage, chave "avaliacoes-restaurantes-v1",
+   salvas só neste aparelho. */
 'use strict';
 
 var STORAGE_KEY = 'avaliacoes-restaurantes-v1';
-var APAGADAS_KEY = 'rodizio-avaliacoes-apagadas-v1';
-var TOKEN_KEY = 'rodizio-github-token';
-var SYNC_KEY = 'rodizio-github-sync';
 /* Última vez que a lista de restaurantes foi carregada/atualizada.
    A data vem do cabeçalho Last-Modified do restaurantes.json quando
    o servidor envia; senão, é a hora em que o app verificou a lista.
@@ -23,10 +16,6 @@ var ULTIMA_ATUALIZACAO_KEY = 'rodizio-ultima-atualizacao-dados';
 var FILTROS_KEY = 'rodizio-filtros-v1';
 var filtrosTimer = null;
 var restauracaoPertoFeita = false; // "Perto de mim" só é pedido de novo 1x por visita
-var GITHUB_OWNER = 'Rafa-10-R';
-var GITHUB_REPO = 'Rodizios';
-var GITHUB_BRANCH = 'main';
-var GITHUB_ARQUIVO = 'avaliacoes.json';
 var TIPOS = ['Pizzaria', 'Japonês', 'Churrascaria', 'Hamburgueria', 'Bar e boteco', 'Internacional', 'Árabe', 'Mexicano', 'Italiano', 'Lanchonete', 'Brasileiro', 'Café e doceria', 'Asiático', 'Frutos do mar', 'Outro'];
 /* Zonas: Norte/Sul/Leste/Oeste/Centro só para a capital; ABC e Grande SP
    para a região metropolitana; Interior para as demais cidades de SP;
@@ -50,6 +39,16 @@ var RAIO_PERTO_KM = 5; // raio do filtro "Perto de mim" (km, linha reta)
 var posicaoUsuario = null; // {latitude, longitude} — só na memória, nunca salvo nem enviado
 var gpsWatchId = null; // watchPosition ativo (pausado com o app em segundo plano)
 var gpsUltimoRender = 0; // última atualização da lista por movimento do GPS
+/* Estado do pedido inicial de GPS: enquanto 'pendente' e a ordenação
+   é por distância, a lista mostra "Localizando você…" em vez de
+   renderizar em outra ordem e trocar o primeiro restaurante quando
+   a posição chega (flash visto no vídeo do Rafa, 24/12/2026). */
+var gpsEstado = 'pendente'; // pendente | ok | negado | indisponivel | timeout
+var gpsTimerEspera = null; // teto de espera da posição na abertura (8 s)
+var gpsPedidoFeito = false; // getCurrentPosition inicial já disparado
+var primeiraListaRenderizada = false; // lista real já foi para a tela
+var ultimaOrdemAssinatura = ''; // ids na ordem do último render
+var ultimaPosicaoRender = null; // posição usada no último render
 var mapa = null; // instância Leaflet (só existe com internet, carregada sob demanda)
 var camadaMarcadores = null;
 var camadaUsuario = null; // posição do usuário, fora do agrupamento
@@ -60,11 +59,8 @@ var clusterDisponivel = false; // Leaflet.markercluster carregou do CDN
 var marcadoresMapa = []; // { marcador, id, unidade, lat, lon }
 var rotulosPermanentes = false; // nomes fixos nos marcadores quando o zoom >= 15
 var avaliacoes = {}; // { id: { estrelas, comentario, data } }
-var apagadas = {}; // { id: "AAAA-MM-DD" } — lápides de exclusão (ver mesclarAvaliacoes)
 var modalId = null;
 var estrelasSelecionadas = 0;
-var syncTimer = null;
-var sincronizando = false;
 var iniciado = false;
 
 function $(id) { return document.getElementById(id); }
@@ -85,275 +81,6 @@ function carregarAvaliacoes() {
 function salvarAvaliacoes() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(avaliacoes)); }
   catch (e) { alert('Não foi possível salvar a avaliação neste navegador.'); }
-}
-
-function carregarApagadas() {
-  try {
-    var raw = localStorage.getItem(APAGADAS_KEY);
-    apagadas = raw ? JSON.parse(raw) : {};
-    if (!apagadas || typeof apagadas !== 'object') apagadas = {};
-  } catch (e) { apagadas = {}; }
-}
-
-function salvarApagadas() {
-  try { localStorage.setItem(APAGADAS_KEY, JSON.stringify(apagadas)); }
-  catch (e) { /* silencioso */ }
-}
-
-/* ---------- Sincronização com o GitHub (avaliacoes.json) ---------- */
-/* O token fica SÓ neste aparelho (localStorage, chave TOKEN_KEY).
-   Nunca é registrado em log nem exibido inteiro na tela. */
-
-function obterToken() {
-  try { return (localStorage.getItem(TOKEN_KEY) || '').trim(); }
-  catch (e) { return ''; }
-}
-
-function tokenMascarado() {
-  var t = obterToken();
-  return t ? '…' + t.slice(-4) : '';
-}
-
-function githubUrl() {
-  return 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
-    '/contents/' + GITHUB_ARQUIVO;
-}
-
-function githubHeaders(token) {
-  return {
-    'Authorization': 'Bearer ' + token,
-    'Accept': 'application/vnd.github+json',
-    'Content-Type': 'application/json'
-  };
-}
-
-/* base64 com acentos: btoa direto quebra com UTF-8. */
-function base64Utf8Encode(texto) {
-  if (typeof TextEncoder !== 'undefined') {
-    var bytes = new TextEncoder().encode(texto);
-    var bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-  return btoa(unescape(encodeURIComponent(texto)));
-}
-
-function base64Utf8Decode(b64) {
-  var bin = atob(b64.replace(/\s/g, ''));
-  if (typeof TextDecoder !== 'undefined') {
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder('utf-8').decode(bytes);
-  }
-  return decodeURIComponent(escape(bin));
-}
-
-function validarAvaliacao(v) {
-  if (!v || typeof v !== 'object') return null;
-  var estrelas = Number(v.estrelas);
-  if (estrelas < 1 || estrelas > 5) return null;
-  return {
-    estrelas: estrelas,
-    comentario: String(v.comentario || '').slice(0, 500),
-    data: String(v.data || hojeISO())
-  };
-}
-
-function validarMapaAvaliacoes(dados) {
-  var mapa = {};
-  if (!dados || typeof dados !== 'object') return mapa;
-  Object.keys(dados).forEach(function (id) {
-    var v = validarAvaliacao(dados[id]);
-    if (v) mapa[id] = v;
-  });
-  return mapa;
-}
-
-/* Mescla: por restaurante, vence a avaliação com a `data` mais recente;
-   em empate, vence a local. O que só existe de um lado continua no
-   resultado — EXCETO o que foi apagado: apagar registra uma lápide
-   (id → data da exclusão) em `apagadas`. Sem isso, a exclusão nunca
-   se propagaria: o GET antes do PUT traria a avaliação apagada de
-   volta do GitHub. Regra da lápide: uma entrada remota só volta se a
-   `data` dela for mais recente que a exclusão (ex.: avaliado de novo
-   em outro aparelho depois de apagar aqui); nesse caso a lápide some. */
-function mesclarAvaliacoes(local, remoto) {
-  var resultado = {};
-  Object.keys(remoto).forEach(function (id) { resultado[id] = remoto[id]; });
-  Object.keys(local).forEach(function (id) {
-    var l = local[id], r = resultado[id];
-    if (!r) { resultado[id] = l; return; }
-    var dl = String(l.data || ''), dr = String(r.data || '');
-    if (dl >= dr) resultado[id] = l; // empate: vence a local
-  });
-  var mudouLapides = false;
-  Object.keys(apagadas).forEach(function (id) {
-    var entrada = resultado[id];
-    if (!entrada) { return; }
-    if (String(apagadas[id] || '') >= String(entrada.data || '')) {
-      delete resultado[id]; // exclusão é mais recente: não ressuscita
-    } else {
-      delete apagadas[id]; // avaliação mais recente que a exclusão: volta
-      mudouLapides = true;
-    }
-  });
-  if (mudouLapides) salvarApagadas();
-  return resultado;
-}
-
-function formatarHora(iso) {
-  try {
-    var d = new Date(iso);
-    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  } catch (e) { return ''; }
-}
-
-function atualizarStatusSync(texto) {
-  var el = $('status-sync');
-  if (el) el.textContent = texto;
-  var msg = $('msg-sync');
-  if (msg) msg.textContent = texto;
-}
-
-function mostrarStatusSyncInicial() {
-  var token = obterToken();
-  if (!token) { atualizarStatusSync('Não sincronizado'); return; }
-  var ultimo = null;
-  try { ultimo = localStorage.getItem(SYNC_KEY); } catch (e) { ultimo = null; }
-  atualizarStatusSync(ultimo
-    ? 'Sincronizado em ' + formatarHora(ultimo)
-    : 'Sincronização configurada');
-}
-
-function marcarSincronizado() {
-  try { localStorage.setItem(SYNC_KEY, new Date().toISOString()); } catch (e) { /* silencioso */ }
-  atualizarStatusSync('Sincronizado em ' + formatarHora(new Date().toISOString()));
-}
-
-/* GET do avaliacoes.json: { dados, sha } ou { dados: null, sha: null }
-   quando o arquivo ainda não existe (404). Lança erro com .status. */
-function githubLerAvaliacoes(token) {
-  return fetch(githubUrl(), { method: 'GET', headers: githubHeaders(token), cache: 'no-store' })
-    .then(function (resp) {
-      if (resp.status === 404) return { dados: null, sha: null };
-      if (!resp.ok) {
-        var err = new Error('GitHub HTTP ' + resp.status);
-        err.status = resp.status;
-        throw err;
-      }
-      return resp.json();
-    })
-    .then(function (json) {
-      if (!json) return { dados: null, sha: null };
-      var dados = {};
-      try { dados = validarMapaAvaliacoes(JSON.parse(base64Utf8Decode(json.content || ''))); }
-      catch (e) { dados = {}; }
-      return { dados: dados, sha: json.sha || null };
-    });
-}
-
-function githubEscreverAvaliacoes(token, mapa, sha) {
-  var corpo = {
-    message: 'Atualiza avaliações',
-    content: base64Utf8Encode(JSON.stringify(mapa, null, 2) + '\n'),
-    branch: GITHUB_BRANCH
-  };
-  if (sha) corpo.sha = sha;
-  return fetch(githubUrl(), { method: 'PUT', headers: githubHeaders(token), body: JSON.stringify(corpo) })
-    .then(function (resp) {
-      if (!resp.ok) {
-        var err = new Error('GitHub HTTP ' + resp.status);
-        err.status = resp.status;
-        throw err;
-      }
-      return resp.json();
-    });
-}
-
-function erroSyncLegivel(err) {
-  if (err && err.status === 401) return 'Token inválido ou expirado. Crie um novo token e configure de novo.';
-  if (err && err.status === 403) return 'Token sem permissão para este repositório. Confira as permissões do token.';
-  if (err && err.status === 404) return 'Repositório não encontrado. Confira o nome do repositório.';
-  if (err && err.name === 'TypeError') return 'Sem internet. Avaliação salva só neste aparelho.';
-  return 'Não foi possível sincronizar agora. Avaliação salva só neste aparelho.';
-}
-
-/* Baixa o arquivo do GitHub, mescla com o local e salva o resultado.
-   Usado ao abrir o app com token configurado. Nunca apaga o local. */
-function baixarESincronizar() {
-  var token = obterToken();
-  if (!token) return Promise.resolve(false);
-  if (sincronizando) return Promise.resolve(false);
-  sincronizando = true;
-  atualizarStatusSync('Sincronizando…');
-  return githubLerAvaliacoes(token)
-    .then(function (remoto) {
-      if (remoto.dados === null) {
-        // Arquivo ainda não existe no GitHub: cria com o que já há local.
-        if (Object.keys(avaliacoes).length === 0) {
-          atualizarStatusSync('Sincronização configurada');
-          return false;
-        }
-        return githubEscreverAvaliacoes(token, avaliacoes, null)
-          .then(function () { marcarSincronizado(); return true; });
-      }
-      avaliacoes = mesclarAvaliacoes(avaliacoes, remoto.dados);
-      salvarAvaliacoes();
-      renderizar();
-      // Envia a mescla de volta, para o GitHub ficar igual ao local.
-      return githubEscreverAvaliacoes(token, avaliacoes, remoto.sha)
-        .then(function () { marcarSincronizado(); return true; });
-    })
-    .catch(function (err) {
-      atualizarStatusSync(erroSyncLegivel(err));
-      return false;
-    })
-    .then(function (ok) { sincronizando = false; return ok; });
-}
-
-/* Envia as avaliações locais para o GitHub. Antes de escrever, lê o
-   arquivo remoto e mescla, para não apagar o que veio de outro aparelho.
-   Em conflito 409, tenta de novo uma vez com o SHA atualizado. */
-function sincronizar() {
-  var token = obterToken();
-  if (!token) {
-    atualizarStatusSync('Configure o token para sincronizar.');
-    abrirPainelSync();
-    return Promise.resolve(false);
-  }
-  if (sincronizando) return Promise.resolve(false);
-  sincronizando = true;
-  atualizarStatusSync('Sincronizando…');
-  var tentativa = 0;
-  function tentar() {
-    tentativa++;
-    return githubLerAvaliacoes(token)
-      .then(function (remoto) {
-        var base = remoto.dados === null ? {} : remoto.dados;
-        avaliacoes = mesclarAvaliacoes(avaliacoes, base);
-        salvarAvaliacoes();
-        renderizar();
-        return githubEscreverAvaliacoes(token, avaliacoes, remoto.sha);
-      })
-      .catch(function (err) {
-        if (err && err.status === 409 && tentativa < 2) return tentar();
-        throw err;
-      });
-  }
-  return tentar()
-    .then(function () { marcarSincronizado(); return true; })
-    .catch(function (err) {
-      atualizarStatusSync(erroSyncLegivel(err));
-      return false;
-    })
-    .then(function (ok) { sincronizando = false; return ok; });
-}
-
-/* Dispara a sincronização em segundo plano, sem travar a tela. */
-function agendarSync() {
-  if (!obterToken()) return;
-  if (syncTimer) clearTimeout(syncTimer);
-  syncTimer = setTimeout(function () { sincronizar(); }, 800);
 }
 
 /* Avaliação efetiva: localStorage (v1) tem prioridade; se o JSON já trouxer
@@ -528,16 +255,13 @@ function tentarRestaurarPertoDeMim() {
   restauracaoPertoFeita = true;
   if (!pertoDeMim) return;
   if (posicaoUsuario) { renderizar(); return; }
-  if (!navigator.geolocation) { definirPertoDeMim(false); renderizar(); return; }
-  navigator.geolocation.getCurrentPosition(function (pos) {
-    registrarPosicao(pos);
-    esconderErroLocalizacao();
-    renderizar();
-  }, function () {
-    definirPertoDeMim(false);
-    mostrarErroLocalizacao('Não consegui sua localização — verifique a permissão do navegador.');
-    renderizar();
-  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+  // GPS inicial ainda a caminho: o callback dele renderiza já com o
+  // filtro de 5 km valendo (ou desliga o botão se for negado).
+  if (gpsEstado === 'pendente') return;
+  if (gpsEstado === 'timeout') { renderizar(); return; }
+  definirPertoDeMim(false);
+  mostrarErroLocalizacao('Não consegui sua localização — verifique a permissão do navegador.');
+  renderizar();
 }
 
 /* GPS automático (pedido do Rafa, 24/12/2026): ao abrir o app, pede
@@ -548,6 +272,8 @@ function tentarRestaurarPertoDeMim() {
    ficam sem distância e aparece uma dica discreta de como ativar. */
 function registrarPosicao(pos) {
   posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+  gpsEstado = 'ok';
+  if (gpsTimerEspera) { clearTimeout(gpsTimerEspera); gpsTimerEspera = null; }
   var dica = $('dica-gps');
   if (dica) dica.hidden = true;
   marcarBotaoPosicao();
@@ -559,14 +285,42 @@ function mostrarDicaGps() {
 }
 
 function iniciarGpsAutomatico() {
-  if (!navigator.geolocation) { mostrarDicaGps(); return; }
+  if (posicaoUsuario) { acompanharPosicao(); return; }
+  if (gpsPedidoFeito && gpsEstado === 'pendente') return;
+  if (!navigator.geolocation) {
+    gpsEstado = 'indisponivel';
+    mostrarDicaGps();
+    if (restaurantes.length) renderizar();
+    return;
+  }
+  gpsPedidoFeito = true;
+  gpsEstado = 'pendente';
+  // Teto de espera na abertura: se o GPS não responder em 8 s, a
+  // lista renderiza sem distância (com a dica de permissão) em vez
+  // de ficar no "Localizando você…" para sempre. Se a posição
+  // chegar depois, a lista se reordena então.
+  if (gpsTimerEspera) clearTimeout(gpsTimerEspera);
+  gpsTimerEspera = setTimeout(function () {
+    gpsTimerEspera = null;
+    if (gpsEstado !== 'pendente' || posicaoUsuario) return;
+    gpsEstado = 'timeout';
+    mostrarDicaGps();
+    if (restaurantes.length) renderizar();
+  }, 8000);
   navigator.geolocation.getCurrentPosition(function (pos) {
     registrarPosicao(pos);
+    esconderErroLocalizacao();
     if (restaurantes.length) renderizar();
     acompanharPosicao();
   }, function (err) {
-    // Negado/indisponível: sem erro na tela, só a dica discreta.
-    if (err && err.code === 1) mostrarDicaGps();
+    if (gpsTimerEspera) { clearTimeout(gpsTimerEspera); gpsTimerEspera = null; }
+    gpsEstado = (err && err.code === 1) ? 'negado' : 'indisponivel';
+    mostrarDicaGps();
+    if (pertoDeMim && gpsEstado === 'negado') {
+      definirPertoDeMim(false);
+      mostrarErroLocalizacao('Não consegui sua localização — verifique a permissão do navegador.');
+    }
+    if (restaurantes.length) renderizar();
   }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
 }
 
@@ -585,7 +339,18 @@ function acompanharPosicao() {
       posicaoUsuario.latitude, posicaoUsuario.longitude) > 0.1;
     if (moveu && agora - gpsUltimoRender > 30000) {
       gpsUltimoRender = agora;
-      renderizar();
+      // Não embaralha a lista à toa: se a ordem dos restaurantes não
+      // mudou e o deslocamento desde o último render é pequeno
+      // (< 500 m), mantém os cards como estão (as distâncias se
+      // atualizam no próximo deslocamento relevante).
+      var assinatura = filtrar().map(function (r) { return r.id; }).join(',');
+      var desdeRender = ultimaPosicaoRender
+        ? haversineKm(ultimaPosicaoRender.latitude, ultimaPosicaoRender.longitude,
+            posicaoUsuario.latitude, posicaoUsuario.longitude)
+        : Infinity;
+      if (assinatura !== ultimaOrdemAssinatura || desdeRender >= 0.5) {
+        renderizar();
+      }
     }
   }, function () { /* silencioso: mantém a última posição conhecida */ },
   { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 });
@@ -1243,8 +1008,40 @@ function atualizarChips() {
   });
 }
 
+/* Na abertura, com ordenação por distância (padrão) ou "Perto de
+   mim" ligado e o GPS ainda a caminho, a lista espera a posição:
+   mostrar em outra ordem e trocar segundos depois é o flash que o
+   Rafa filmou. Ordenação salva diferente (nome/preço/avaliação)
+   renderiza na hora, sem esperar. */
+function aguardandoPosicaoInicial() {
+  if (primeiraListaRenderizada || posicaoUsuario) return false;
+  if (gpsEstado !== 'pendente') return false;
+  return pertoDeMim || $('ordenacao').value === 'distancia';
+}
+
 function renderizar() {
+  if (restaurantes.length && aguardandoPosicaoInicial()) {
+    atualizarBadge();
+    atualizarChips();
+    $('contagem').textContent = 'Localizando você…';
+    var painelEspera = $('contagem-painel');
+    if (painelEspera) painelEspera.textContent = 'Localizando você…';
+    $('vazio').hidden = true;
+    $('lista').innerHTML =
+      '<div class="localizando" role="status" aria-label="Localizando você">' +
+      '<p class="localizando-texto">Localizando você…</p>' +
+      '<div class="esqueleto" aria-hidden="true"></div>' +
+      '<div class="esqueleto" aria-hidden="true"></div>' +
+      '<div class="esqueleto" aria-hidden="true"></div></div>';
+    agendarSalvarFiltros();
+    return;
+  }
   var lista = filtrar();
+  primeiraListaRenderizada = true;
+  ultimaOrdemAssinatura = lista.map(function (r) { return r.id; }).join(',');
+  ultimaPosicaoRender = posicaoUsuario
+    ? { latitude: posicaoUsuario.latitude, longitude: posicaoUsuario.longitude }
+    : null;
   var el = $('lista');
   var semFiltro = !lerFiltros().busca && filtrosAtivosCount() === 0;
   var textoContagem = (semFiltro && lista.length === restaurantes.length)
@@ -1440,7 +1237,7 @@ function limparFiltros() {
   $('filtro-estado').value = '';
   var todas = document.querySelector('#filtro-avaliacao input[value=""]');
   if (todas) todas.checked = true;
-  $('ordenacao').value = 'nome';
+  $('ordenacao').value = 'distancia'; // padrão: mais perto primeiro
   definirRodizioConfirmado(false);
   definirAbertoAgora(false);
   definirPertoDeMim(false);
@@ -1856,67 +1653,6 @@ function alternarMenu() {
   $('btn-menu').setAttribute('aria-expanded', String(aberto));
 }
 
-/* ---------- Painel de sincronização (token do GitHub) ---------- */
-
-function abrirPainelSync() {
-  fecharMenu();
-  var token = obterToken();
-  var salvo = $('token-salvo');
-  if (salvo) {
-    salvo.hidden = !token;
-    if (token) salvo.textContent = 'Token salvo (' + tokenMascarado() + ') — ele fica só neste aparelho.';
-  }
-  var input = $('input-token');
-  if (input) input.value = '';
-  $('painel-sync').hidden = false;
-  $('overlay-sync').hidden = false;
-  document.body.classList.add('painel-aberto');
-  if (input) input.focus();
-}
-
-function fecharPainelSync() {
-  $('painel-sync').hidden = true;
-  $('overlay-sync').hidden = true;
-  document.body.classList.remove('painel-aberto');
-}
-
-function salvarToken() {
-  var input = $('input-token');
-  var valor = input ? input.value.trim() : '';
-  var msg = $('msg-sync');
-  if (!valor) {
-    if (msg) msg.textContent = 'Cole o token para salvar.';
-    return;
-  }
-  if (valor.indexOf('github_pat_') !== 0 && valor.indexOf('ghp_') !== 0) {
-    if (msg) msg.textContent = 'Esse token não parece um token do GitHub (começa com github_pat_ ou ghp_). Confira e cole de novo.';
-    return;
-  }
-  try { localStorage.setItem(TOKEN_KEY, valor); } catch (e) { /* silencioso */ }
-  if (input) input.value = '';
-  var salvo = $('token-salvo');
-  if (salvo) {
-    salvo.hidden = false;
-    salvo.textContent = 'Token salvo (' + tokenMascarado() + ') — ele fica só neste aparelho.';
-  }
-  mostrarStatusSyncInicial();
-  if (msg) msg.textContent = 'Token salvo. Sincronizando…';
-  fecharPainelSync();
-  sincronizar();
-}
-
-function removerToken() {
-  try {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(SYNC_KEY);
-  } catch (e) { /* silencioso */ }
-  var salvo = $('token-salvo');
-  if (salvo) salvo.hidden = true;
-  atualizarStatusSync('Não sincronizado');
-  var msg = $('msg-sync');
-  if (msg) msg.textContent = 'Token removido. As avaliações continuam salvas neste aparelho.';
-}
-
 function abrirFiltros() {
   $('painel-filtros').hidden = false;
   $('overlay-filtros').hidden = false;
@@ -2019,7 +1755,7 @@ function abrirModal(id) {
     '<h3>Sua avaliação</h3>' +
     '<p>' + escapar(av.media == null ? 'Sem avaliação ainda.' : estrelasTexto(av.media) + ' — ' + av.total + (av.total === 1 ? ' avaliação' : ' avaliações')) + '</p>' +
     (local && local.comentario ? '<p class="comentario">“' + escapar(local.comentario) + '” — ' + escapar(local.data || '') + '</p>' : '') +
-    '<p class="aviso-local">' + (obterToken() ? 'Sua avaliação fica salva neste aparelho e no GitHub.' : 'Sua avaliação fica salva neste aparelho. Ative a sincronização no menu ⋮ para salvar também no GitHub.') + '</p>' +
+    '<p class="aviso-local">Sua avaliação fica salva neste aparelho.</p>' +
     '<div class="estrelas-input" role="radiogroup" aria-label="Estrelas de 1 a 5">' +
     [1, 2, 3, 4, 5].map(function (n) {
       return '<button type="button" class="estrela" data-n="' + n + '" aria-label="' + n + (n === 1 ? ' estrela' : ' estrelas') + '" aria-pressed="' + (n <= estrelasSelecionadas) + '">' + (n <= estrelasSelecionadas ? '★' : '☆') + '</button>';
@@ -2070,7 +1806,6 @@ function abrirModal(id) {
     var comentario = $('comentario').value.trim().slice(0, 500);
     avaliacoes[r.id] = { estrelas: estrelasSelecionadas, comentario: comentario, data: hojeISO() };
     salvarAvaliacoes();
-    agendarSync();
     $('msg-avaliacao').textContent = 'Avaliação salva.';
     renderizar();
     abrirModal(r.id);
@@ -2080,11 +1815,8 @@ function abrirModal(id) {
     apagar.addEventListener('click', function () {
       if (!confirm('Apagar sua avaliação deste restaurante?')) return;
       delete avaliacoes[r.id];
-      apagadas[r.id] = hojeISO(); // lápide: sem ela, o GitHub traria a nota de volta
-      salvarApagadas();
       salvarAvaliacoes();
-      agendarSync();
-      renderizar();
+        renderizar();
       abrirModal(r.id);
     });
   }
@@ -2464,8 +2196,7 @@ function exportarExcel() {
 /* O botão "Atualizar lista" recarrega o restaurantes.json já publicado
    no GitHub, ignorando o cache. Ele NÃO busca o Instagram direto do
    celular (conta privada, login e CORS impedem) — novos restaurantes
-   do Instagram só entram na checagem semanal da Muse (ver o item
-   "Verificar novos do Instagram" no menu ⋮). */
+   do Instagram só entram na checagem semanal da Muse. */
 
 function formatarDataHora(iso) {
   try {
@@ -2593,32 +2324,15 @@ function atualizarLista() {
     });
 }
 
-/* ---------- Painel "Verificar novos do Instagram" ---------- */
-/* Só exibe o aviso: não finge sincronizar com o Instagram. */
-
-function abrirPainelNovos() {
-  fecharMenu();
-  $('painel-novos').hidden = false;
-  $('overlay-novos').hidden = false;
-  document.body.classList.add('painel-aberto');
-}
-
-function fecharPainelNovos() {
-  $('painel-novos').hidden = true;
-  $('overlay-novos').hidden = true;
-  document.body.classList.remove('painel-aberto');
-}
-
 /* ---------- Inicialização ---------- */
 
 function iniciar() {
   // Proteção contra inicialização dupla (ex.: DOMContentLoaded
-  // disparado duas vezes): sem ela, listeners e sincronizações
-  // rodariam em duplicata.
+  // disparado duas vezes): sem ela, listeners rodariam
+  // em duplicata.
   if (iniciado) return;
   iniciado = true;
   carregarAvaliacoes();
-  carregarApagadas();
   $('busca').addEventListener('input', renderizar);
   $('ordenacao').addEventListener('change', renderizar);
   $('filtro-bairro').addEventListener('change', renderizar);
@@ -2651,22 +2365,11 @@ function iniciar() {
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') return;
     if (!$('modal').hidden) fecharModal();
-    else if (!$('painel-sync').hidden) fecharPainelSync();
-    else if (!$('painel-novos').hidden) fecharPainelNovos();
     else if (!$('painel-filtros').hidden) fecharFiltros();
     else if (mapaAberto) fecharMapa();
     else fecharMenu();
   });
   $('btn-exportar-excel').addEventListener('click', function () { fecharMenu(); exportarExcel(); });
-
-  // Sincronização com o GitHub (menu ⋮).
-  mostrarStatusSyncInicial();
-  $('btn-sincronizar').addEventListener('click', function () { fecharMenu(); sincronizar(); });
-  $('btn-config-sync').addEventListener('click', function () { abrirPainelSync(); });
-  $('btn-salvar-token').addEventListener('click', salvarToken);
-  $('btn-remover-token').addEventListener('click', removerToken);
-  $('btn-fechar-sync').addEventListener('click', fecharPainelSync);
-  $('overlay-sync').addEventListener('click', fecharPainelSync);
 
   // Menu ⋮ do cabeçalho.
   $('btn-menu').addEventListener('click', function (ev) { ev.stopPropagation(); alternarMenu(); });
@@ -2686,12 +2389,9 @@ function iniciar() {
   $('overlay-filtros').addEventListener('click', fecharFiltros);
   $('btn-aplicar').addEventListener('click', function () { renderizar(); fecharFiltros(); });
 
-  // Botão "Atualizar lista" (refresh) e painel "Verificar novos".
+  // Botão "Atualizar lista" (refresh).
   mostrarUltimaAtualizacao();
   $('btn-atualizar').addEventListener('click', atualizarLista);
-  $('btn-verificar-novos').addEventListener('click', abrirPainelNovos);
-  $('btn-fechar-novos').addEventListener('click', fecharPainelNovos);
-  $('overlay-novos').addEventListener('click', fecharPainelNovos);
 
   // GPS automático: distância nos cards e mapa na posição do usuário.
   iniciarGpsAutomatico();
@@ -2704,10 +2404,6 @@ function iniciar() {
   });
 
   carregarRestaurantes(false)
-    .then(function () {
-      // Com token configurado, baixa as avaliações do GitHub e mescla.
-      baixarESincronizar();
-    })
     .catch(function (err) {
       var msg = 'Não foi possível carregar a lista de restaurantes (data/restaurantes.json ou restaurantes.json na raiz). Verifique se o arquivo está no repositório e recarregue a página. Detalhe: ' + err.message;
       var erroEl = $('erro');
