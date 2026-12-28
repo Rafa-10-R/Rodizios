@@ -12286,7 +12286,9 @@
   "total_avaliacoes": 0,
   "avaliacoes": [],
   "foto_url": "https://scontent.cdninstagram.com/v/t51.82787-19/671002226_18086235734059935_7424351145078020539_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GHKu-iefq0DoVUFAALvZI9IHmAhnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=cb4YYqfWmSUQ7kNvwE7490f&_nc_oc=AdqjakcVBJBwUzjNC9TV4XsK5pB-IvWqF9pUQOoUiI742qs4h4DWAZagfe89jAnqprA3jqyeBKsVeEs1I8MQPPv0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=0YYO3EVc76DS1Ixi-aS2Dw&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQZ3NthGx7Kf7Eb34u5bzA7nbvvlGgvuJ0XM_i7nouiJPg&oe=6B36116D",
-  "confirmado_dez_2026": true
+  "confirmado_dez_2026": true,
+  "latitude": -23.644939,
+  "longitude": -46.840468
  },
  {
   "id": "euamomundoanimal",
@@ -18239,8 +18241,8 @@
   ],
   "dias_texto": "Ter a Dom",
   "horarios_texto": "Ter a Sex 11h–15h; Sáb 11h–16h e 18h–23h; Dom 11h–17h",
-  "latitude": -23.42272,
-  "longitude": -46.66542,
+  "latitude": -23.374499,
+  "longitude": -46.660852,
   "foto_url": "https://scontent.cdninstagram.com/v/t51.82787-19/736527449_18325492663272696_2392567821173667056_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ig_cache_key=GFmE5iv4RIdA8BpBAPA0FsrBGzQhbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Z0Zh_eNqC1cQ7kNvwG-Ni-K&_nc_oc=AdqirqU40Nm9MRvZuBlGpLFIdU5Zy49pJuO060TD0T5rSgKXXN6B4ZFkJtbVtHtZTwQLmGaxlq4GbFfHPeK7ggRi&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Y9zFm8laOKNm1XAF2mUMNg&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQak45POH-WAj3ETIxVXhGBvtcq561C5QfK2bjDtl4ZkUg&oe=6B363A30",
   "confirmado_dez_2026": true
  },
