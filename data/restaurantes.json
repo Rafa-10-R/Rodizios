@@ -1470,7 +1470,7 @@
    {
     "nome": "Barbacoa — Nações Unidas",
     "endereco": "Av. das Nações Unidas, 12555, São Paulo - SP",
-    "bairro": null,
+    "bairro": "Itaim Bibi",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Sul",
@@ -4527,7 +4527,7 @@
    {
     "nome": "Osasco",
     "endereco": "Av. dos Autonomistas, 1828, 2º andar, Super Shopping Osasco, Osasco - SP",
-    "bairro": null,
+    "bairro": "Industrial Autonomistas",
     "cidade": "Osasco",
     "estado": "SP",
     "zona": "Grande SP",
@@ -4602,7 +4602,7 @@
    {
     "nome": "São Bernardo – Golden Square",
     "endereco": "Av. Kennedy, 700, Golden Square Shopping, São Bernardo do Campo - SP",
-    "bairro": null,
+    "bairro": "Centro",
     "cidade": "São Bernardo do Campo",
     "estado": "SP",
     "zona": "ABC",
@@ -6077,8 +6077,8 @@
     "rodizio_preco_texto": null,
     "preco_min_por_pessoa": null,
     "preco_max_por_pessoa": null,
-    "latitude": null,
-    "longitude": null
+    "latitude": -23.49827,
+    "longitude": -46.39786
    },
    {
     "nome": "El Perrito – Itaquera",
@@ -9498,10 +9498,10 @@
    {
     "nome": "Jeronimo Burger Bandeirantes",
     "endereco": "Av. dos Bandeirantes, 4507, Vila Olímpia, São Paulo - SP",
-    "bairro": null,
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "bairro": "Vila Olímpia",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "zona": "Sul",
     "dias": [
      0,
      1,
@@ -9523,10 +9523,10 @@
    {
     "nome": "Jeronimo Burger Oscar Freire",
     "endereco": "R. Oscar Freire, 1206, Jardins, São Paulo - SP",
-    "bairro": null,
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "bairro": "Jardins",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "zona": "Oeste",
     "dias": [
      0,
      1,
@@ -9548,10 +9548,10 @@
    {
     "nome": "Jeronimo Burger Ramos Batista",
     "endereco": "R. Ramos Batista, 361, Vila Olímpia, São Paulo - SP",
-    "bairro": null,
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "bairro": "Vila Olímpia",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "zona": "Sul",
     "dias": [
      0,
      1,
@@ -9574,9 +9574,9 @@
     "nome": "Jeronimo Burger West Plaza",
     "endereco": "Av. Francisco Matarazzo, s/n, Shopping West Plaza, Água Branca, São Paulo - SP",
     "bairro": "Água Branca",
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "zona": "Oeste",
     "dias": [
      0,
      1,
@@ -9598,10 +9598,10 @@
    {
     "nome": "Jeronimo Burger Tatuapé",
     "endereco": "R. Melo Freire, Tatuapé, São Paulo - SP",
-    "bairro": null,
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "bairro": "Tatuapé",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "zona": "Leste",
     "dias": [
      0,
      1,
@@ -9623,10 +9623,10 @@
    {
     "nome": "Jeronimo Burger SP Market",
     "endereco": "Av. das Nações Unidas, 22540, São Paulo - SP (Shopping SP Market)",
-    "bairro": null,
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "bairro": "Socorro",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "zona": "Sul",
     "dias": [],
     "dias_texto": null,
     "horarios_texto": null,
@@ -9640,10 +9640,10 @@
    {
     "nome": "Jeronimo Burger Vila Madalena",
     "endereco": "R. Wisard, 272, Vila Madalena, São Paulo - SP",
-    "bairro": null,
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "bairro": "Vila Madalena",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "zona": "Oeste",
     "dias": [],
     "dias_texto": null,
     "horarios_texto": null,
@@ -9657,10 +9657,10 @@
    {
     "nome": "Jeronimo Burger Penha",
     "endereco": "R. Dr. João Ribeiro, 304, Shopping Penha, São Paulo - SP",
-    "bairro": null,
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "bairro": "Penha",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "zona": "Leste",
     "dias": [],
     "dias_texto": null,
     "horarios_texto": null,
@@ -15187,7 +15187,7 @@
    {
     "nome": "Padaria Belas Artes - Av. Anacé",
     "endereco": "Av. Anacé, 633, São Paulo – SP",
-    "bairro": null,
+    "bairro": "Campo Limpo",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Sul",
@@ -15204,7 +15204,7 @@
    {
     "nome": "Padaria Belas Artes - Rua Dr. Luiz Migliano",
     "endereco": "Rua Dr. Luiz Migliano, 1350, São Paulo – SP",
-    "bairro": null,
+    "bairro": "Vila Andrade",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Sul",
@@ -15221,7 +15221,7 @@
    {
     "nome": "Padaria Belas Artes - Av. Comendador Sant'Anna",
     "endereco": "Av. Comendador Sant'Anna, 314, São Paulo – SP",
-    "bairro": null,
+    "bairro": "Capão Redondo",
     "cidade": "São Paulo",
     "estado": "SP",
     "zona": "Sul",
@@ -15677,7 +15677,7 @@
    {
     "nome": "Top Shopping – Nova Iguaçu",
     "endereco": "Av. Governador Roberto Silveira, 540, Top Shopping, Nova Iguaçu - RJ",
-    "bairro": null,
+    "bairro": "Centro",
     "cidade": "Nova Iguaçu",
     "estado": "RJ",
     "zona": "Outra UF",
@@ -15728,7 +15728,7 @@
    {
     "nome": "São Gonçalo – Partage Shopping",
     "endereco": "Partage Shopping São Gonçalo, São Gonçalo - RJ",
-    "bairro": null,
+    "bairro": "Centro",
     "cidade": "São Gonçalo",
     "estado": "RJ",
     "zona": "Outra UF",
@@ -17637,7 +17637,7 @@
    {
     "nome": "Osasco Plaza",
     "endereco": "R. Ten. Avelar Pires de Azevedo, 81, Osasco - SP",
-    "bairro": null,
+    "bairro": "Centro",
     "cidade": "Osasco",
     "estado": "SP",
     "zona": "Grande SP",
@@ -23129,10 +23129,10 @@
    {
     "nome": "Bar Tchê! Santo André (original)",
     "endereco": "Av. Pe. Manuel da Nóbrega, 219, Santo André - SP",
-    "bairro": null,
-    "cidade": null,
-    "estado": null,
-    "zona": null,
+    "bairro": "Jardim",
+    "cidade": "Santo André",
+    "estado": "SP",
+    "zona": "ABC",
     "dias": [
      0,
      1,
