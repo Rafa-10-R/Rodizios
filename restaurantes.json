@@ -3471,7 +3471,7 @@
    6
   ],
   "dias_texto": "Sáb e dom",
-  "horarios_texto": "Sáb e dom, brunch das 10h às 16h (casa aberta 9h–17h)",
+  "horarios_texto": "Sáb e dom, brunch das 10h–16h (casa aberta 9h–17h)",
   "latitude": -23.558014,
   "longitude": -46.698505,
   "foto_url": "https://scontent.cdninstagram.com/v/t51.2885-19/384807090_839269964455824_4291675525593002739_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&ig_cache_key=GLKw7xaQHxrET-sCAPNyNfomGI87bkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMyIn0%3D&_nc_ohc=u1-7psjHzD4Q7kNvwEEQeXd&_nc_oc=AdpO7WAKJRFba1vJF2Qd7bjB50UOLc2jTYzpPF34fI3EUBHizP62QCPz4wqxx3ovIbZSXdQsbTL5rdfl75R-MSH5&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ct=FQQlChUILDwVAhUCAAAA&oh=00_AQa4wi8EhaRUrVNZqFAQowsg_Xuo5EPiFbtsnDUPtVSR6g&oe=6B3AD841",
@@ -6762,7 +6762,7 @@
    6
   ],
   "dias_texto": "Segunda a sábado",
-  "horarios_texto": "Seg a Sáb 8h às 22h",
+  "horarios_texto": "Seg a Sáb 8h–22h",
   "latitude": -23.60827905,
   "longitude": -46.66876961,
   "foto_url": "https://scontent.cdninstagram.com/v/t51.82787-19/983002258_18082698317746318_5081898231088593597_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&ig_cache_key=GJJslzqOUM9JHj5AAL26uCCEh4ZGbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDUxLkMyIn0%3D&_nc_ohc=TkzUnZoKu-kQ7kNvwHUDpyv&_nc_oc=AdogNvdjYhO0ZK88jx2wsEm7JQ7jR8jNDYiWBu3E5JZcB_vmvVfDxtbbtaxWhahKdH5Cnjr7wkjx2tg7xzB0e98G&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=Mj5m82M6TaSzF0HISQN73A&_nc_ct=FQQlChUILDwVAhUCAAAA&oh=00_AQYDJ5Pb9hNPap0PFGWzhs32_3_VmEEhoiStxLVpmw7lSw&oe=6B3ADE76",
@@ -7099,7 +7099,7 @@
    6
   ],
   "dias_texto": "Todos os dias",
-  "horarios_texto": "Seg a Sex 12h às 15h e 19h às 00h; Sáb 12h às 16h e 19h às 00h; Dom 12h às 16h e 19h às 23h",
+  "horarios_texto": "Seg a Sex 12h–15h e 19h–00h; Sáb 12h–16h e 19h–00h; Dom 12h–16h e 19h–23h",
   "latitude": -23.60583,
   "longitude": -46.66597,
   "foto_url": "https://scontent.cdninstagram.com/v/t51.2885-19/259852658_286297996758114_2191439378019637682_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&ig_cache_key=GHIJfQ9ijGXyYgQBALLZqemAjmkebkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4zMjAuQzIifQ%3D%3D&_nc_ohc=UaCkfQy4ZREQ7kNvwHiEcE_&_nc_oc=AdrBudQ2GpZ9TLzUxWDq0t-FUSgCyRfqZbg7PV7up8SbMYrAZ8tG59RLjiOPEETeflldHFPbLxzhGC6JJul7og1W&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ct=FQQlChUILDwVAhUCAAAA&oh=00_AQYNUG6CjdWRTMMKYVw6UR2dsXT1-7hOjDQT0PynhM-B0A&oe=6B3ACF20",
@@ -15424,7 +15424,7 @@
    6
   ],
   "dias_texto": "Todos os dias",
-  "horarios_texto": "Seg a Sex 12h às 15h e 19h às 23h; Sáb 12h às 16h e 19h às 23h; Dom 12h às 17h",
+  "horarios_texto": "Seg a Sex 12h–15h e 19h–23h; Sáb 12h–16h e 19h–23h; Dom 12h–17h",
   "latitude": -23.59147,
   "longitude": -46.68972,
   "unidades": [
@@ -15445,7 +15445,7 @@
      6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 12h às 15h e 19h às 23h; Sáb 12h às 16h e 19h às 23h; Dom 12h às 17h",
+    "horarios_texto": "Seg a Sex 12h–15h e 19h–23h; Sáb 12h–16h e 19h–23h; Dom 12h–17h",
     "tem_rodizio": "Sim",
     "rodizio_preco_texto": "Almoço executivo (seg a sex, 12h às 15h): mesa de antepastos à vontade + prato principal + sobremesa e bebida, R$ 124,00 a R$ 164,00 conforme o prato",
     "preco_min_por_pessoa": 124.0,
@@ -15470,7 +15470,7 @@
      6
     ],
     "dias_texto": "Todos os dias",
-    "horarios_texto": "Seg a Sex 12h às 15h e 19h às 23h; Sáb 12h às 16h e 19h às 23h; Dom 12h às 16h",
+    "horarios_texto": "Seg a Sex 12h–15h e 19h–23h; Sáb 12h–16h e 19h–23h; Dom 12h–16h",
     "tem_rodizio": "Sim",
     "rodizio_preco_texto": "Almoço executivo (seg a sex): mesa de antepastos à vontade + prato principal, R$ 124,00 a R$ 164,00",
     "preco_min_por_pessoa": 124.0,
