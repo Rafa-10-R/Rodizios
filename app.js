@@ -867,7 +867,7 @@ function textoBusca(r) {
    de tipo fica fora da conta — é assim que as contagens dos chips são
    facetadas: cada chip mostra quantos daquele tipo passariam nos
    OUTROS filtros, e "Todos" mostra esse total. */
-function passaFiltros(r, f, ignorarTipo) {
+function passaFiltros(r, f, ignorarTipo, ignorarBairro) {
     if (f.busca) {
       if (textoBusca(r).indexOf(f.busca) === -1) return false;
     }
@@ -896,7 +896,7 @@ function passaFiltros(r, f, ignorarTipo) {
       var faixa = r.faixa_preco || '__sem__';
       if (f.precos.indexOf(faixa) === -1) return false;
     }
-    if (f.bairro) {
+    if (!ignorarBairro && f.bairro) {
       if (f.bairro === '__sem__') { if (r.bairro) return false; }
       else if (r.bairro !== f.bairro) return false;
     }
@@ -1020,10 +1020,36 @@ function aguardandoPosicaoInicial() {
   return pertoDeMim || $('ordenacao').value === 'distancia';
 }
 
+/* Contagens do filtro de bairro facetadas, como os chips de tipo:
+   cada bairro mostra quantos passariam nos OUTROS filtros (só o
+   próprio bairro fica fora da conta) e "Todos os bairros" mostra
+   esse total — os números conversam com os filtros aplicados e
+   somam o total, nunca são fixos da base inteira. */
+function atualizarContagensBairro() {
+  var el = $('filtro-bairro');
+  if (!el || !el.options.length) return;
+  var f = lerFiltros();
+  var cont = {};
+  var total = 0;
+  restaurantes.forEach(function (r) {
+    if (!passaFiltros(r, f, false, true)) return;
+    total++;
+    var k = r.bairro || '__sem__';
+    cont[k] = (cont[k] || 0) + 1;
+  });
+  for (var i = 0; i < el.options.length; i++) {
+    var opt = el.options[i];
+    if (opt.value === '') opt.textContent = 'Todos os bairros (' + total + ')';
+    else if (opt.value === '__sem__') opt.textContent = 'Bairro não informado (' + (cont['__sem__'] || 0) + ')';
+    else opt.textContent = opt.value + ' (' + (cont[opt.value] || 0) + ')';
+  }
+}
+
 function renderizar() {
   if (restaurantes.length && aguardandoPosicaoInicial()) {
     atualizarBadge();
     atualizarChips();
+    atualizarContagensBairro();
     $('contagem').textContent = 'Localizando você…';
     var painelEspera = $('contagem-painel');
     if (painelEspera) painelEspera.textContent = 'Localizando você…';
@@ -1053,6 +1079,7 @@ function renderizar() {
   if (painelContagem) painelContagem.textContent = textoContagem + ' de ' + restaurantes.length;
   atualizarBadge();
   atualizarChips();
+  atualizarContagensBairro();
   $('vazio').hidden = lista.length !== 0;
   el.innerHTML = '';
   lista.forEach(function (r) {
