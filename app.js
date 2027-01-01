@@ -897,8 +897,9 @@ function passaFiltros(r, f, ignorarTipo, ignorarBairro) {
       if (f.precos.indexOf(faixa) === -1) return false;
     }
     if (!ignorarBairro && f.bairro) {
-      if (f.bairro === '__sem__') { if (r.bairro) return false; }
-      else if (r.bairro !== f.bairro) return false;
+      var bs = bairrosDoRestaurante(r);
+      if (f.bairro === '__sem__') { if (bs.length) return false; }
+      else if (bs.indexOf(f.bairro) === -1) return false;
     }
     if (f.estado) {
       if (f.estado === '__sem__') { if (r.estado) return false; }
@@ -1020,6 +1021,21 @@ function aguardandoPosicaoInicial() {
   return pertoDeMim || $('ordenacao').value === 'distancia';
 }
 
+/* Bairros de um restaurante: o do card e os das unidades, sem
+   repetir — o filtro de bairro considera todos (pedido do Rafa em
+   01/01/2027), então uma rede aparece em cada bairro onde tem
+   unidade e a soma das contagens pode passar do total. */
+function bairrosDoRestaurante(r) {
+  var bs = [];
+  if (r.bairro) bs.push(r.bairro);
+  if (Array.isArray(r.unidades)) {
+    r.unidades.forEach(function (u) {
+      if (u.bairro && bs.indexOf(u.bairro) === -1) bs.push(u.bairro);
+    });
+  }
+  return bs;
+}
+
 /* Contagens do filtro de bairro facetadas, como os chips de tipo:
    cada bairro mostra quantos passariam nos OUTROS filtros (só o
    próprio bairro fica fora da conta) e "Todos os bairros" mostra
@@ -1034,8 +1050,9 @@ function atualizarContagensBairro() {
   restaurantes.forEach(function (r) {
     if (!passaFiltros(r, f, false, true)) return;
     total++;
-    var k = r.bairro || '__sem__';
-    cont[k] = (cont[k] || 0) + 1;
+    var bs = bairrosDoRestaurante(r);
+    if (!bs.length) cont['__sem__'] = (cont['__sem__'] || 0) + 1;
+    bs.forEach(function (b) { cont[b] = (cont[b] || 0) + 1; });
   });
   for (var i = 0; i < el.options.length; i++) {
     var opt = el.options[i];
@@ -1216,7 +1233,7 @@ function montarFiltros() {
   });
 
   var bairros = {};
-  restaurantes.forEach(function (r) { if (r.bairro) bairros[r.bairro] = (bairros[r.bairro] || 0) + 1; });
+  restaurantes.forEach(function (r) { bairrosDoRestaurante(r).forEach(function (b) { bairros[b] = (bairros[b] || 0) + 1; }); });
   var bairroEl = $('filtro-bairro');
   // Limpa as opções antes de montar: sem isso, recarregar a lista
   // (botão "Atualizar lista") duplicaria bairro e estado.
@@ -1226,7 +1243,7 @@ function montarFiltros() {
     opt.value = b; opt.textContent = b + ' (' + bairros[b] + ')';
     bairroEl.appendChild(opt);
   });
-  var semBairro = restaurantes.filter(function (r) { return !r.bairro; }).length;
+  var semBairro = restaurantes.filter(function (r) { return !bairrosDoRestaurante(r).length; }).length;
   if (semBairro) {
     var optB = document.createElement('option');
     optB.value = '__sem__'; optB.textContent = 'Bairro não informado (' + semBairro + ')';
