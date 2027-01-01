@@ -16,7 +16,7 @@ var ULTIMA_ATUALIZACAO_KEY = 'rodizio-ultima-atualizacao-dados';
 var FILTROS_KEY = 'rodizio-filtros-v1';
 var filtrosTimer = null;
 var restauracaoPertoFeita = false; // "Perto de mim" só é pedido de novo 1x por visita
-var TIPOS = ['Pizzaria', 'Japonês', 'Churrascaria', 'Hamburgueria', 'Bar e boteco', 'Internacional', 'Árabe', 'Mexicano', 'Italiano', 'Lanchonete', 'Brasileiro', 'Café e doceria', 'Asiático', 'Frutos do mar', 'Creperia', 'Pastelaria', 'Fondue', 'Outro'];
+var TIPOS = ['Pizzaria', 'Japonês', 'Churrascaria', 'Hamburgueria', 'Bar e boteco', 'Internacional', 'Árabe', 'Mexicano', 'Italiano', 'Lanchonete', 'Brasileiro', 'Café e doceria', 'Asiático', 'Frutos do mar', 'Crepe', 'Pastel', 'Fondue', 'Outro'];
 /* Zonas: Norte/Sul/Leste/Oeste/Centro só para a capital; ABC e Grande SP
    para a região metropolitana; Interior para as demais cidades de SP;
    Outra UF para os demais estados. "Não informado" quando não há

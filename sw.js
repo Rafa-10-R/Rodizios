@@ -5,7 +5,7 @@
  * fallback para o cache quando não há internet.
  * Ao atualizar o app, mude CACHE_NAME para forçar a renovação.
  */
-var CACHE_NAME = 'rodizio-v24';
+var CACHE_NAME = 'rodizio-v25';
 
 var APP_SHELL = [
   './',
