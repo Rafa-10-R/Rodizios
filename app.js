@@ -2384,6 +2384,7 @@ function iniciar() {
   $('filtro-estado').addEventListener('change', renderizar);
   $('filtro-avaliacao').addEventListener('change', renderizar);
   $('btn-limpar').addEventListener('click', limparFiltros);
+  $('btn-limpar-inicio').addEventListener('click', limparFiltros);
   $('btn-limpar-2').addEventListener('click', limparFiltros);
 
   // Filtro rápido "Rodízio confirmado" (só tem_rodizio = "Sim").
