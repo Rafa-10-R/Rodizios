@@ -16,7 +16,7 @@ var ULTIMA_ATUALIZACAO_KEY = 'rodizio-ultima-atualizacao-dados';
 var FILTROS_KEY = 'rodizio-filtros-v1';
 var filtrosTimer = null;
 var restauracaoPertoFeita = false; // "Perto de mim" só é pedido de novo 1x por visita
-var TIPOS = ['Pizzaria', 'Japonês', 'Churrascaria', 'Hamburgueria', 'Bar e boteco', 'Internacional', 'Árabe', 'Mexicano', 'Italiano', 'Lanchonete', 'Brasileiro', 'Café e doceria', 'Asiático', 'Frutos do mar', 'Outro'];
+var TIPOS = ['Pizzaria', 'Japonês', 'Churrascaria', 'Hamburgueria', 'Bar e boteco', 'Internacional', 'Árabe', 'Mexicano', 'Italiano', 'Lanchonete', 'Brasileiro', 'Café e doceria', 'Asiático', 'Frutos do mar', 'Creperia', 'Pastelaria', 'Fondue', 'Outro'];
 /* Zonas: Norte/Sul/Leste/Oeste/Centro só para a capital; ABC e Grande SP
    para a região metropolitana; Interior para as demais cidades de SP;
    Outra UF para os demais estados. "Não informado" quando não há
@@ -1195,7 +1195,11 @@ function montarFiltros() {
   restaurantes.forEach(function (r) { contTipo[r.tipo] = (contTipo[r.tipo] || 0) + 1; });
   var tipoEl = $('filtro-tipo');
   tipoEl.innerHTML = '';
-  TIPOS.forEach(function (t) {
+  var tiposPresentes = TIPOS.slice();
+  Object.keys(contTipo).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (t) {
+    if (tiposPresentes.indexOf(t) === -1) tiposPresentes.push(t);
+  });
+  tiposPresentes.forEach(function (t) {
     var n = contTipo[t] || 0;
     if (!n) return;
     var label = document.createElement('label');
