@@ -5,7 +5,7 @@
  * fallback para o cache quando não há internet.
  * Ao atualizar o app, mude CACHE_NAME para forçar a renovação.
  */
-var CACHE_NAME = 'rodizio-v25';
+var CACHE_NAME = 'rodizio-v26';
 
 var APP_SHELL = [
   './',
@@ -82,7 +82,29 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // Cache-first para o restante (HTML, JS, CSS, logo, ícones, manifest).
+  // Network-first para HTML/JS/CSS: código novo entra sem depender
+  // de limpar cache (lição de 01/01/2027, categorias novas presas
+  // no cache). Sem internet, usa a última versão salva.
+  if (/\.(html|js|css)(\?|$)/.test(request.url) || request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request).then(function (resposta) {
+        if (resposta && resposta.ok) {
+          var copia = resposta.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(request, copia);
+          });
+        }
+        return resposta;
+      }).catch(function () {
+        return caches.match(request).then(function (emCache) {
+          return emCache || caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
+
+  // Cache-first para o restante (logo, ícones, manifest).
   event.respondWith(
     caches.match(request).then(function (emCache) {
       if (emCache) return emCache;
