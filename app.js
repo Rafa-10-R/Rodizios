@@ -850,10 +850,11 @@ function formatarDistancia(km) {
   return km.toFixed(1).replace('.', ',') + ' km';
 }
 
-/* Texto de busca: nome, usuário, tipo e, quando houver, nomes e bairros
-   das unidades (ex.: buscar "Morumbi" acha o Outback de lá). */
+/* Texto de busca: nome, usuário, tipo, bairro e cidade do card e,
+   quando houver, nomes e bairros das unidades (ex.: buscar "Morumbi"
+   acha o Outback de lá e buscar "Moema" acha os cards de Moema). */
 function textoBusca(r) {
-  var base = r.nome + ' ' + r.username + ' ' + r.tipo;
+  var base = r.nome + ' ' + r.username + ' ' + r.tipo + ' ' + (r.bairro || '') + ' ' + (r.cidade || '');
   if (Array.isArray(r.unidades)) {
     r.unidades.forEach(function (u) {
       base += ' ' + (u.nome || '') + ' ' + (u.bairro || '') + ' ' + (u.cidade || '');
