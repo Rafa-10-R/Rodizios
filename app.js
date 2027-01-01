@@ -271,7 +271,7 @@ function tentarRestaurarPertoDeMim() {
    nunca é salva nem enviada. Sem permissão, nada trava: os cards
    ficam sem distância e aparece uma dica discreta de como ativar. */
 function registrarPosicao(pos) {
-  posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+  posicaoUsuario = { latitude: pos.coords.latitude, longitude: pos.coords.longitude, precisao: pos.coords.accuracy || null };
   gpsEstado = 'ok';
   if (gpsTimerEspera) { clearTimeout(gpsTimerEspera); gpsTimerEspera = null; }
   var dica = $('dica-gps');
@@ -1659,9 +1659,16 @@ function atualizarMapa(ajustarVisao) {
   }
   pontos.forEach(function (pt) { criarMarcador(pt); });
   if (posicaoUsuario && camadaUsuario) {
+    if (posicaoUsuario.precisao) {
+      window.L.circle([posicaoUsuario.latitude, posicaoUsuario.longitude], {
+        radius: posicaoUsuario.precisao, color: '#E7A64B', weight: 1,
+        fillColor: '#E7A64B', fillOpacity: 0.15, interactive: false
+      }).addTo(camadaUsuario);
+    }
     window.L.circleMarker([posicaoUsuario.latitude, posicaoUsuario.longitude], {
       radius: 8, color: '#173D32', weight: 2, fillColor: '#E7A64B', fillOpacity: 0.9
-    }).addTo(camadaUsuario).bindPopup('Você está aqui');
+    }).addTo(camadaUsuario).bindPopup('Você está aqui' +
+      (posicaoUsuario.precisao ? ' (precisão do GPS: ±' + Math.round(posicaoUsuario.precisao) + ' m)' : ''));
   }
   var msg = $('msg-mapa');
   if (msg) {
